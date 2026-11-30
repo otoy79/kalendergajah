@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WaslamReels - Wawasan Islam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          colors: {
+            waslam: {
+              light: '#FDE68A',
+              yellow: '#FBBF24',
+              amber: '#F59E0B',
+              orange: '#EA580C',
+              gold: '#FFA500',
+              dark: '#14110B',
+              card: '#1F1A12'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #0d0b08;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .reels-feed {
+      height: 100%;
+      width: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .reels-feed::-webkit-scrollbar {
+      display: none;
+    }
+
+    .reel-item {
+      height: 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .waslam-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(251, 191, 36, 0.2);
+      border-top-color: #FBBF24;
+      border-right-color: #F59E0B;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes popHeart {
+      0% {
+        transform: translate(-50%, -50%) scale(0.2) rotate(-15deg);
+        opacity: 0;
+      }
+      40% {
+        transform: translate(-50%, -50%) scale(1.25) rotate(8deg);
+        opacity: 1;
+      }
+      70% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(-3deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.4) translateY(-40px);
+        opacity: 0;
+      }
+    }
+
+    .animate-heart-burst {
+      animation: popHeart 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-disc {
+      animation: spinSlow 6s linear infinite;
+    }
+    .spin-paused {
+      animation-play-state: paused;
+    }
+
+    input[type="range"].video-progress {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].video-progress::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 12px;
+      width: 12px;
+      border-radius: 50%;
+      background: #FBBF24;
+      box-shadow: 0 0 8px #F59E0B;
+      margin-top: -4px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].video-progress:hover::-webkit-slider-thumb {
+      transform: scale(1.3);
+    }
+
+    .bg-waslim-gradient {
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #EA580C 100%);
+    }
+    .text-waslim-gradient {
+      background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center h-[100dvh] w-screen bg-[#0b0906]">
+
+  <div id="app-shell" class="relative w-full h-[100dvh] sm:w-[420px] sm:h-[94dvh] sm:rounded-[34px] sm:border-[3px] sm:border-amber-500/30 sm:shadow-[0_0_50px_rgba(245,158,11,0.2)] bg-black overflow-hidden flex flex-col">
+
+    <!-- HEADER ATAS MELAYANG -->
+    <header id="top-header" class="absolute top-0 left-0 right-0 z-30 pt-3 pb-6 px-3.5 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none flex flex-col gap-2">
+      <div class="flex items-center justify-between w-full">
+        <div class="flex items-center gap-2 pointer-events-auto">
+          <div class="w-8 h-8 rounded-xl bg-waslim-gradient flex items-center justify-center shadow-lg shadow-amber-500/30 text-stone-950 font-bold">
+            <i class="fa-solid fa-mosque text-sm"></i>
+          </div>
+          <div>
+            <h1 class="text-sm font-extrabold tracking-tight leading-none text-waslim-gradient">
+              WaslamReels
+            </h1>
+            <p class="text-[10px] text-amber-200/80 font-medium tracking-wide">Wawasan Islam</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 pointer-events-auto">
+          <div class="flex bg-black/60 backdrop-blur-md p-0.5 rounded-full border border-amber-400/30 text-[11px] font-semibold">
+            <button id="pill-online" type="button" onclick="switchFeedSource('online')" class="px-2.5 py-1 rounded-full bg-waslim-gradient text-stone-950 transition-all">
+              Kajian
+            </button>
+            <button id="pill-local" type="button" onclick="switchFeedSource('local')" class="px-2.5 py-1 rounded-full text-amber-100/80 hover:text-white transition-all flex items-center gap-1">
+              <span>Folder HP</span>
+              <span id="local-count-badge" class="hidden bg-amber-500 text-stone-950 text-[10px] px-1.5 rounded-full font-bold">0</span>
+            </button>
+          </div>
+
+          <button id="global-mute-btn" type="button" onclick="toggleGlobalMute()" title="Aktifkan/Matikan Suara" class="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-amber-400/30 flex items-center justify-center text-amber-300 hover:bg-amber-500/20 active:scale-90 transition">
+            <i id="global-mute-icon" class="fa-solid fa-volume-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pointer-events-auto gap-1.5">
+        <div id="source-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-amber-400/25 text-[10px] font-semibold text-amber-200 truncate">
+          <span id="source-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0"></span>
+          <span id="source-status-text" class="truncate">Menyiapkan kajian acak...</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="reshuffle-btn" type="button" onclick="reshuffleCurrentFeed()" title="Acak Urutan Video" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[10px] font-bold text-amber-300 active:scale-95 transition">
+            <i class="fa-solid fa-shuffle text-[9px]"></i>
+            <span>Acak</span>
+          </button>
+
+          <button id="manual-sync-btn" type="button" onclick="manualSyncVideos()" title="Sinkronkan ulang JSON" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[10px] font-bold text-amber-300 active:scale-95 transition">
+            <i id="manual-sync-icon" class="fa-solid fa-rotate text-[9px]"></i>
+            <span>Sync</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BANNER UNMUTE -->
+    <div id="unmute-banner" onclick="enableAudioAndPlay()" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-30 cursor-pointer bg-waslim-gradient text-stone-950 px-4 py-1.5 rounded-full text-xs font-bold shadow-lg shadow-amber-500/40 flex items-center gap-2 animate-bounce">
+      <i class="fa-solid fa-volume-high"></i>
+      <span>Ketuk untuk aktifkan suara semua video</span>
+    </div>
+
+    <!-- AREA KONTEN UTAMA -->
+    <main class="relative flex-1 w-full overflow-hidden">
+
+      <!-- 1. VIEW BERANDA / REELS FEED -->
+      <section id="view-reels" class="w-full h-full relative">
+        <div id="reels-container" class="reels-feed"></div>
+
+        <div id="initial-loader" class="absolute inset-0 z-20 bg-[#120f0a] flex flex-col items-center justify-center p-6 text-center transition-opacity duration-200">
+          <div class="waslim-spinner mb-4"></div>
+          <h2 class="text-base font-bold text-amber-300">Memuat WaslamReels...</h2>
+          <p class="text-xs text-amber-100/65 mt-1">Mengambil & mengacak daftar wawasan Islam...</p>
+          <button type="button" onclick="forceLoadFallbackNow()" class="mt-4 px-4 py-2 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold hover:bg-amber-500/30 transition">
+            Lewati & Putar Langsung
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. VIEW PILIH VIDEO DARI FOLDER HP -->
+      <section id="view-folder" class="hidden w-full h-full bg-[#120f0a] overflow-y-auto pt-6 pb-24 px-5">
+        <div class="max-w-md mx-auto">
+          <div class="rounded-3xl bg-gradient-to-br from-amber-500/20 via-amber-600/10 to-stone-900 border border-amber-400/30 p-6 text-center shadow-xl">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-waslim-gradient flex items-center justify-center text-stone-950 text-2xl shadow-lg shadow-amber-500/30 mb-4">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h2 class="text-xl font-extrabold text-amber-300">Putar Video dari Folder HP</h2>
+            <p class="text-xs text-amber-100/75 mt-2 leading-relaxed">
+              Pilih folder penyimpanan atau beberapa file video dari galeri HP Anda untuk diputar secara acak di WaslamReels.
+            </p>
+
+            <div class="mt-5 flex flex-col gap-3">
+              <label for="folder-input" class="cursor-pointer w-full py-3.5 px-4 rounded-2xl bg-waslim-gradient text-stone-950 font-bold text-sm shadow-lg shadow-amber-500/25 hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-folder-plus text-base"></i>
+                <span>Pilih Folder Video HP</span>
+              </label>
+              <input id="folder-input" type="file" accept="video/*" webkitdirectory directory multiple class="hidden" onchange="handleLocalFilesSelected(event)" />
+
+              <label for="files-input" class="cursor-pointer w-full py-3 px-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-300 font-semibold text-sm hover:bg-amber-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-film"></i>
+                <span>Pilih Beberapa File Video (Galeri)</span>
+              </label>
+              <input id="files-input" type="file" accept="video/*" multiple class="hidden" onchange="handleLocalFilesSelected(event)" />
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-amber-200 flex items-center gap-2">
+                <i class="fa-solid fa-clapperboard text-amber-400"></i>
+                <span>Video Terbaca (<span id="folder-list-count">0</span>)</span>
+              </h3>
+              <button id="play-all-local-btn" type="button" onclick="playLocalFeedAt(0)" class="hidden text-xs font-bold text-stone-950 bg-amber-400 px-3 py-1.5 rounded-full hover:bg-amber-300 transition">
+                <i class="fa-solid fa-shuffle mr-1"></i> Putar Acak
+              </button>
+            </div>
+
+            <div id="local-videos-list" class="space-y-2.5">
+              <div class="rounded-2xl border border-dashed border-amber-500/25 p-6 text-center text-amber-100/50 text-xs">
+                Belum ada video lokal dipilih. Silakan pilih folder atau file video dari perangkat Anda.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. VIEW PROFIL & VIDEO DISUKAI -->
+      <section id="view-profile" class="hidden w-full h-full bg-[#120f0a] overflow-y-auto pb-24">
+        <div class="relative pt-8 pb-6 px-5 bg-gradient-to-b from-amber-500/25 via-amber-600/10 to-transparent border-b border-amber-500/20 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full p-1 bg-waslim-gradient shadow-lg shadow-amber-500/30">
+            <div class="w-full h-full rounded-full bg-stone-900 flex items-center justify-center text-amber-400 text-3xl">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+          </div>
+          <h2 class="mt-3 text-lg font-extrabold text-white">Sahabat WaslamReels</h2>
+          <p class="text-xs text-amber-300/80 font-medium">@waslamreels • Wawasan Islam</p>
+
+          <div class="mt-4 flex items-center justify-center gap-6">
+            <div class="text-center">
+              <div id="stat-liked-count" class="text-lg font-extrabold text-amber-400">0</div>
+              <div class="text-[11px] text-amber-100/60">Disukai</div>
+            </div>
+            <div class="h-7 w-[1px] bg-amber-500/20"></div>
+            <div class="text-center">
+              <div id="stat-local-count" class="text-lg font-extrabold text-amber-400">0</div>
+              <div class="text-[11px] text-amber-100/60">Video HP</div>
+            </div>
+            <div class="h-7 w-[1px] bg-amber-500/20"></div>
+            <div class="text-center">
+              <div id="stat-online-count" class="text-lg font-extrabold text-amber-400">0</div>
+              <div class="text-[11px] text-amber-100/60">Kajian</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 pt-4">
+          <div class="flex items-center justify-between pb-3 border-b border-amber-500/20">
+            <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
+              <i class="fa-solid fa-heart"></i>
+              <span>Video Disukai Tersimpan</span>
+            </div>
+            <button id="clear-likes-btn" type="button" onclick="clearAllLikedVideos()" class="hidden text-[11px] text-amber-200/60 hover:text-red-400 transition">
+              Hapus Semua
+            </button>
+          </div>
+
+          <div id="liked-videos-grid" class="mt-3 grid grid-cols-3 gap-2"></div>
+
+          <div id="liked-empty-state" class="mt-8 text-center py-8 px-4 rounded-2xl bg-amber-500/5 border border-amber-500/15">
+            <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/15 flex items-center justify-center text-amber-400 text-xl mb-3">
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p class="text-sm font-semibold text-amber-200">Belum ada video disukai</p>
+            <p class="text-xs text-amber-100/60 mt-1">Ketuk tombol hati pada video kajian yang Anda sukai untuk menyimpannya di sini.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="relative z-30 h-16 bg-[#14100a]/95 backdrop-blur-lg border-t border-amber-500/25 px-4 flex items-center justify-around">
+      <button type="button" onclick="switchTab('reels')" id="nav-reels" class="flex flex-col items-center justify-center gap-1 text-amber-400 transition w-20 py-1">
+        <i class="fa-solid fa-house text-lg"></i>
+        <span class="text-[11px] font-bold">Beranda</span>
+      </button>
+
+      <button type="button" onclick="switchTab('folder')" id="nav-folder" class="flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-24 py-1">
+        <div class="w-10 h-7 rounded-xl bg-waslim-gradient text-stone-950 flex items-center justify-center shadow-md shadow-amber-500/25">
+          <i class="fa-solid fa-folder-open text-sm"></i>
+        </div>
+        <span class="text-[11px] font-semibold">Folder HP</span>
+      </button>
+
+      <button type="button" onclick="switchTab('profile')" id="nav-profile" class="relative flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1">
+        <i class="fa-solid fa-user text-lg"></i>
+        <span class="text-[11px] font-semibold">Profil</span>
+        <span id="nav-liked-dot" class="hidden absolute top-1 right-5 w-2 h-2 rounded-full bg-amber-400"></span>
+      </button>
+    </nav>
+
+    <div id="toast-container" class="pointer-events-none fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[340px] flex flex-col items-center gap-2"></div>
+
+    <!-- BOTTOM SHEET SHARE -->
+    <div id="share-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end" onclick="if(event.target === this) closeShareModal()">
+      <div class="w-full bg-[#18130c] border-t border-amber-500/30 rounded-t-3xl p-5 pb-7 shadow-2xl transform transition-transform">
+        <div class="w-10 h-1 bg-amber-400/30 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>Bagikan WaslamReels</span>
+          </h3>
+          <button type="button" onclick="closeShareModal()" class="w-8 h-8 rounded-full bg-white/10 text-amber-200 flex items-center justify-center hover:bg-white/20">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <p id="share-modal-title" class="text-xs text-amber-100/80 line-clamp-2 mb-4 bg-black/40 p-2.5 rounded-xl border border-amber-500/15"></p>
+
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <a id="share-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 hover:bg-emerald-500/25 transition">
+            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-lg shadow">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-300">WhatsApp</span>
+          </a>
+
+          <a id="share-tg-link" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-sky-500/15 border border-sky-400/30 hover:bg-sky-500/25 transition">
+            <div class="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center text-lg shadow">
+              <i class="fa-brands fa-telegram"></i>
+            </div>
+            <span class="text-[11px] font-bold text-sky-300">Telegram</span>
+          </a>
+
+          <button type="button" onclick="copyShareUrlFromModal()" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-amber-500/15 border border-amber-400/30 hover:bg-amber-500/25 transition">
+            <div class="w-10 h-10 rounded-full bg-waslim-gradient text-stone-950 flex items-center justify-center text-base shadow">
+              <i class="fa-solid fa-link"></i>
+            </div>
+            <span class="text-[11px] font-bold text-amber-300">Salin Link</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 bg-black/60 border border-amber-500/25 rounded-xl p-1.5 pl-3">
+          <input id="share-url-input" type="text" readonly class="flex-1 bg-transparent text-xs text-amber-100/90 focus:outline-none truncate" />
+          <button type="button" onclick="copyShareUrlFromModal()" class="px-3.5 py-2 rounded-lg bg-waslim-gradient text-stone-950 text-xs font-extrabold hover:brightness-110 active:scale-95 transition">
+            Salin
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PEMUTAR VIDEO DISUKAI -->
+    <div id="liked-player-modal" class="hidden absolute inset-0 z-40 bg-black flex flex-col">
+      <div class="absolute top-0 left-0 right-0 z-20 p-4 bg-gradient-to-b from-black/80 to-transparent flex items-center justify-between">
+        <button type="button" onclick="closeLikedModal()" class="w-10 h-10 rounded-full bg-black/60 border border-amber-400/30 text-amber-300 flex items-center justify-center">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="text-xs font-bold text-amber-300 bg-black/50 px-3 py-1 rounded-full border border-amber-400/30">
+          Video Disukai Tersimpan
+        </span>
+        <div class="w-10"></div>
+      </div>
+
+      <div class="relative flex-1 flex items-center justify-center bg-black">
+        <video id="modal-video" class="w-full h-full object-contain" playsinline loop controls></video>
+        <div id="modal-spinner" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="waslim-spinner"></div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#14100a] border-t border-amber-500/20">
+        <h3 id="modal-video-title" class="text-sm font-bold text-amber-300 line-clamp-2"></h3>
+        <p id="modal-video-author" class="text-xs text-amber-100/70 mt-1"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // SUMBER JSON: UTAMA (1 FILE) + FALLBACK CADANGAN (JIKA UTAMA GAGAL)
+    // Tidak digabung agar jumlah video selalu tepat sesuai isi JSON Boss!
+    // =========================================================================
+    const JSON_ENDPOINTS = [
+      {
+        name: 'Waslam',
+        jsonUrl: 'https://raw.githubusercontent.com/otoy79/waslimvideos/main/video/videos.json',
+        baseUrl: 'https://raw.githubusercontent.com/otoy79/waslimvideos/main/video/'
+      },
+      {
+        name: 'jsDelivr Cadangan',
+        jsonUrl: 'https://cdn.jsdelivr.net/gh/otoy79/waslimvideos@main/video/videos.json',
+        baseUrl: 'https://cdn.jsdelivr.net/gh/otoy79/waslimvideos@main/video/'
+      }
+    ];
+
+    const STORAGE_LIKES_KEY = 'waslamreels_liked_videos_v1';
+
+    const FALLBACK_VIDEOS = [
+      {
+        id: 'fallback-waslamreels-1',
+        title: 'Renungan Hati: Keutamaan Bersyukur & Menjaga Ketenangan Jiwa #WaslamReels',
+        author: 'WaslamReels',
+        url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        likes: 1420,
+        isLocal: false,
+        isFallback: true
+      },
+      {
+        id: 'fallback-waslamreels-2',
+        title: 'Nasihat Singkat: Menjaga Lisan & Akhlak Mulia di Era Digital #WawasanIslam',
+        author: 'Wawasan Islam',
+        url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        likes: 985,
+        isLocal: false,
+        isFallback: true
+      },
+      {
+        id: 'fallback-waslamreels-3',
+        title: 'Tadabbur Alam: Mengingat Kebesaran Sang Pencipta di Setiap Langkah',
+        author: 'WaslamReels',
+        url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+        likes: 760,
+        isLocal: false,
+        isFallback: true
+      }
+    ];
+
+    let onlineVideos = [];
+    let localVideos = [];
+    let activeFeedList = [];
+    let currentFeedMode = 'online';
+    let likedVideos = [];
+    let isGlobalMuted = true;
+    let activeVideoElement = null;
+    let activeSlideIndex = 0;
+    let currentSharePayload = { title: '', text: '', url: '' };
+    let initialLoadCompleted = false;
+    let scrollTicking = false;
+
+    function shuffleArray(array) {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function reshuffleCurrentFeed() {
+      if (currentFeedMode === 'online' && onlineVideos.length > 0) {
+        onlineVideos = shuffleArray(onlineVideos);
+        renderVirtualFeed(onlineVideos, 0);
+        showToast(`Urutan ${onlineVideos.length} video diacak ulang!`, 'success');
+      } else if (currentFeedMode === 'local' && localVideos.length > 0) {
+        localVideos = shuffleArray(localVideos);
+        renderVirtualFeed(localVideos, 0);
+        showToast(`Urutan ${localVideos.length} video HP diacak ulang!`, 'success');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        loadLikedVideosFromStorage();
+        updateProfileStats();
+      } catch (e) {}
+
+      const container = document.getElementById('reels-container');
+      container.addEventListener('scroll', onFeedScroll, { passive: true });
+
+      setTimeout(() => {
+        if (!initialLoadCompleted) {
+          forceLoadFallbackNow();
+        }
+      }, 2500);
+
+      fetchSingleBestJsonSource(false);
+    });
+
+    function setSourceStatus(text, stateType = 'loading') {
+      const textEl = document.getElementById('source-status-text');
+      const dotEl = document.getElementById('source-status-dot');
+      if (textEl) textEl.textContent = text;
+      if (dotEl) {
+        if (stateType === 'online') dotEl.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0';
+        else if (stateType === 'offline') dotEl.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0';
+        else if (stateType === 'local') dotEl.className = 'w-1.5 h-1.5 rounded-full bg-sky-400 flex-shrink-0';
+        else dotEl.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0';
+      }
+    }
+
+    function hideInitialLoader() {
+      const loader = document.getElementById('initial-loader');
+      if (loader) loader.classList.add('hidden');
+    }
+
+    function forceLoadFallbackNow() {
+      if (initialLoadCompleted && onlineVideos.length > 0) {
+        hideInitialLoader();
+        return;
+      }
+      initialLoadCompleted = true;
+      onlineVideos = shuffleArray(FALLBACK_VIDEOS);
+      updateProfileStats();
+      hideInitialLoader();
+      setSourceStatus('Mode Offline (Acak) • WaslamReels', 'offline');
+      if (currentFeedMode === 'online') {
+        renderVirtualFeed(onlineVideos, 0);
+      }
+    }
+
+    function resolveMediaUrl(rawPath, baseUrl) {
+      if (!rawPath || typeof rawPath !== 'string') return '';
+      let trimmed = rawPath.trim();
+      if (!trimmed) return '';
+
+      if (/^(https?:|blob:|data:)/i.test(trimmed)) {
+        return trimmed.replace(/ /g, '%20');
+      }
+
+      trimmed = trimmed.replace(/^\.?\//, '');
+      if (trimmed.startsWith('video/')) {
+        trimmed = trimmed.slice(6);
+      }
+
+      const encodedPath = trimmed
+        .split('/')
+        .map(segment => {
+          try {
+            return encodeURIComponent(decodeURIComponent(segment));
+          } catch (e) {
+            return encodeURIComponent(segment);
+          }
+        })
+        .join('/');
+
+      return baseUrl + encodedPath;
+    }
+
+    function extractRawVideoPath(item) {
+      if (!item) return '';
+      if (typeof item === 'string') return item;
+
+      const directKeys = ['url', 'video', 'src', 'video_url', 'videoUrl', 'link', 'file', 'path', 'media', 'stream'];
+      for (const key of directKeys) {
+        if (typeof item[key] === 'string' && item[key].trim()) {
+          return item[key].trim();
+        }
+      }
+
+      for (const val of Object.values(item)) {
+        if (typeof val === 'string' && /\.(mp4|webm|mov|m4v|mkv|3gp|ogg)(\?.*)?$/i.test(val.trim())) {
+          return val.trim();
+        }
+      }
+      return '';
+    }
+
+    function parseVideosJsonPayload(rawData, baseUrl, sourceName) {
+      let list = [];
+      if (Array.isArray(rawData)) {
+        list = rawData;
+      } else if (rawData && typeof rawData === 'object') {
+        if (Array.isArray(rawData.videos)) list = rawData.videos;
+        else if (Array.isArray(rawData.items)) list = rawData.items;
+        else if (Array.isArray(rawData.reels)) list = rawData.reels;
+        else if (Array.isArray(rawData.data)) list = rawData.data;
+        else {
+          const firstArrayValue = Object.values(rawData).find(val => Array.isArray(val));
+          list = firstArrayValue || Object.values(rawData);
+        }
+      }
+
+      const seenUrls = new Set();
+
+      return list
+        .map((item, idx) => {
+          const rawPath = extractRawVideoPath(item);
+          const videoUrl = resolveMediaUrl(rawPath, baseUrl);
+
+          const rawTitle =
+            typeof item === 'object' && item !== null
+              ? item.title || item.judul || item.caption || item.name || item.deskripsi || item.description
+              : '';
+
+          let fallbackName = `Wawasan Islam #${idx + 1}`;
+          if (videoUrl) {
+            try {
+              fallbackName = decodeURIComponent(
+                videoUrl
+                  .split('/')
+                  .pop()
+                  .split('?')[0]
+                  .replace(/\.[^/.]+$/, '')
+                  .replace(/[-_]/g, ' ')
+              );
+            } catch (e) {
+              fallbackName = videoUrl.split('/').pop().replace(/\.[^/.]+$/, '');
+            }
+          }
+
+          return {
+            id:
+              typeof item === 'object' && item?.id
+                ? `${sourceName}-${item.id}`
+                : `${sourceName}-${idx}-${videoUrl.slice(-16).replace(/[^a-zA-Z0-9]/g, '')}`,
+            title: rawTitle || fallbackName,
+            author:
+              typeof item === 'object' && item !== null
+                ? item.author || item.ustadz || item.channel || item.creator || 'WaslamReels'
+                : 'WaslamReels',
+            url: videoUrl,
+            likes: Number(
+              typeof item === 'object' && item !== null
+                ? item.likes || item.like || Math.floor(150 + Math.random() * 850)
+                : Math.floor(150 + Math.random() * 850)
+            ),
+            isLocal: false
+          };
+        })
+        .filter(v => {
+          if (!v.url || seenUrls.has(v.url)) return false;
+          seenUrls.add(v.url);
+          return true;
+        });
+    }
+
+    async function fetchWithTimeout(url, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
+    async function fetchSingleBestJsonSource(isManual = false) {
+      const syncIcon = document.getElementById('manual-sync-icon');
+      if (syncIcon) syncIcon.classList.add('fa-spin');
+      setSourceStatus('Mengambil JSON & mengacak...', 'loading');
+
+      let loaded = false;
+
+      try {
+        for (const endpoint of JSON_ENDPOINTS) {
+          try {
+            const jsonData = await fetchWithTimeout(endpoint.jsonUrl, 2400);
+            const parsed = parseVideosJsonPayload(jsonData, endpoint.baseUrl, endpoint.name);
+            if (parsed.length > 0) {
+              onlineVideos = shuffleArray(parsed);
+              initialLoadCompleted = true;
+              loaded = true;
+              updateProfileStats();
+              setSourceStatus(`Acak • ${onlineVideos.length} video (${endpoint.name})`, 'online');
+              if (currentFeedMode === 'online') {
+                renderVirtualFeed(onlineVideos, 0);
+              }
+              if (isManual) {
+                showToast(`Memuat & mengacak ${onlineVideos.length} video dari ${endpoint.name}!`, 'success');
+              }
+              break;
+            }
+          } catch (err) {
+            // Coba endpoint cadangan berikutnya
+          }
+        }
+
+        if (!loaded) {
+          if (!initialLoadCompleted || onlineVideos.length === 0) {
+            onlineVideos = shuffleArray(FALLBACK_VIDEOS);
+            initialLoadCompleted = true;
+            updateProfileStats();
+            if (currentFeedMode === 'online') {
+              renderVirtualFeed(onlineVideos, 0);
+            }
+          }
+          setSourceStatus('Mode Offline (Acak) • Folder HP', 'offline');
+          if (isManual) {
+            showToast('JSON belum terjangkau dari jaringan ini. Coba lagi di browser HP.', 'warning');
+          }
+        }
+      } finally {
+        hideInitialLoader();
+        if (syncIcon) syncIcon.classList.remove('fa-spin');
+      }
+    }
+
+    function manualSyncVideos() {
+      currentFeedMode = 'online';
+      updateFeedSourcePills();
+      switchTab('reels', false);
+      fetchSingleBestJsonSource(true);
+    }
+
+    function skipToNextVideo() {
+      const container = document.getElementById('reels-container');
+      if (!container || activeFeedList.length === 0) return;
+      const nextIdx = (activeSlideIndex + 1) % activeFeedList.length;
+      container.scrollTo({
+        top: nextIdx * container.clientHeight,
+        behavior: 'smooth'
+      });
+    }
+
+    // =========================================================================
+    // VIRTUAL FEED ENGINE (SLIDING WINDOW)
+    // =========================================================================
+    function renderVirtualFeed(videosList, startIndex = 0) {
+      const container = document.getElementById('reels-container');
+      activeFeedList = videosList || [];
+      activeSlideIndex = Math.max(0, Math.min(startIndex, activeFeedList.length - 1));
+
+      container.querySelectorAll('video').forEach(v => {
+        v.pause();
+        v.removeAttribute('src');
+        v.load();
+      });
+      container.innerHTML = '';
+
+      if (activeFeedList.length === 0) {
+        container.innerHTML = `
+          <div class="h-full w-full flex flex-col items-center justify-center p-8 text-center bg-[#120f0a]">
+            <i class="fa-solid fa-video-slash text-4xl text-amber-400/60 mb-3"></i>
+            <p class="text-sm font-bold text-amber-200">Tidak ada video tersedia</p>
+            <p class="text-xs text-amber-100/60 mt-1">Silakan pilih video dari Folder HP atau tekan tombol Sync.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < activeFeedList.length; i++) {
+        const slot = document.createElement('article');
+        slot.className = 'reel-item';
+        slot.dataset.index = String(i);
+        fragment.appendChild(slot);
+      }
+      container.appendChild(fragment);
+
+      if (activeSlideIndex > 0 && container.children[activeSlideIndex]) {
+        container.scrollTop = activeSlideIndex * container.clientHeight;
+      } else {
+        container.scrollTop = 0;
+      }
+
+      updateVirtualWindow(activeSlideIndex);
+    }
+
+    function onFeedScroll() {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const container = document.getElementById('reels-container');
+        if (container && container.clientHeight > 0 && activeFeedList.length > 0) {
+          const newIndex = Math.round(container.scrollTop / container.clientHeight);
+          const clampedIndex = Math.max(0, Math.min(newIndex, activeFeedList.length - 1));
+          if (clampedIndex !== activeSlideIndex) {
+            activeSlideIndex = clampedIndex;
+            updateVirtualWindow(clampedIndex);
+          }
+        }
+        scrollTicking = false;
+      });
+    }
+
+    function updateVirtualWindow(centerIndex) {
+      const container = document.getElementById('reels-container');
+      if (!container || activeFeedList.length === 0) return;
+
+      const minIdx = Math.max(0, centerIndex - 1);
+      const maxIdx = Math.min(activeFeedList.length - 1, centerIndex + 2);
+
+      container.querySelectorAll('.reel-item[data-hydrated="true"]').forEach(slot => {
+        const idx = Number(slot.dataset.index);
+        if (idx < minIdx || idx > maxIdx) {
+          const vid = slot.querySelector('video');
+          if (vid) {
+            vid.pause();
+            vid.removeAttribute('src');
+            vid.load();
+          }
+          slot.innerHTML = '';
+          delete slot.dataset.hydrated;
+        }
+      });
+
+      for (let i = minIdx; i <= maxIdx; i++) {
+        const slot = container.children[i];
+        if (!slot) continue;
+
+        if (!slot.dataset.hydrated) {
+          hydrateSlideSlot(slot, activeFeedList[i], i, i === centerIndex);
+          slot.dataset.hydrated = 'true';
+        }
+
+        const video = slot.querySelector('.reel-video');
+        const pauseIndicator = slot.querySelector('.pause-indicator');
+        if (!video) continue;
+
+        if (i === centerIndex) {
+          video.preload = 'auto';
+          activeVideoElement = video;
+          video.muted = isGlobalMuted;
+          video.volume = 1.0;
+          if (pauseIndicator) pauseIndicator.classList.add('hidden');
+
+          if (isGlobalMuted) {
+            document.getElementById('unmute-banner').classList.remove('hidden');
+          } else {
+            document.getElementById('unmute-banner').classList.add('hidden');
+          }
+
+          const playPromise = video.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => updateMuteUI())
+              .catch(() => {
+                isGlobalMuted = true;
+                video.muted = true;
+                updateMuteUI();
+                document.getElementById('unmute-banner').classList.remove('hidden');
+                video.play().catch(() => {});
+              });
+          }
+        } else {
+          video.preload = i === centerIndex + 1 ? 'metadata' : 'none';
+          video.pause();
+          video.currentTime = 0;
+        }
+      }
+    }
+
+    function hydrateSlideSlot(slide, videoData, index, isCurrent) {
+      const isLiked = likedVideos.some(item => item.id === videoData.id || item.url === videoData.url);
+      const displayLikes = (videoData.likes || 0) + (isLiked ? 1 : 0);
+
+      slide.innerHTML = `
+        <video
+          class="reel-video relative z-[1] w-full h-full object-cover bg-black cursor-pointer"
+          src="${escapeHtml(videoData.url)}"
+          playsinline
+          webkit-playsinline
+          muted
+          loop
+          preload="${isCurrent ? 'auto' : 'metadata'}"
+        ></video>
+
+        <div class="buffering-overlay absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/45 pointer-events-none transition-opacity duration-200">
+          <div class="waslim-spinner"></div>
+          <span class="mt-2.5 text-[11px] font-semibold text-amber-300 tracking-wide bg-black/60 px-3 py-0.5 rounded-full">Memuat video...</span>
+        </div>
+
+        <div class="error-overlay hidden absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/85 px-6 text-center pointer-events-auto">
+          <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl mb-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <p class="text-xs font-bold text-amber-300">Video ini tidak didukung / gagal diputar</p>
+          <p class="text-[10px] text-amber-100/65 mt-1">Kemungkinan format codec video tidak didukung browser HP.</p>
+          <p class="error-detail text-[10px] text-amber-300/75 mt-1 break-all line-clamp-2 max-w-xs"></p>
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" class="retry-video-btn px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold hover:bg-amber-500/30 transition">
+              <i class="fa-solid fa-rotate-right mr-1"></i>Coba Lagi
+            </button>
+            <button type="button" onclick="skipToNextVideo()" class="px-3 py-1.5 rounded-lg bg-waslim-gradient text-stone-950 text-[11px] font-bold hover:brightness-105 transition">
+              <i class="fa-solid fa-forward-step mr-1"></i>Video Berikutnya
+            </button>
+          </div>
+        </div>
+
+        <div class="pause-indicator hidden absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+          <div class="w-16 h-16 rounded-full bg-black/55 backdrop-blur-sm border border-amber-400/40 flex items-center justify-center text-amber-400 text-2xl shadow-xl">
+            <i class="fa-solid fa-play ml-1"></i>
+          </div>
+        </div>
+
+        <div class="tap-zone absolute inset-0 z-[5]"></div>
+
+        <div class="absolute right-3 bottom-20 z-20 flex flex-col items-center gap-5">
+          <button
+            type="button"
+            onclick="toggleLikeVideo('${escapeJs(videoData.id)}', this)"
+            class="like-btn group flex flex-col items-center gap-1 focus:outline-none"
+            aria-label="Sukai Video"
+          >
+            <div class="w-12 h-12 rounded-full bg-black/45 backdrop-blur-md border ${isLiked ? 'border-amber-400 bg-amber-500/20' : 'border-white/15'} flex items-center justify-center transition-transform active:scale-75 shadow-lg">
+              <i class="fa-solid fa-heart text-xl transition-colors ${isLiked ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-white'}"></i>
+            </div>
+            <span class="like-count text-xs font-bold ${isLiked ? 'text-amber-300' : 'text-white'} drop-shadow">${formatNumber(displayLikes)}</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="shareVideo('${escapeJs(videoData.id)}')"
+            class="group flex flex-col items-center gap-1 focus:outline-none"
+            aria-label="Bagikan Video"
+          >
+            <div class="w-12 h-12 rounded-full bg-black/45 backdrop-blur-md border border-white/15 hover:border-amber-400/50 flex items-center justify-center transition-transform active:scale-75 shadow-lg">
+              <i class="fa-solid fa-share text-xl text-white group-hover:text-amber-300"></i>
+            </div>
+            <span class="text-xs font-semibold text-white drop-shadow">Bagikan</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="downloadVideo('${escapeJs(videoData.id)}', this)"
+            class="group flex flex-col items-center gap-1 focus:outline-none"
+            aria-label="Unduh Video"
+          >
+            <div class="w-12 h-12 rounded-full bg-black/45 backdrop-blur-md border border-white/15 hover:border-amber-400/50 flex items-center justify-center transition-transform active:scale-75 shadow-lg">
+              <i class="download-icon fa-solid fa-download text-xl text-amber-300"></i>
+            </div>
+            <span class="download-label text-xs font-semibold text-white drop-shadow">Unduh</span>
+          </button>
+
+          <div class="mt-1 w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 p-0.5 spin-disc shadow-md">
+            <div class="w-full h-full rounded-full bg-stone-950 flex items-center justify-center text-amber-400 text-xs">
+              <i class="fa-solid fa-kaaba"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute left-0 right-16 bottom-4 z-20 px-4 pointer-events-none bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-10 pb-2">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-waslim-gradient text-stone-950 text-[10px] font-extrabold uppercase tracking-wider">
+              ${videoData.isLocal ? 'Folder HP' : videoData.isFallback ? 'WaslamReels' : 'Wawasan Islam'}
+            </span>
+            <span class="text-sm font-bold text-amber-300 drop-shadow">@${escapeHtml(videoData.author)}</span>
+            <span class="text-[10px] text-amber-100/60 font-semibold">${index + 1}/${activeFeedList.length}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-white/95 leading-snug line-clamp-2 drop-shadow">
+            ${escapeHtml(videoData.title)}
+          </p>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 z-30 px-2 pb-1 flex items-center">
+          <div class="relative w-full h-3 flex items-center">
+            <div class="w-full h-1 bg-white/25 rounded-full overflow-hidden">
+              <div class="progress-fill h-full bg-waslim-gradient w-0 transition-all duration-75"></div>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+              class="video-progress absolute inset-0 w-full h-full opacity-0 hover:opacity-100"
+              aria-label="Durasi Video"
+            />
+          </div>
+        </div>
+      `;
+
+      setupSlideEvents(slide, videoData);
+    }
+
+    function setupSlideEvents(slide, videoData) {
+      const video = slide.querySelector('.reel-video');
+      const bufferingOverlay = slide.querySelector('.buffering-overlay');
+      const errorOverlay = slide.querySelector('.error-overlay');
+      const errorDetail = slide.querySelector('.error-detail');
+      const retryBtn = slide.querySelector('.retry-video-btn');
+      const pauseIndicator = slide.querySelector('.pause-indicator');
+      const tapZone = slide.querySelector('.tap-zone');
+      const progressFill = slide.querySelector('.progress-fill');
+      const progressSlider = slide.querySelector('.video-progress');
+      const disc = slide.querySelector('.spin-disc');
+
+      const showBuffering = () => {
+        errorOverlay.classList.add('hidden');
+        bufferingOverlay.classList.remove('hidden');
+      };
+      const hideBuffering = () => bufferingOverlay.classList.add('hidden');
+
+      video.addEventListener('loadstart', showBuffering);
+      video.addEventListener('waiting', showBuffering);
+      video.addEventListener('stalled', showBuffering);
+      video.addEventListener('loadeddata', hideBuffering);
+      video.addEventListener('canplay', hideBuffering);
+      video.addEventListener('playing', () => {
+        hideBuffering();
+        errorOverlay.classList.add('hidden');
+        pauseIndicator.classList.add('hidden');
+        disc.classList.remove('spin-paused');
+      });
+      video.addEventListener('pause', () => {
+        disc.classList.add('spin-paused');
+      });
+      video.addEventListener('error', () => {
+        hideBuffering();
+        errorOverlay.classList.remove('hidden');
+        if (errorDetail) {
+          errorDetail.textContent = videoData.url.split('/').pop();
+        }
+      });
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          errorOverlay.classList.add('hidden');
+          showBuffering();
+          video.load();
+          video.muted = isGlobalMuted;
+          video.volume = 1.0;
+          video.play().catch(() => {});
+        });
+      }
+
+      video.addEventListener('timeupdate', () => {
+        if (video.duration) {
+          const percent = (video.currentTime / video.duration) * 100;
+          progressFill.style.width = `${percent}%`;
+          progressSlider.value = percent;
+        }
+      });
+
+      progressSlider.addEventListener('input', (e) => {
+        e.stopPropagation();
+        if (video.duration) {
+          video.currentTime = (e.target.value / 100) * video.duration;
+        }
+      });
+
+      let lastTapTime = 0;
+      let singleTapTimer = null;
+
+      tapZone.addEventListener('click', (e) => {
+        const currentTime = Date.now();
+        const tapGap = currentTime - lastTapTime;
+
+        if (tapGap < 280 && tapGap > 0) {
+          clearTimeout(singleTapTimer);
+          spawnHeartBurst(slide, e.clientX, e.clientY);
+
+          const isAlreadyLiked = likedVideos.some(item => item.id === videoData.id || item.url === videoData.url);
+          if (!isAlreadyLiked) {
+            const likeBtn = slide.querySelector('.like-btn');
+            toggleLikeVideo(videoData.id, likeBtn);
+          }
+        } else {
+          singleTapTimer = setTimeout(() => {
+            if (isGlobalMuted) {
+              enableAudioAndPlay();
+              return;
+            }
+            if (video.paused) {
+              video.play().catch(() => {});
+              pauseIndicator.classList.add('hidden');
+            } else {
+              video.pause();
+              pauseIndicator.classList.remove('hidden');
+            }
+          }, 240);
+        }
+        lastTapTime = currentTime;
+      });
+    }
+
+    function spawnHeartBurst(container, clientX, clientY) {
+      const rect = container.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      const heart = document.createElement('div');
+      heart.className = 'absolute z-30 pointer-events-none text-amber-400 text-6xl drop-shadow-[0_0_20px_rgba(245,158,11,0.9)] animate-heart-burst';
+      heart.style.left = `${x}px`;
+      heart.style.top = `${y}px`;
+      heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 900);
+    }
+
+    function toggleGlobalMute() {
+      isGlobalMuted = !isGlobalMuted;
+      document.querySelectorAll('.reel-video').forEach(v => {
+        v.muted = isGlobalMuted;
+        if (!isGlobalMuted) v.volume = 1.0;
+      });
+      if (!isGlobalMuted) {
+        document.getElementById('unmute-banner').classList.add('hidden');
+        if (activeVideoElement) {
+          activeVideoElement.muted = false;
+          activeVideoElement.play().catch(() => {});
+        }
+        showToast('Suara aktif untuk semua video', 'success');
+      } else {
+        showToast('Suara dibisukan', 'info');
+      }
+      updateMuteUI();
+    }
+
+    function enableAudioAndPlay() {
+      isGlobalMuted = false;
+      document.querySelectorAll('.reel-video').forEach(v => {
+        v.muted = false;
+        v.volume = 1.0;
+      });
+      if (activeVideoElement) {
+        activeVideoElement.muted = false;
+        activeVideoElement.play().catch(() => {});
+      }
+      document.getElementById('unmute-banner').classList.add('hidden');
+      updateMuteUI();
+      showToast('Suara aktif untuk semua video', 'success');
+    }
+
+    function updateMuteUI() {
+      const icon = document.getElementById('global-mute-icon');
+      if (!icon) return;
+      if (isGlobalMuted) {
+        icon.className = 'fa-solid fa-volume-xmark text-xs text-amber-300';
+      } else {
+        icon.className = 'fa-solid fa-volume-high text-xs text-amber-400';
+      }
+    }
+
+    function loadLikedVideosFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_LIKES_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) likedVideos = parsed;
+        }
+      } catch (e) {
+        likedVideos = [];
+      }
+      renderLikedVideosGrid();
+    }
+
+    function saveLikedVideosToStorage() {
+      try {
+        const serializable = likedVideos.map(v => ({
+          id: v.id,
+          title: v.title,
+          author: v.author,
+          url: v.url,
+          isLocal: Boolean(v.isLocal),
+          likedAt: v.likedAt || Date.now()
+        }));
+        localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(serializable));
+      } catch (e) {}
+      updateProfileStats();
+      renderLikedVideosGrid();
+    }
+
+    function findVideoById(videoId) {
+      return (
+        onlineVideos.find(v => v.id === videoId) ||
+        localVideos.find(v => v.id === videoId) ||
+        likedVideos.find(v => v.id === videoId)
+      );
+    }
+
+    function toggleLikeVideo(videoId, btnElement) {
+      const videoObj = findVideoById(videoId);
+      if (!videoObj) return;
+
+      const existingIndex = likedVideos.findIndex(item => item.id === videoObj.id || item.url === videoObj.url);
+      let isNowLiked = false;
+
+      if (existingIndex > -1) {
+        likedVideos.splice(existingIndex, 1);
+        isNowLiked = false;
+        showToast('Dihapus dari daftar disukai', 'info');
+      } else {
+        likedVideos.unshift({ ...videoObj, likedAt: Date.now() });
+        isNowLiked = true;
+        showToast('Tersimpan di Profil (Disukai)', 'success');
+      }
+
+      if (btnElement) {
+        const circle = btnElement.querySelector('div');
+        const icon = btnElement.querySelector('i');
+        const countSpan = btnElement.querySelector('.like-count');
+        const baseLikes = videoObj.likes || 100;
+
+        if (isNowLiked) {
+          circle.classList.remove('border-white/15');
+          circle.classList.add('border-amber-400', 'bg-amber-500/20');
+          icon.classList.remove('text-white');
+          icon.classList.add('text-amber-400', 'drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]');
+          countSpan.classList.remove('text-white');
+          countSpan.classList.add('text-amber-300');
+          countSpan.textContent = formatNumber(baseLikes + 1);
+        } else {
+          circle.classList.add('border-white/15');
+          circle.classList.remove('border-amber-400', 'bg-amber-500/20');
+          icon.classList.add('text-white');
+          icon.classList.remove('text-amber-400', 'drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]');
+          countSpan.classList.add('text-white');
+          countSpan.classList.remove('text-amber-300');
+          countSpan.textContent = formatNumber(baseLikes);
+        }
+      }
+
+      saveLikedVideosToStorage();
+    }
+
+    function renderLikedVideosGrid() {
+      const grid = document.getElementById('liked-videos-grid');
+      const emptyState = document.getElementById('liked-empty-state');
+      const clearBtn = document.getElementById('clear-likes-btn');
+      const navDot = document.getElementById('nav-liked-dot');
+
+      grid.innerHTML = '';
+
+      if (likedVideos.length === 0) {
+        emptyState.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+        navDot.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      clearBtn.classList.remove('hidden');
+      navDot.classList.remove('hidden');
+
+      likedVideos.forEach((video, idx) => {
+        const card = document.createElement('div');
+        card.className = 'relative aspect-[9/16] rounded-xl overflow-hidden bg-stone-900 border border-amber-500/25 cursor-pointer group';
+        card.onclick = () => openLikedModal(idx);
+
+        card.innerHTML = `
+          <video src="${escapeHtml(video.url)}#t=0.5" preload="metadata" muted class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20"></div>
+          <div class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 flex items-center justify-center text-amber-400 text-[10px]">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div class="absolute bottom-1.5 left-1.5 right-1.5">
+            <p class="text-[10px] font-semibold text-white line-clamp-2 leading-tight">${escapeHtml(video.title)}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function clearAllLikedVideos() {
+      likedVideos = [];
+      saveLikedVideosToStorage();
+      showToast('Semua video disukai telah dibersihkan', 'info');
+    }
+
+    function openLikedModal(index) {
+      const videoData = likedVideos[index];
+      if (!videoData) return;
+
+      if (activeVideoElement) activeVideoElement.pause();
+
+      const modal = document.getElementById('liked-player-modal');
+      const modalVideo = document.getElementById('modal-video');
+      const modalSpinner = document.getElementById('modal-spinner');
+
+      document.getElementById('modal-video-title').textContent = videoData.title;
+      document.getElementById('modal-video-author').textContent = `@${videoData.author}`;
+
+      modalSpinner.classList.remove('hidden');
+      modalVideo.src = videoData.url;
+      modal.classList.remove('hidden');
+
+      modalVideo.oncanplay = () => modalSpinner.classList.add('hidden');
+      modalVideo.onwaiting = () => modalSpinner.classList.remove('hidden');
+      modalVideo.play().catch(() => {});
+    }
+
+    function closeLikedModal() {
+      const modal = document.getElementById('liked-player-modal');
+      const modalVideo = document.getElementById('modal-video');
+      modalVideo.pause();
+      modalVideo.src = '';
+      modal.classList.add('hidden');
+    }
+
+    async function shareVideo(videoId) {
+      const videoObj = findVideoById(videoId);
+      if (!videoObj) return;
+
+      const shareTitle = `WaslamReels - ${videoObj.title}`;
+      const shareText = `Simak "${videoObj.title}" di WaslamReels (Wawasan Islam)`;
+      const shareUrl = videoObj.isLocal ? window.location.href : videoObj.url;
+
+      currentSharePayload = { title: shareTitle, text: shareText, url: shareUrl };
+      await copyTextToClipboard(`${shareText}\n${shareUrl}`);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+          showToast('Berhasil membagikan video', 'success');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      openShareModal(videoObj.title, shareText, shareUrl);
+      showToast('Tautan video disalin ke papan klip!', 'success');
+    }
+
+    function openShareModal(title, shareText, shareUrl) {
+      const modal = document.getElementById('share-modal');
+      const titleEl = document.getElementById('share-modal-title');
+      const urlInput = document.getElementById('share-url-input');
+      const waLink = document.getElementById('share-wa-link');
+      const tgLink = document.getElementById('share-tg-link');
+
+      const fullMessage = `${shareText}\n${shareUrl}`;
+      titleEl.textContent = title;
+      urlInput.value = shareUrl;
+      waLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullMessage)}`;
+      tgLink.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    async function copyShareUrlFromModal() {
+      const urlInput = document.getElementById('share-url-input');
+      if (urlInput) {
+        urlInput.select();
+        urlInput.setSelectionRange(0, 99999);
+      }
+      await copyTextToClipboard(currentSharePayload.url || urlInput?.value || '');
+      showToast('Tautan video berhasil disalin!', 'success');
+    }
+
+    async function copyTextToClipboard(text) {
+      if (!text) return false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    async function downloadVideo(videoId, btnElement) {
+      const videoObj = findVideoById(videoId);
+      if (!videoObj || !videoObj.url) return;
+
+      const icon = btnElement ? btnElement.querySelector('.download-icon') : null;
+      const label = btnElement ? btnElement.querySelector('.download-label') : null;
+
+      if (icon) icon.className = 'download-icon fa-solid fa-spinner fa-spin text-xl text-amber-400';
+      if (label) label.textContent = 'Proses...';
+
+      showToast('Menyiapkan unduhan video...', 'info');
+
+      const safeFileName =
+        (videoObj.title || 'waslamreels-video')
+          .replace(/[^a-zA-Z0-9\s-_]/g, '')
+          .trim()
+          .replace(/\s+/g, '_')
+          .slice(0, 45) + '.mp4';
+
+      try {
+        const response = await fetch(videoObj.url);
+        if (!response.ok) throw new Error('Network error');
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = safeFileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        showToast('Video berhasil diunduh!', 'success');
+      } catch (err) {
+        const a = document.createElement('a');
+        a.href = videoObj.url;
+        a.target = '_blank';
+        a.download = safeFileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Membuka tautan unduhan video...', 'warning');
+      } finally {
+        if (icon) icon.className = 'download-icon fa-solid fa-download text-xl text-amber-300';
+        if (label) label.textContent = 'Unduh';
+      }
+    }
+
+    function handleLocalFilesSelected(event) {
+      const files = Array.from(event.target.files || []);
+      const videoFiles = files.filter(
+        file => file.type.startsWith('video/') || /\.(mp4|mkv|webm|mov|avi|3gp|m4v)$/i.test(file.name)
+      );
+
+      if (videoFiles.length === 0) {
+        showToast('Tidak ditemukan file video di folder yang dipilih', 'warning');
+        return;
+      }
+
+      localVideos.forEach(v => {
+        if (v.url && v.url.startsWith('blob:')) {
+          URL.revokeObjectURL(v.url);
+        }
+      });
+
+      const mappedLocal = videoFiles.map((file, idx) => {
+        const cleanTitle = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+        const folderPath = file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : 'Galeri HP';
+        return {
+          id: `local-${idx}-${file.name}-${file.size}`,
+          title: cleanTitle,
+          author: folderPath,
+          url: URL.createObjectURL(file),
+          sizeText: formatFileSize(file.size),
+          likes: 0,
+          isLocal: true
+        };
+      });
+
+      localVideos = shuffleArray(mappedLocal);
+      renderLocalVideosList();
+      updateProfileStats();
+      showToast(`${localVideos.length} video dari HP siap diputar acak!`, 'success');
+    }
+
+    function renderLocalVideosList() {
+      const listContainer = document.getElementById('local-videos-list');
+      const countSpan = document.getElementById('folder-list-count');
+      const playAllBtn = document.getElementById('play-all-local-btn');
+      const localBadge = document.getElementById('local-count-badge');
+
+      countSpan.textContent = localVideos.length;
+      localBadge.textContent = localVideos.length;
+
+      if (localVideos.length > 0) {
+        playAllBtn.classList.remove('hidden');
+        localBadge.classList.remove('hidden');
+      } else {
+        playAllBtn.classList.add('hidden');
+        localBadge.classList.add('hidden');
+      }
+
+      listContainer.innerHTML = '';
+
+      localVideos.forEach((vid, index) => {
+        const row = document.createElement('div');
+        row.onclick = () => playLocalFeedAt(index);
+        row.className =
+          'cursor-pointer flex items-center gap-3 p-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/20 transition active:scale-[0.99]';
+
+        row.innerHTML = `
+          <div class="w-12 h-16 rounded-xl bg-black overflow-hidden relative flex-shrink-0 border border-amber-500/30">
+            <video src="${vid.url}#t=0.5" muted preload="metadata" class="w-full h-full object-cover"></video>
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center text-amber-300 text-xs">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold text-amber-100 truncate">${escapeHtml(vid.title)}</h4>
+            <p class="text-[11px] text-amber-300/70 mt-0.5 flex items-center gap-2">
+              <span><i class="fa-solid fa-folder text-[10px] mr-1"></i>${escapeHtml(vid.author)}</span>
+              <span>•</span>
+              <span>${vid.sizeText}</span>
+            </p>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-waslim-gradient text-stone-950 flex items-center justify-center text-xs shadow">
+            <i class="fa-solid fa-play ml-0.5"></i>
+          </div>
+        `;
+        listContainer.appendChild(row);
+      });
+    }
+
+    function playLocalFeedAt(index) {
+      if (localVideos.length === 0) {
+        switchTab('folder');
+        return;
+      }
+      currentFeedMode = 'local';
+      updateFeedSourcePills();
+      setSourceStatus(`Folder HP Acak (${localVideos.length} video)`, 'local');
+      switchTab('reels', false);
+      renderVirtualFeed(localVideos, index);
+    }
+
+    function switchTab(tabName, autoRender = true) {
+      const viewReels = document.getElementById('view-reels');
+      const viewFolder = document.getElementById('view-folder');
+      const viewProfile = document.getElementById('view-profile');
+      const topHeader = document.getElementById('top-header');
+
+      const navReels = document.getElementById('nav-reels');
+      const navFolder = document.getElementById('nav-folder');
+      const navProfile = document.getElementById('nav-profile');
+
+      viewReels.classList.add('hidden');
+      viewFolder.classList.add('hidden');
+      viewProfile.classList.add('hidden');
+
+      navReels.className = 'flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1';
+      navFolder.className = 'flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-24 py-1';
+      navProfile.className = 'relative flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1';
+
+      if (tabName === 'reels') {
+        viewReels.classList.remove('hidden');
+        topHeader.classList.remove('hidden');
+        navReels.className = 'flex flex-col items-center justify-center gap-1 text-amber-400 transition w-20 py-1';
+        if (activeVideoElement && activeVideoElement.paused) {
+          activeVideoElement.play().catch(() => {});
+        }
+      } else if (tabName === 'folder') {
+        viewFolder.classList.remove('hidden');
+        topHeader.classList.add('hidden');
+        navFolder.className = 'flex flex-col items-center justify-center gap-1 text-amber-400 transition w-24 py-1';
+        if (activeVideoElement) activeVideoElement.pause();
+      } else if (tabName === 'profile') {
+        viewProfile.classList.remove('hidden');
+        topHeader.classList.add('hidden');
+        navProfile.className = 'relative flex flex-col items-center justify-center gap-1 text-amber-400 transition w-20 py-1';
+        if (activeVideoElement) activeVideoElement.pause();
+        renderLikedVideosGrid();
+      }
+    }
+
+    function switchFeedSource(mode) {
+      if (mode === 'local' && localVideos.length === 0) {
+        switchTab('folder');
+        showToast('Pilih video dari folder HP terlebih dahulu', 'info');
+        return;
+      }
+
+      currentFeedMode = mode;
+      updateFeedSourcePills();
+      switchTab('reels', false);
+
+      if (mode === 'online') {
+        const hasFallbackOnly = onlineVideos.length > 0 && onlineVideos[0].isFallback;
+        setSourceStatus(
+          hasFallbackOnly ? 'Mode Offline (Acak)' : `Acak • ${onlineVideos.length} video`,
+          hasFallbackOnly ? 'offline' : 'online'
+        );
+        renderVirtualFeed(onlineVideos, 0);
+      } else {
+        setSourceStatus(`Folder HP Acak (${localVideos.length} video)`, 'local');
+        renderVirtualFeed(localVideos, 0);
+      }
+    }
+
+    function updateFeedSourcePills() {
+      const pillOnline = document.getElementById('pill-online');
+      const pillLocal = document.getElementById('pill-local');
+
+      if (currentFeedMode === 'online') {
+        pillOnline.className = 'px-2.5 py-1 rounded-full bg-waslim-gradient text-stone-950 transition-all';
+        pillLocal.className = 'px-2.5 py-1 rounded-full text-amber-100/80 hover:text-white transition-all flex items-center gap-1';
+      } else {
+        pillOnline.className = 'px-2.5 py-1 rounded-full text-amber-100/80 hover:text-white transition-all';
+        pillLocal.className = 'px-2.5 py-1 rounded-full bg-waslim-gradient text-stone-950 transition-all flex items-center gap-1';
+      }
+    }
+
+    function updateProfileStats() {
+      document.getElementById('stat-liked-count').textContent = likedVideos.length;
+      document.getElementById('stat-local-count').textContent = localVideos.length;
+      document.getElementById('stat-online-count').textContent = onlineVideos.length;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      let iconHtml = '<i class="fa-solid fa-circle-info text-amber-400"></i>';
+      if (type === 'success') iconHtml = '<i class="fa-solid fa-circle-check text-amber-400"></i>';
+      if (type === 'warning') iconHtml = '<i class="fa-solid fa-triangle-exclamation text-amber-400"></i>';
+
+      toast.className =
+        'px-4 py-2.5 rounded-2xl bg-[#1f1910]/95 backdrop-blur-md border border-amber-400/40 text-amber-100 text-xs font-semibold shadow-xl flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `${iconHtml}<span>${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function formatNumber(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'Jt';
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'Rb';
+      return String(num);
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return '0 MB';
+      const mb = bytes / (1024 * 1024);
+      return mb < 1 ? `${(bytes / 1024).toFixed(0)} KB` : `${mb.toFixed(1)} MB`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeJs(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
