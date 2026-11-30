@@ -8,10 +8,10 @@ Android app > "Add fingerprint". Google Sign-In checks the
 SHA-1: with only the SHA-256 it fails with
 "No credentials available".
 
-Package name: com.webapp.kal4g3sgt.otoys
+Package name: com.webapp.kal4g3sgt.otoygith
 
-SHA-1:    A1:E9:73:38:2E:03:84:A3:29:CC:85:6A:F0:0A:6D:25:BA:89:E3:C8
-SHA-256:  FF:64:54:CB:69:C6:CF:72:5D:93:09:8B:57:72:A4:50:8A:ED:85:01:C1:FC:7F:CD:B2:C5:E7:ED:BC:8D:D7:49
+SHA-1:    39:A9:97:FC:07:F6:C6:BB:71:3B:56:44:C0:52:62:B7:EB:17:6B:0E
+SHA-256:  73:95:69:33:96:19:39:6F:26:98:C4:98:30:4E:B2:D5:03:02:B8:BC:34:1B:2F:92:A8:2B:63:9B:CD:6F:C8:64
 
 You only do this ONCE per app. The same signing key is used
 for every future build. No need to update on each build.
