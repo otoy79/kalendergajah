@@ -1,3 +1,123 @@
-[
- 
-]
+{
+  "updatedAt": "2026-12-03T18:17:43.974Z",
+  "totalBaris": 3,
+  "data": [
+    {
+      "baris": 2,
+      "tanggal": {
+        "val": "2027-01-01",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "X",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "X",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "X",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "X",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "X Tahun Baru Masehi 2027",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 3,
+      "tanggal": {
+        "val": "2027-02-01",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 4,
+      "tanggal": {
+        "val": "2027-03-01",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    }
+  ]
+}
