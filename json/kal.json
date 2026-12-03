@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-03T18:17:43.974Z",
-  "totalBaris": 3,
+  "updatedAt": "2026-12-03T18:47:02.467Z",
+  "totalBaris": 15,
   "data": [
     {
       "baris": 2,
@@ -102,6 +102,474 @@
       },
       "C": {
         "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 5,
+      "tanggal": {
+        "val": "2027-01-04",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 6,
+      "tanggal": {
+        "val": "2027-01-05",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "X Isra' Mi'raj Nabi Muhammad ﷺ",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 7,
+      "tanggal": {
+        "val": "2027-01-06",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 8,
+      "tanggal": {
+        "val": "2027-01-07",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 9,
+      "tanggal": {
+        "val": "2027-01-08",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 10,
+      "tanggal": {
+        "val": "2027-01-09",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 11,
+      "tanggal": {
+        "val": "2027-01-10",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 12,
+      "tanggal": {
+        "val": "2027-01-11",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 13,
+      "tanggal": {
+        "val": "2027-01-12",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 14,
+      "tanggal": {
+        "val": "2027-01-13",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 15,
+      "tanggal": {
+        "val": "2027-01-14",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "O",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "3",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "D": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "keterangan": {
+        "val": "",
+        "bg": null,
+        "color": null,
+        "bold": false
+      }
+    },
+    {
+      "baris": 16,
+      "tanggal": {
+        "val": "15/1/2027",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "A": {
+        "val": "1",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "B": {
+        "val": "2",
+        "bg": null,
+        "color": null,
+        "bold": false
+      },
+      "C": {
+        "val": "3",
         "bg": null,
         "color": null,
         "bold": false
