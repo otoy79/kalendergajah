@@ -1,0 +1,37 @@
+name: Convert kal.xlsx to JSON
+
+on:
+  push:
+    paths:
+      - 'xlsx/kal.xlsx'
+  workflow_dispatch: # Supaya bisa dijalankan manual dari tab Actions di GitHub
+
+permissions:
+  contents: write # Wajib agar bot bisa menyimpan file json/kal.json ke repo
+
+jobs:
+  build-json:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ExcelJS
+        run: npm install exceljs
+
+      - name: Jalankan Script Konversi XLSX ke JSON
+        run: node scripts/convert.js
+
+      - name: Commit & Push file JSON hasil bot
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add json/kal.json
+          git diff --staged --quiet || git commit -m "Bot: Update json/kal.json dari kal.xlsx"
+          git push
