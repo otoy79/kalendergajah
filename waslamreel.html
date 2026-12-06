@@ -4,6 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>WaslamReels - Wawasan Islam</title>
+
+  <!-- META PREVIEW WHATSAPP / OPEN GRAPH -->
+  <meta name="description" content="Kumpulan video kajian & wawasan Islam singkat di WaslamReels." />
+  <meta name="theme-color" content="#F59E0B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://otoy79.github.io/waslimvideos/" />
+  <meta property="og:title" content="WaslamReels - Wawasan Islam" />
+  <meta property="og:description" content="Tonton & bagikan video kajian dan wawasan Islam singkat langsung di WaslamReels." />
+  <meta property="og:image" content="https://otoy79.github.io/waslimvideos/img/waslam512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+
+  <!-- TWITTER / X CARD -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WaslamReels - Wawasan Islam" />
+  <meta name="twitter:description" content="Tonton & bagikan video kajian dan wawasan Islam singkat langsung di WaslamReels." />
+  <meta name="twitter:image" content="https://otoy79.github.io/waslimvideos/img/waslam512.png" />
+
+  <!-- IKON & PWA -->
+  <link id="pwa-manifest-link" rel="manifest" />
+  <link rel="icon" type="image/png" href="img/waslam80.png" />
+  <link rel="apple-touch-icon" href="img/waslam512.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WaslamReels" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,15 +101,32 @@
       overflow: hidden;
     }
 
+    .status-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .status-strip {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .waslam-loader-ring {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .waslam-spinner {
-      width: 48px;
-      height: 48px;
-      border: 4px solid rgba(251, 191, 36, 0.2);
+      position: absolute;
+      inset: 0;
+      border: 4px solid rgba(251, 191, 36, 0.22);
       border-top-color: #FBBF24;
       border-right-color: #F59E0B;
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+      animation: spin 0.85s linear infinite;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
     }
 
     @keyframes spin {
@@ -158,42 +201,38 @@
 
   <div id="app-shell" class="relative w-full h-[100dvh] sm:w-[420px] sm:h-[94dvh] sm:rounded-[34px] sm:border-[3px] sm:border-amber-500/30 sm:shadow-[0_0_50px_rgba(245,158,11,0.2)] bg-black overflow-hidden flex flex-col">
 
-    <!-- HEADER ATAS MELAYANG -->
-    <header id="top-header" class="absolute top-0 left-0 right-0 z-30 pt-3 pb-6 px-3.5 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none flex flex-col gap-2">
-      <div class="flex items-center justify-between w-full">
-        <div class="flex items-center gap-2 pointer-events-auto">
-          <div class="w-8 h-8 rounded-xl bg-waslim-gradient flex items-center justify-center shadow-lg shadow-amber-500/30 text-stone-950 font-bold">
-            <i class="fa-solid fa-mosque text-sm"></i>
+    <!-- HEADER ATAS MELAYANG (RINGKAS) -->
+    <header id="top-header" class="absolute top-0 left-0 right-0 z-30 pt-3.5 pb-6 px-4 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none flex flex-col gap-2">
+      <div class="flex items-center justify-between w-full gap-2">
+        <div class="flex items-center gap-2 pointer-events-auto min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-waslim-gradient p-0.5 flex items-center justify-center shadow-lg shadow-amber-500/30 overflow-hidden flex-shrink-0">
+            <img src="img/waslam80.png" alt="Logo WaslamReels" class="w-full h-full object-cover rounded-[10px]" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <i class="fa-solid fa-mosque text-sm text-stone-950 hidden"></i>
           </div>
-          <div>
-            <h1 class="text-sm font-extrabold tracking-tight leading-none text-waslim-gradient">
+          <div class="min-w-0">
+            <h1 class="text-[13px] font-extrabold tracking-tight leading-none text-waslim-gradient truncate">
               WaslamReels
             </h1>
-            <p class="text-[10px] text-amber-200/80 font-medium tracking-wide">Wawasan Islam</p>
+            <p class="text-[9.5px] text-amber-200/75 font-medium tracking-wide truncate mt-0.5">Wawasan Islam</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 pointer-events-auto">
-          <div class="flex bg-black/60 backdrop-blur-md p-0.5 rounded-full border border-amber-400/30 text-[11px] font-semibold">
-            <button id="pill-online" type="button" onclick="switchFeedSource('online')" class="px-2.5 py-1 rounded-full bg-waslim-gradient text-stone-950 transition-all">
-              Kajian
-            </button>
-            <button id="pill-local" type="button" onclick="switchFeedSource('local')" class="px-2.5 py-1 rounded-full text-amber-100/80 hover:text-white transition-all flex items-center gap-1">
-              <span>Folder HP</span>
-              <span id="local-count-badge" class="hidden bg-amber-500 text-stone-950 text-[10px] px-1.5 rounded-full font-bold">0</span>
-            </button>
-          </div>
+        <div class="flex items-center gap-1.5 pointer-events-auto flex-shrink-0">
+          <button style="display:none;" id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" title="Instal Aplikasi WaslamReels" class="h-7 px-2 rounded-full bg-waslim-gradient text-stone-950 text-[9.5px] font-extrabold shadow-sm hover:brightness-105 active:scale-90 transition flex items-center gap-1">
+            <i class="fa-solid fa-download text-[9px]"></i>
+            <span>Instal</span>
+          </button>
 
-          <button id="global-mute-btn" type="button" onclick="toggleGlobalMute()" title="Aktifkan/Matikan Suara" class="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-amber-400/30 flex items-center justify-center text-amber-300 hover:bg-amber-500/20 active:scale-90 transition">
-            <i id="global-mute-icon" class="fa-solid fa-volume-xmark text-xs"></i>
+          <button id="global-mute-btn" type="button" onclick="toggleGlobalMute()" title="Aktifkan/Matikan Suara" class="w-7 h-7 rounded-full bg-black/65 backdrop-blur-md border border-amber-400/30 flex items-center justify-center text-amber-300 hover:bg-amber-500/20 active:scale-90 transition">
+            <i id="global-mute-icon" class="fa-solid fa-volume-xmark text-[11px]"></i>
           </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-between pointer-events-auto gap-1.5">
+      <div class="flex items-center justify-between pointer-events-auto gap-2">
         <div id="source-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-amber-400/25 text-[10px] font-semibold text-amber-200 truncate">
           <span id="source-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0"></span>
-          <span id="source-status-text" class="truncate">Menyiapkan kajian acak...</span>
+          <span id="source-status-text" class="truncate">Geser kiri/kanan antar menu • Menyiapkan...</span>
         </div>
 
         <div class="flex items-center gap-1.5 flex-shrink-0">
@@ -217,14 +256,19 @@
     </div>
 
     <!-- AREA KONTEN UTAMA -->
-    <main class="relative flex-1 w-full overflow-hidden">
+    <main id="main-content-area" class="relative flex-1 w-full overflow-hidden">
 
       <!-- 1. VIEW BERANDA / REELS FEED -->
       <section id="view-reels" class="w-full h-full relative">
         <div id="reels-container" class="reels-feed"></div>
 
+        <!-- INITIAL LOADER DENGAN LOGO img/waslam80.png -->
         <div id="initial-loader" class="absolute inset-0 z-20 bg-[#120f0a] flex flex-col items-center justify-center p-6 text-center transition-opacity duration-200">
-          <div class="waslim-spinner mb-4"></div>
+          <div class="waslam-loader-ring mb-4">
+            <div class="waslam-spinner"></div>
+            <img src="img/waslam80.png" alt="Logo WaslamReels" class="w-12 h-12 rounded-full object-cover shadow-md" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <i class="fa-solid fa-mosque text-xl text-amber-400 hidden"></i>
+          </div>
           <h2 class="text-base font-bold text-amber-300">Memuat WaslamReels...</h2>
           <p class="text-xs text-amber-100/65 mt-1">Mengambil & mengacak daftar wawasan Islam...</p>
           <button type="button" onclick="forceLoadFallbackNow()" class="mt-4 px-4 py-2 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold hover:bg-amber-500/30 transition">
@@ -233,7 +277,127 @@
         </div>
       </section>
 
-      <!-- 2. VIEW PILIH VIDEO DARI FOLDER HP -->
+      <!-- 2. VIEW STATUS VIDEO (KARTU MEMANJANG DI ATAS ALA WA + FORM DI BAWAH + KAMERA + HAPUS MILIK SENDIRI) -->
+      <section id="view-status" class="hidden w-full h-full bg-[#120f0a] overflow-y-auto pt-4 pb-24 px-4">
+        <div class="max-w-md mx-auto space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-amber-300 flex items-center gap-2">
+                <span>Status Video</span>
+                <span id="status-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">0 / 50</span>
+              </h2>
+              <p class="text-[11px] text-amber-100/60">Geser kiri/kanan pindah menu • Maks. 50 video</p>
+            </div>
+            <button type="button" onclick="loadStatusVideos(true)" class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-bold text-amber-300 hover:bg-amber-500/25 transition flex items-center gap-1">
+              <i class="fa-solid fa-rotate text-[10px]"></i>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <!-- BARIS KARTU VIDEO STATUS MEMANJANG DI ATAS -->
+          <div>
+            <div id="status-cards-strip" class="status-strip flex items-stretch gap-2.5 overflow-x-auto pb-1">
+              <button
+                type="button"
+                onclick="focusStatusUploadForm(true)"
+                class="w-24 h-36 rounded-2xl bg-gradient-to-b from-amber-500/25 via-stone-900 to-stone-950 border border-amber-400/40 p-2 flex flex-col justify-between items-center text-center flex-shrink-0 active:scale-95 transition shadow-md"
+              >
+                <div class="w-11 h-11 rounded-full bg-waslim-gradient text-stone-950 flex items-center justify-center text-lg font-extrabold shadow">
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+                <div>
+                  <div class="text-[11px] font-extrabold text-amber-300 leading-tight">Buat Status</div>
+                  <div class="text-[9.5px] text-amber-100/65 mt-0.5">Kamera / Video</div>
+                </div>
+              </button>
+
+              <div id="status-cards-dynamic" class="flex items-stretch gap-2.5">
+                <div class="w-40 h-36 rounded-2xl bg-black/40 border border-amber-500/15 flex items-center justify-center text-[11px] text-amber-100/50 px-3 text-center flex-shrink-0">
+                  Memuat status...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORM NAMA, JUDUL STATUS, KAMERA / FILE & UNGGAH DI BAWAH -->
+          <form id="status-upload-form" onsubmit="handleStatusUpload(event)" class="rounded-2xl bg-gradient-to-br from-amber-500/15 via-stone-900 to-stone-950 border border-amber-400/30 p-3.5 space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-300">Unggah Status Baru (Maks. 20 MB)</span>
+              <span class="text-[10px] text-amber-200/65">Klik kartu = Layar Penuh</span>
+            </div>
+
+            <input
+              id="status-author-input"
+              type="text"
+              maxlength="30"
+              placeholder="Nama Anda (contoh: Sahabat)"
+              class="w-full px-3 py-2 rounded-xl bg-black/65 border border-amber-500/25 text-xs text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400"
+            />
+
+            <input
+              id="status-caption-input"
+              type="text"
+              maxlength="120"
+              placeholder="Judul status singkat..."
+              class="w-full px-3 py-2 rounded-xl bg-black/65 border border-amber-500/25 text-xs text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400"
+            />
+
+            <div class="grid grid-cols-2 gap-2">
+              <label for="status-camera-input" class="cursor-pointer py-2 px-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold hover:bg-amber-500/25 transition flex items-center justify-center gap-1.5 truncate">
+                <i class="fa-solid fa-video text-amber-400"></i>
+                <span>Kamera Video</span>
+              </label>
+              <input
+                id="status-camera-input"
+                type="file"
+                accept="video/*"
+                capture="environment"
+                class="hidden"
+                onchange="onStatusFilePicked(event)"
+              />
+
+              <label for="status-file-input" class="cursor-pointer py-2 px-2.5 rounded-xl bg-black/60 border border-dashed border-amber-400/45 text-amber-200 text-[11px] font-semibold hover:bg-amber-500/10 transition flex items-center justify-center gap-1.5 truncate">
+                <i class="fa-solid fa-film text-amber-400"></i>
+                <span>Pilih Galeri</span>
+              </label>
+              <input
+                id="status-file-input"
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime,video/*"
+                class="hidden"
+                onchange="onStatusFilePicked(event)"
+              />
+            </div>
+
+            <div id="status-file-label" class="px-2.5 py-1.5 rounded-lg bg-black/45 border border-amber-500/15 text-[11px] text-amber-100/75 truncate">
+              Belum ada video dipilih
+            </div>
+
+            <button id="status-submit-btn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-waslim-gradient text-stone-950 text-xs font-extrabold shadow-md shadow-amber-500/25 hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Unggah Status</span>
+            </button>
+          </form>
+
+          <!-- DAFTAR STATUS MILIK USER SENDIRI UNTUK DIHAPUS -->
+          <div id="my-status-section" class="rounded-2xl bg-[#18130c] border border-amber-500/20 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-user-check text-[11px]"></i>
+                <span>Status Saya</span>
+              </span>
+              <span id="my-status-count" class="text-[10px] text-amber-100/60">0 status</span>
+            </div>
+            <div id="my-status-list" class="space-y-2">
+              <p class="text-[11px] text-amber-100/50 text-center py-2">
+                Status yang Anda unggah dari perangkat ini akan muncul di sini dan bisa Anda hapus sendiri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. VIEW PILIH VIDEO DARI FOLDER HP -->
       <section id="view-folder" class="hidden w-full h-full bg-[#120f0a] overflow-y-auto pt-6 pb-24 px-5">
         <div class="max-w-md mx-auto">
           <div class="rounded-3xl bg-gradient-to-br from-amber-500/20 via-amber-600/10 to-stone-900 border border-amber-400/30 p-6 text-center shadow-xl">
@@ -280,12 +444,13 @@
         </div>
       </section>
 
-      <!-- 3. VIEW PROFIL & VIDEO DISUKAI -->
+      <!-- 4. VIEW PROFIL & VIDEO DISUKAI -->
       <section id="view-profile" class="hidden w-full h-full bg-[#120f0a] overflow-y-auto pb-24">
         <div class="relative pt-8 pb-6 px-5 bg-gradient-to-b from-amber-500/25 via-amber-600/10 to-transparent border-b border-amber-500/20 text-center">
-          <div class="w-20 h-20 mx-auto rounded-full p-1 bg-waslim-gradient shadow-lg shadow-amber-500/30">
-            <div class="w-full h-full rounded-full bg-stone-900 flex items-center justify-center text-amber-400 text-3xl">
-              <i class="fa-solid fa-user-check"></i>
+          <div class="w-24 h-24 mx-auto rounded-full p-1 bg-waslim-gradient shadow-lg shadow-amber-500/30">
+            <div class="w-full h-full rounded-full bg-stone-900 overflow-hidden flex items-center justify-center text-amber-400 text-3xl">
+              <img src="img/waslam512.png" alt="Profil WaslamReels" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <i class="fa-solid fa-user-check hidden"></i>
             </div>
           </div>
           <h2 class="mt-3 text-lg font-extrabold text-white">Sahabat WaslamReels</h2>
@@ -334,28 +499,134 @@
 
     </main>
 
-    <!-- NAVIGASI BAWAH -->
-    <nav class="relative z-30 h-16 bg-[#14100a]/95 backdrop-blur-lg border-t border-amber-500/25 px-4 flex items-center justify-around">
-      <button type="button" onclick="switchTab('reels')" id="nav-reels" class="flex flex-col items-center justify-center gap-1 text-amber-400 transition w-20 py-1">
-        <i class="fa-solid fa-house text-lg"></i>
-        <span class="text-[11px] font-bold">Beranda</span>
-      </button>
+    <!-- MODAL PEMUTAR STATUS LAYAR PENUH (GESER KANAN / KIRI ANTAR STATUS + HAPUS MILIK SENDIRI) -->
+    <div id="status-viewer-modal" class="hidden absolute inset-0 z-50 bg-black flex flex-col">
+      <div id="status-story-bars" class="absolute top-2.5 left-3 right-3 z-20 flex items-center gap-1"></div>
 
-      <button type="button" onclick="switchTab('folder')" id="nav-folder" class="flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-24 py-1">
-        <div class="w-10 h-7 rounded-xl bg-waslim-gradient text-stone-950 flex items-center justify-center shadow-md shadow-amber-500/25">
-          <i class="fa-solid fa-folder-open text-sm"></i>
+      <div class="absolute top-6 left-0 right-0 z-20 px-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full border border-amber-400/25">
+          <span id="status-viewer-author" class="text-xs font-extrabold text-amber-300 truncate">@Sahabat</span>
+          <span id="status-viewer-counter" class="text-[10px] text-amber-100/70 flex-shrink-0">1/1</span>
         </div>
-        <span class="text-[11px] font-semibold">Folder HP</span>
+
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button
+            id="status-viewer-delete-btn"
+            type="button"
+            onclick="deleteCurrentViewedStatus()"
+            class="hidden px-2.5 h-9 rounded-full bg-red-600/85 hover:bg-red-600 text-white text-[11px] font-bold flex items-center gap-1 shadow transition"
+          >
+            <i class="fa-solid fa-trash text-[10px]"></i>
+            <span>Hapus</span>
+          </button>
+
+          <button type="button" onclick="closeStatusViewerModal()" class="w-9 h-9 rounded-full bg-black/60 border border-amber-400/35 text-amber-200 flex items-center justify-center hover:bg-black/80">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="status-viewer-stage" class="relative flex-1 flex items-center justify-center bg-black overflow-hidden">
+        <video id="status-viewer-video" class="w-full h-full object-contain" playsinline autoplay controls></video>
+
+        <button type="button" onclick="stepStatusViewer(-1)" title="Status Sebelumnya" class="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/45 text-amber-300 items-center justify-center hover:bg-black/70">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <button type="button" onclick="stepStatusViewer(1)" title="Status Berikutnya" class="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/45 text-amber-300 items-center justify-center hover:bg-black/70">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+
+      <div class="p-4 bg-[#14100a] border-t border-amber-500/20 flex items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <p id="status-viewer-caption" class="text-xs font-semibold text-amber-100 leading-snug line-clamp-2"></p>
+          <p class="text-[10px] text-amber-300/65 mt-0.5">Geser ke kiri/kanan untuk pindah status</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="stepStatusViewer(-1)" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold active:scale-95">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button type="button" onclick="stepStatusViewer(1)" class="px-3 py-2 rounded-xl bg-waslim-gradient text-stone-950 text-xs font-extrabold active:scale-95">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="relative z-30 h-16 bg-[#14100a]/95 backdrop-blur-lg border-t border-amber-500/25 px-3 flex items-center justify-around">
+      <button type="button" onclick="switchTab('reels')" id="nav-reels" class="flex flex-col items-center justify-center gap-1 text-amber-400 transition w-16 py-1">
+        <i class="fa-solid fa-house text-base"></i>
+        <span class="text-[10.5px] font-bold">Beranda</span>
       </button>
 
-      <button type="button" onclick="switchTab('profile')" id="nav-profile" class="relative flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1">
-        <i class="fa-solid fa-user text-lg"></i>
-        <span class="text-[11px] font-semibold">Profil</span>
-        <span id="nav-liked-dot" class="hidden absolute top-1 right-5 w-2 h-2 rounded-full bg-amber-400"></span>
+      <button type="button" onclick="switchTab('status')" id="nav-status" class="flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-16 py-1">
+        <i class="fa-solid fa-circle-dot text-base"></i>
+        <span class="text-[10.5px] font-semibold">Status</span>
+      </button>
+
+      <button type="button" onclick="switchTab('folder')" id="nav-folder" class="flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1">
+        <div class="w-9 h-6 rounded-xl bg-waslim-gradient text-stone-950 flex items-center justify-center shadow-md shadow-amber-500/25">
+          <i class="fa-solid fa-folder-open text-xs"></i>
+        </div>
+        <span class="text-[10.5px] font-semibold">Folder HP</span>
+      </button>
+
+      <button type="button" onclick="switchTab('profile')" id="nav-profile" class="relative flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-16 py-1">
+        <i class="fa-solid fa-user text-base"></i>
+        <span class="text-[10.5px] font-semibold">Profil</span>
+        <span id="nav-liked-dot" class="hidden absolute top-1 right-3.5 w-2 h-2 rounded-full bg-amber-400"></span>
       </button>
     </nav>
 
     <div id="toast-container" class="pointer-events-none fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[340px] flex flex-col items-center gap-2"></div>
+
+    <!-- BOTTOM SHEET KOMENTAR BERSAMA -->
+    <div id="comment-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end" onclick="if(event.target === this) closeCommentModal()">
+      <div class="w-full max-h-[82%] bg-[#18130c] border-t border-amber-500/30 rounded-t-3xl p-4 pb-6 shadow-2xl flex flex-col">
+        <div class="w-10 h-1 bg-amber-400/30 rounded-full mx-auto mb-3 flex-shrink-0"></div>
+
+        <div class="flex items-center justify-between pb-2.5 border-b border-amber-500/20 flex-shrink-0">
+          <div>
+            <h3 id="comment-modal-header" class="text-sm font-extrabold text-amber-300">Komentar (0)</h3>
+            <p id="comment-modal-video-title" class="text-[11px] text-amber-100/65 truncate max-w-[230px]"></p>
+          </div>
+
+          <button type="button" onclick="closeCommentModal()" class="w-8 h-8 rounded-full bg-white/10 text-amber-200 flex items-center justify-center hover:bg-white/20">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <div id="comments-list" class="flex-1 overflow-y-auto py-3 space-y-2.5 min-h-[110px]"></div>
+
+        <form id="comment-form" onsubmit="submitCommentForm(event)" class="pt-2.5 border-t border-amber-500/20 flex flex-col gap-2 flex-shrink-0">
+          <input
+            id="comment-author-input"
+            type="text"
+            maxlength="30"
+            placeholder="Nama Anda (opsional, default: Sahabat)"
+            class="w-full px-3 py-2 rounded-xl bg-black/60 border border-amber-500/25 text-xs text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400"
+          />
+          <textarea
+            id="comment-text-input"
+            rows="3"
+            required
+            maxlength="500"
+            placeholder="Tulis komentar atau catatan kajian di sini..."
+            onkeydown="if((event.ctrlKey || event.metaKey) && event.key === 'Enter'){ event.preventDefault(); document.getElementById('comment-form').requestSubmit(); }"
+            class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-amber-500/25 text-xs text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 resize-none leading-relaxed"
+          ></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] text-amber-100/45">Maks. 500 karakter</span>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-waslim-gradient text-stone-950 text-xs font-extrabold hover:brightness-110 active:scale-95 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-paper-plane text-[11px]"></i>
+              <span>Kirim Komentar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- BOTTOM SHEET SHARE -->
     <div id="share-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end" onclick="if(event.target === this) closeShareModal()">
@@ -420,7 +691,10 @@
       <div class="relative flex-1 flex items-center justify-center bg-black">
         <video id="modal-video" class="w-full h-full object-contain" playsinline loop controls></video>
         <div id="modal-spinner" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div class="waslim-spinner"></div>
+          <div class="waslam-loader-ring">
+            <div class="waslam-spinner"></div>
+            <img src="img/waslam80.png" alt="Logo WaslamReels" class="w-11 h-11 rounded-full object-cover" onerror="this.style.display='none'" />
+          </div>
         </div>
       </div>
 
@@ -433,13 +707,836 @@
   </div>
 
   <script>
-    // =========================================================================
-    // SUMBER JSON: UTAMA (1 FILE) + FALLBACK CADANGAN (JIKA UTAMA GAGAL)
-    // Tidak digabung agar jumlah video selalu tepat sesuai isi JSON Boss!
-    // =========================================================================
+    const WEBSITE_BASE_URL = 'https://otoy79.github.io/waslimvideos/';
+    const COMMENT_API_URL = 'https://script.google.com/macros/s/AKfycbzOM4XuIAog8IL8vJu96Hkgbc7b2jORZcQHGSRLmxpIkcvJRRbANhtaJhBssPTRgdQw/exec';
+    const SUPABASE_URL = 'https://wymsxdzbttigkghsntcy.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5bXN4ZHpidHRpZ2tnaHNudGN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MDc1MzQsImV4cCI6MjExMjA4MzUzNH0.xqVxwQMgdPjD4r-gChNj8_D2CcI3L3sUIQ1kDJcUMyE';
+    const STATUS_BUCKET = 'status-videos';
+    const STATUS_TABLE = 'status_videos';
+    const MAX_STATUS_VIDEOS = 50;
+    const MAX_STATUS_BYTES = 20 * 1024 * 1024;
+    const MIN_RAMAI_LIKES = 1200;
+
+    const STORAGE_LIKES_KEY = 'waslamreels_liked_videos_v1';
+    const STORAGE_COMMENTS_KEY = 'waslamreels_comments_v1';
+    const STORAGE_DEVICE_ID_KEY = 'waslamreels_device_id_v1';
+    const STORAGE_OWN_STATUS_IDS_KEY = 'waslamreels_own_status_ids_v1';
+    const NAV_TAB_ORDER = ['reels', 'status', 'folder', 'profile'];
+
+    let deferredPwaPrompt = null;
+    let activeCommentVideoId = null;
+    let commentsMap = {};
+    let statusList = [];
+    let selectedStatusFile = null;
+    let activeStatusViewerIndex = 0;
+    let currentActiveTab = 'reels';
+    let ownStatusIds = new Set();
+
+    function getOrCreateDeviceId() {
+      try {
+        let devId = localStorage.getItem(STORAGE_DEVICE_ID_KEY);
+        if (!devId) {
+          devId = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(STORAGE_DEVICE_ID_KEY, devId);
+        }
+        return devId;
+      } catch (e) {
+        return 'dev_session_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    function loadOwnStatusIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_OWN_STATUS_IDS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) ownStatusIds = new Set(arr.map(String));
+        }
+      } catch (e) {}
+    }
+
+    function saveOwnStatusIds() {
+      try {
+        localStorage.setItem(STORAGE_OWN_STATUS_IDS_KEY, JSON.stringify([...ownStatusIds]));
+      } catch (e) {}
+    }
+
+    function isOwnStatus(item) {
+      if (!item) return false;
+      const myDevId = getOrCreateDeviceId();
+      if (item.owner_device_id && String(item.owner_device_id) === String(myDevId)) {
+        return true;
+      }
+      if (item.id !== undefined && item.id !== null && ownStatusIds.has(String(item.id))) {
+        return true;
+      }
+      return false;
+    }
+
+    function boostLikesAboveThousand(rawLikes) {
+      const parsed = Number(rawLikes);
+      if (!Number.isFinite(parsed) || parsed < MIN_RAMAI_LIKES) {
+        return MIN_RAMAI_LIKES + Math.floor(Math.random() * 3400);
+      }
+      return Math.floor(parsed);
+    }
+
+    function setupPwaManifestAndWorker() {
+      try {
+        const manifestObj = {
+          name: 'WaslamReels - Wawasan Islam',
+          short_name: 'WaslamReels',
+          description: 'Kumpulan video kajian & wawasan Islam singkat di WaslamReels.',
+          start_url: '/waslimvideos/',
+          scope: '/waslimvideos/',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0d0b08',
+          theme_color: '#F59E0B',
+          icons: [
+            { src: 'img/waslam80.png', sizes: '80x80', type: 'image/png' },
+            { src: 'img/waslam512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const manifestLink = document.getElementById('pwa-manifest-link');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (e) {}
+
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        const swCode = `
+          self.addEventListener('install', event => self.skipWaiting());
+          self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl, { scope: '/waslimvideos/' }).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      showToast('WaslamReels berhasil diinstal ke layar utama!', 'success');
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Menginstal WaslamReels...', 'success');
+        }
+        deferredPwaPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        showToast('Di Safari iPhone: ketuk ikon Share lalu "Add to Home Screen".', 'info');
+      } else {
+        showToast('Buka menu browser (⋮) lalu pilih "Instal aplikasi" / "Tambahkan ke layar utama".', 'info');
+      }
+    }
+
+    setupPwaManifestAndWorker();
+
+    function getSupabaseHeaders(extra = {}) {
+      return {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        ...extra
+      };
+    }
+
+    function focusStatusUploadForm(openCamera = false) {
+      if (openCamera) {
+        const camInput = document.getElementById('status-camera-input');
+        if (camInput) {
+          camInput.click();
+          return;
+        }
+      }
+      const formEl = document.getElementById('status-upload-form');
+      if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function onStatusFilePicked(event) {
+      const file = event.target.files && event.target.files[0];
+      const labelEl = document.getElementById('status-file-label');
+      if (!file) {
+        selectedStatusFile = null;
+        if (labelEl) labelEl.textContent = 'Belum ada video dipilih';
+        return;
+      }
+      if (file.size > MAX_STATUS_BYTES) {
+        selectedStatusFile = null;
+        event.target.value = '';
+        showToast('Ukuran video status maksimal 20 MB', 'warning');
+        return;
+      }
+      selectedStatusFile = file;
+      if (labelEl) {
+        labelEl.textContent = `${file.name} (${formatFileSize(file.size)})`;
+      }
+    }
+
+    async function loadStatusVideos(showNotify = false) {
+      const cardsEl = document.getElementById('status-cards-dynamic');
+      const badgeEl = document.getElementById('status-count-badge');
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+
+      try {
+        const endpoint = `${SUPABASE_URL}/rest/v1/${STATUS_TABLE}?select=*&order=created_at.desc&limit=${MAX_STATUS_VIDEOS}`;
+        const res = await fetch(endpoint, {
+          headers: getSupabaseHeaders(),
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        statusList = Array.isArray(rows) ? rows : [];
+        if (badgeEl) badgeEl.textContent = `${statusList.length} / ${MAX_STATUS_VIDEOS}`;
+        renderStatusCardsStrip();
+        renderMyStatusList();
+        if (showNotify) showToast('Daftar status diperbarui', 'success');
+      } catch (err) {
+        if (cardsEl) {
+          cardsEl.innerHTML = `
+            <div class="w-40 h-36 rounded-2xl bg-black/40 border border-amber-500/20 flex items-center justify-center text-[11px] text-amber-100/60 px-3 text-center flex-shrink-0">
+              Belum ada status atau tabel belum siap
+            </div>
+          `;
+        }
+      }
+    }
+
+    function renderStatusCardsStrip() {
+      const cardsEl = document.getElementById('status-cards-dynamic');
+      if (!cardsEl) return;
+
+      if (statusList.length === 0) {
+        cardsEl.innerHTML = `
+          <div class="w-40 h-36 rounded-2xl bg-black/40 border border-dashed border-amber-500/25 flex items-center justify-center text-[11px] text-amber-100/55 px-3 text-center flex-shrink-0">
+            Belum ada status. Ketuk Buat Status!
+          </div>
+        `;
+        return;
+      }
+
+      cardsEl.innerHTML = statusList
+        .map((item, idx) => {
+          const mine = isOwnStatus(item);
+          return `
+            <div class="relative w-28 h-36 rounded-2xl overflow-hidden bg-black border-2 ${mine ? 'border-amber-400' : 'border-amber-400/50'} flex-shrink-0 text-left group shadow-md">
+              <button
+                type="button"
+                onclick="openStatusViewerModal(${idx})"
+                class="w-full h-full block text-left active:scale-95 transition"
+              >
+                <video
+                  src="${escapeHtml(item.video_url)}#t=0.4"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                ></video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
+                <div class="absolute top-2 left-2 w-6 h-6 rounded-full bg-waslim-gradient text-stone-950 text-[10px] font-extrabold flex items-center justify-center shadow">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </div>
+                <div class="absolute bottom-2 left-2 right-2">
+                  <div class="text-[10.5px] font-extrabold text-amber-300 truncate">@${escapeHtml(item.nama || 'Sahabat')}</div>
+                  <div class="text-[9.5px] text-white/90 truncate mt-0.5">${escapeHtml(item.caption || 'Video Status')}</div>
+                </div>
+              </button>
+              ${
+                mine
+                  ? `<button
+                      type="button"
+                      onclick="event.stopPropagation(); deleteStatusById('${escapeJs(item.id)}')"
+                      title="Hapus status Anda"
+                      class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-red-600/90 hover:bg-red-600 text-white text-[10px] flex items-center justify-center shadow"
+                    >
+                      <i class="fa-solid fa-trash"></i>
+                    </button>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderMyStatusList() {
+      const listEl = document.getElementById('my-status-list');
+      const countEl = document.getElementById('my-status-count');
+      if (!listEl) return;
+
+      const mineItems = statusList.filter(item => isOwnStatus(item));
+      if (countEl) countEl.textContent = `${mineItems.length} status`;
+
+      if (mineItems.length === 0) {
+        listEl.innerHTML = `
+          <p class="text-[11px] text-amber-100/50 text-center py-2">
+            Belum ada status milik Anda di perangkat ini.
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = mineItems
+        .map((item) => {
+          const idxInAll = statusList.findIndex(s => String(s.id) === String(item.id));
+          return `
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-black/55 border border-amber-500/20">
+              <button
+                type="button"
+                onclick="openStatusViewerModal(${Math.max(0, idxInAll)})"
+                class="min-w-0 flex-1 text-left"
+              >
+                <div class="text-xs font-bold text-amber-200 truncate">${escapeHtml(item.caption || 'Video Status')}</div>
+                <div class="text-[10px] text-amber-100/55 truncate">@${escapeHtml(item.nama || 'Sahabat')}</div>
+              </button>
+              <button
+                type="button"
+                onclick="deleteStatusById('${escapeJs(item.id)}')"
+                class="px-2.5 py-1.5 rounded-lg bg-red-600/85 hover:bg-red-600 text-white text-[10.5px] font-bold flex items-center gap-1 flex-shrink-0 active:scale-95 transition"
+              >
+                <i class="fa-solid fa-trash text-[10px]"></i>
+                <span>Hapus</span>
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function deleteStatusById(statusId) {
+      const target = statusList.find(item => String(item.id) === String(statusId));
+      if (!target) return;
+
+      if (!isOwnStatus(target)) {
+        showToast('Anda hanya bisa menghapus status milik Anda sendiri', 'warning');
+        return;
+      }
+
+      const confirmed = window.confirm(`Hapus status "${target.caption || 'Video Status'}"?`);
+      if (!confirmed) return;
+
+      try {
+        if (target.file_path) {
+          const encodedPath = encodeURIComponent(target.file_path).replace(/%2F/g, '/');
+          await fetch(`${SUPABASE_URL}/storage/v1/object/${STATUS_BUCKET}/${encodedPath}`, {
+            method: 'DELETE',
+            headers: getSupabaseHeaders()
+          }).catch(() => {});
+        }
+
+        const delRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/${STATUS_TABLE}?id=eq.${encodeURIComponent(target.id)}`,
+          {
+            method: 'DELETE',
+            headers: getSupabaseHeaders()
+          }
+        );
+        if (!delRes.ok) throw new Error('Gagal menghapus status');
+
+        ownStatusIds.delete(String(target.id));
+        saveOwnStatusIds();
+
+        const wasOpen = !document.getElementById('status-viewer-modal').classList.contains('hidden');
+        await loadStatusVideos(false);
+
+        if (wasOpen) {
+          if (statusList.length === 0) {
+            closeStatusViewerModal();
+          } else {
+            activeStatusViewerIndex = Math.min(activeStatusViewerIndex, statusList.length - 1);
+            renderActiveStatusSlide();
+          }
+        }
+
+        showToast('Status Anda berhasil dihapus', 'success');
+      } catch (err) {
+        showToast('Gagal menghapus status. Coba lagi.', 'warning');
+      }
+    }
+
+    function deleteCurrentViewedStatus() {
+      const current = statusList[activeStatusViewerIndex];
+      if (!current) return;
+      deleteStatusById(current.id);
+    }
+
+    function openStatusViewerModal(index) {
+      if (!Array.isArray(statusList) || statusList.length === 0) return;
+      activeStatusViewerIndex = Math.max(0, Math.min(index, statusList.length - 1));
+      const modal = document.getElementById('status-viewer-modal');
+      if (modal) modal.classList.remove('hidden');
+      renderActiveStatusSlide();
+    }
+
+    function closeStatusViewerModal() {
+      const modal = document.getElementById('status-viewer-modal');
+      const vid = document.getElementById('status-viewer-video');
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute('src');
+        vid.load();
+      }
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function stepStatusViewer(delta) {
+      if (!Array.isArray(statusList) || statusList.length === 0) return;
+      const nextIdx = activeStatusViewerIndex + delta;
+      if (nextIdx < 0) {
+        activeStatusViewerIndex = statusList.length - 1;
+      } else if (nextIdx >= statusList.length) {
+        activeStatusViewerIndex = 0;
+      } else {
+        activeStatusViewerIndex = nextIdx;
+      }
+      renderActiveStatusSlide();
+    }
+
+    function renderActiveStatusSlide() {
+      const item = statusList[activeStatusViewerIndex];
+      if (!item) return;
+
+      const barsEl = document.getElementById('status-story-bars');
+      const authorEl = document.getElementById('status-viewer-author');
+      const counterEl = document.getElementById('status-viewer-counter');
+      const captionEl = document.getElementById('status-viewer-caption');
+      const vidEl = document.getElementById('status-viewer-video');
+      const delBtn = document.getElementById('status-viewer-delete-btn');
+
+      if (barsEl) {
+        barsEl.innerHTML = statusList
+          .map((_, idx) => {
+            const activeClass = idx <= activeStatusViewerIndex ? 'bg-amber-400' : 'bg-white/25';
+            return `<div class="h-1 flex-1 rounded-full ${activeClass} transition-all"></div>`;
+          })
+          .join('');
+      }
+
+      if (authorEl) authorEl.textContent = `@${item.nama || 'Sahabat'}`;
+      if (counterEl) counterEl.textContent = `${activeStatusViewerIndex + 1}/${statusList.length}`;
+      if (captionEl) captionEl.textContent = item.caption || 'Video Status WaslamReels';
+
+      if (delBtn) {
+        if (isOwnStatus(item)) delBtn.classList.remove('hidden');
+        else delBtn.classList.add('hidden');
+      }
+
+      if (vidEl) {
+        vidEl.src = item.video_url;
+        vidEl.load();
+        vidEl.play().catch(() => {});
+      }
+    }
+
+    function setupStatusViewerGestures() {
+      const stageEl = document.getElementById('status-viewer-stage');
+      if (!stageEl) return;
+
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      stageEl.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          tracking = true;
+        },
+        { passive: true }
+      );
+
+      stageEl.addEventListener(
+        'touchend',
+        (e) => {
+          if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
+          tracking = false;
+
+          const endX = e.changedTouches[0].clientX;
+          const endY = e.changedTouches[0].clientY;
+          const dx = endX - startX;
+          const dy = endY - startY;
+
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx > 0) stepStatusViewer(-1);
+            else stepStatusViewer(1);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    async function enforceMax50StatusLimit() {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/${STATUS_TABLE}?select=id,file_path,created_at&order=created_at.desc`,
+        { headers: getSupabaseHeaders(), cache: 'no-store' }
+      );
+      if (!res.ok) return;
+      const allRows = await res.json();
+      if (!Array.isArray(allRows) || allRows.length <= MAX_STATUS_VIDEOS) return;
+
+      const overflowRows = allRows.slice(MAX_STATUS_VIDEOS);
+      for (const oldRow of overflowRows) {
+        if (oldRow.file_path) {
+          const encodedPath = encodeURIComponent(oldRow.file_path).replace(/%2F/g, '/');
+          await fetch(`${SUPABASE_URL}/storage/v1/object/${STATUS_BUCKET}/${encodedPath}`, {
+            method: 'DELETE',
+            headers: getSupabaseHeaders()
+          }).catch(() => {});
+        }
+        await fetch(`${SUPABASE_URL}/rest/v1/${STATUS_TABLE}?id=eq.${encodeURIComponent(oldRow.id)}`, {
+          method: 'DELETE',
+          headers: getSupabaseHeaders()
+        }).catch(() => {});
+        ownStatusIds.delete(String(oldRow.id));
+      }
+      saveOwnStatusIds();
+    }
+
+    async function handleStatusUpload(event) {
+      event.preventDefault();
+      if (!selectedStatusFile) {
+        showToast('Pilih video atau rekam lewat kamera terlebih dahulu', 'warning');
+        return;
+      }
+      if (selectedStatusFile.size > MAX_STATUS_BYTES) {
+        showToast('Ukuran video maksimal 20 MB', 'warning');
+        return;
+      }
+
+      const submitBtn = document.getElementById('status-submit-btn');
+      const authorInput = document.getElementById('status-author-input');
+      const captionInput = document.getElementById('status-caption-input');
+      const fileInput = document.getElementById('status-file-input');
+      const camInput = document.getElementById('status-camera-input');
+      const labelEl = document.getElementById('status-file-label');
+
+      const nama = (authorInput.value || '').trim().slice(0, 30) || 'Sahabat';
+      const caption = (captionInput.value || '').trim().slice(0, 120);
+      const ownerDevId = getOrCreateDeviceId();
+      const ext = (selectedStatusFile.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const filePath = `status_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext || 'mp4'}`;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengunggah...</span>';
+      }
+
+      try {
+        const uploadRes = await fetch(
+          `${SUPABASE_URL}/storage/v1/object/${STATUS_BUCKET}/${encodeURIComponent(filePath)}`,
+          {
+            method: 'POST',
+            headers: getSupabaseHeaders({
+              'Content-Type': selectedStatusFile.type || 'video/mp4',
+              'x-upsert': 'false'
+            }),
+            body: selectedStatusFile
+          }
+        );
+        if (!uploadRes.ok) {
+          throw new Error('Gagal mengunggah file video ke storage');
+        }
+
+        const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${STATUS_BUCKET}/${encodeURIComponent(filePath)}`;
+        const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/${STATUS_TABLE}`, {
+          method: 'POST',
+          headers: getSupabaseHeaders({
+            'Content-Type': 'application/json',
+            Prefer: 'return=representation'
+          }),
+          body: JSON.stringify([{
+            nama,
+            caption,
+            video_url: publicUrl,
+            file_path: filePath,
+            owner_device_id: ownerDevId
+          }])
+        });
+        if (!insertRes.ok) {
+          throw new Error('Gagal menyimpan data status');
+        }
+
+        const insertedRows = await insertRes.json();
+        if (Array.isArray(insertedRows) && insertedRows[0]?.id !== undefined) {
+          ownStatusIds.add(String(insertedRows[0].id));
+          saveOwnStatusIds();
+        }
+
+        await enforceMax50StatusLimit();
+
+        captionInput.value = '';
+        if (fileInput) fileInput.value = '';
+        if (camInput) camInput.value = '';
+        selectedStatusFile = null;
+        if (labelEl) labelEl.textContent = 'Belum ada video dipilih';
+
+        await loadStatusVideos(false);
+        showToast('Status berhasil diunggah!', 'success');
+      } catch (err) {
+        showToast('Gagal upload status. Cek ukuran file (maks 20MB) atau koneksi.', 'warning');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>Unggah Status</span>';
+        }
+      }
+    }
+
+    function setupHorizontalSwipeNav() {
+      const mainArea = document.getElementById('main-content-area');
+      if (!mainArea) return;
+
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      mainArea.addEventListener(
+        'touchstart',
+        (e) => {
+          const viewerModal = document.getElementById('status-viewer-modal');
+          if (viewerModal && !viewerModal.classList.contains('hidden')) {
+            tracking = false;
+            return;
+          }
+          if (!e.touches || e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          tracking = true;
+        },
+        { passive: true }
+      );
+
+      mainArea.addEventListener(
+        'touchend',
+        (e) => {
+          if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
+          tracking = false;
+
+          const viewerModal = document.getElementById('status-viewer-modal');
+          if (viewerModal && !viewerModal.classList.contains('hidden')) return;
+
+          const endX = e.changedTouches[0].clientX;
+          const endY = e.changedTouches[0].clientY;
+          const dx = endX - startX;
+          const dy = endY - startY;
+
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+            const currentIdx = NAV_TAB_ORDER.indexOf(currentActiveTab);
+            if (currentIdx === -1) return;
+
+            if (dx > 0 && currentIdx > 0) {
+              switchTab(NAV_TAB_ORDER[currentIdx - 1]);
+            } else if (dx < 0 && currentIdx < NAV_TAB_ORDER.length - 1) {
+              switchTab(NAV_TAB_ORDER[currentIdx + 1]);
+            }
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    function loadCommentsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_COMMENTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') commentsMap = parsed;
+        }
+      } catch (e) {
+        commentsMap = {};
+      }
+    }
+
+    function saveCommentsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_COMMENTS_KEY, JSON.stringify(commentsMap));
+      } catch (e) {}
+    }
+
+    function getCommentKeyForVideo(videoObj) {
+      if (!videoObj) return 'unknown';
+      return videoObj.shareKey || videoObj.id || 'unknown';
+    }
+
+    function getVideoComments(videoObj) {
+      const key = getCommentKeyForVideo(videoObj);
+      return Array.isArray(commentsMap[key]) ? commentsMap[key] : [];
+    }
+
+    async function fetchRemoteComments(videoObj) {
+      const key = getCommentKeyForVideo(videoObj);
+      if (!COMMENT_API_URL) return getVideoComments(videoObj);
+      try {
+        const res = await fetch(`${COMMENT_API_URL}?videoKey=${encodeURIComponent(key)}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('Gagal memuat komentar');
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.comments)) {
+          commentsMap[key] = data.comments;
+          saveCommentsToStorage();
+        }
+      } catch (e) {}
+      return getVideoComments(videoObj);
+    }
+
+    async function openCommentModal(videoId) {
+      const videoObj = findVideoById(videoId);
+      if (!videoObj) return;
+      activeCommentVideoId = videoId;
+
+      document.getElementById('comment-modal-video-title').textContent = videoObj.title;
+      renderCommentsList(videoObj, true);
+      document.getElementById('comment-modal').classList.remove('hidden');
+
+      await fetchRemoteComments(videoObj);
+      if (activeCommentVideoId === videoId) {
+        renderCommentsList(videoObj, false);
+        refreshCommentCountBadge(videoObj.id, getVideoComments(videoObj).length);
+      }
+
+      setTimeout(() => {
+        const input = document.getElementById('comment-text-input');
+        if (input) input.focus();
+      }, 100);
+    }
+
+    function closeCommentModal() {
+      activeCommentVideoId = null;
+      document.getElementById('comment-modal').classList.add('hidden');
+    }
+
+    function renderCommentsList(videoObj, isSyncing = false) {
+      const listEl = document.getElementById('comments-list');
+      const headerEl = document.getElementById('comment-modal-header');
+      const list = getVideoComments(videoObj);
+
+      headerEl.textContent = isSyncing
+        ? `Komentar (${list.length}) • Memuat...`
+        : `Komentar (${list.length})`;
+
+      if (list.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-6 text-xs text-amber-100/55">
+            ${isSyncing ? 'Mengambil komentar terbaru...' : 'Belum ada komentar di video ini. Jadilah yang pertama berkomentar!'}
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = list
+        .map(item => `
+          <div class="p-2.5 rounded-2xl bg-black/50 border border-amber-500/15">
+            <div class="flex items-center justify-between text-[10px] text-amber-300/80 font-bold mb-0.5">
+              <span>@${escapeHtml(item.author || 'Sahabat')}</span>
+              <span class="text-amber-100/45 font-normal">${escapeHtml(item.time || '')}</span>
+            </div>
+            <p class="text-xs text-white/95 leading-snug break-words whitespace-pre-line">${escapeHtml(item.text)}</p>
+          </div>
+        `)
+        .join('');
+    }
+
+    async function submitCommentForm(event) {
+      event.preventDefault();
+      if (!activeCommentVideoId) return;
+      const videoObj = findVideoById(activeCommentVideoId);
+      if (!videoObj) return;
+
+      const authorInput = document.getElementById('comment-author-input');
+      const textInput = document.getElementById('comment-text-input');
+      const text = (textInput.value || '').trim();
+      if (!text) return;
+
+      const author = (authorInput.value || '').trim() || 'Sahabat';
+      const now = new Date();
+      const timeStr =
+        now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) +
+        ' ' +
+        now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      const key = getCommentKeyForVideo(videoObj);
+      if (!Array.isArray(commentsMap[key])) commentsMap[key] = [];
+
+      const newEntry = { author, text, time: timeStr };
+      commentsMap[key].unshift(newEntry);
+
+      saveCommentsToStorage();
+      textInput.value = '';
+      renderCommentsList(videoObj, false);
+      refreshCommentCountBadge(videoObj.id, commentsMap[key].length);
+
+      if (COMMENT_API_URL) {
+        try {
+          await fetch(COMMENT_API_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'comment',
+              videoKey: key,
+              author,
+              text,
+              time: timeStr
+            })
+          });
+          showToast('Komentar terkirim untuk semua user!', 'success');
+        } catch (e) {
+          showToast('Tersimpan di perangkat (gagal kirim ke server)', 'warning');
+        }
+      }
+    }
+
+    function refreshCommentCountBadge(videoId, count) {
+      document.querySelectorAll(`.comment-btn[data-vid="${CSS.escape(videoId)}"] .comment-count`).forEach(el => {
+        el.textContent = formatNumber(count);
+      });
+    }
+
+    async function syncLikeToSheet(videoObj, isNowLiked) {
+      if (!videoObj || videoObj.isLocal || !COMMENT_API_URL) return;
+      const key = getCommentKeyForVideo(videoObj);
+      const now = new Date();
+      const timeStr =
+        now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) +
+        ' ' +
+        now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      try {
+        await fetch(COMMENT_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            type: 'like',
+            videoKey: key,
+            action: isNowLiked ? 'like' : 'unlike',
+            time: timeStr
+          })
+        });
+      } catch (e) {}
+    }
+
     const JSON_ENDPOINTS = [
       {
-        name: 'Waslam',
+        name: 'GitHub Utama',
         jsonUrl: 'https://raw.githubusercontent.com/otoy79/waslimvideos/main/video/videos.json',
         baseUrl: 'https://raw.githubusercontent.com/otoy79/waslimvideos/main/video/'
       },
@@ -450,33 +1547,34 @@
       }
     ];
 
-    const STORAGE_LIKES_KEY = 'waslamreels_liked_videos_v1';
-
     const FALLBACK_VIDEOS = [
       {
         id: 'fallback-waslamreels-1',
+        shareKey: 'fallback-waslamreels-1',
         title: 'Renungan Hati: Keutamaan Bersyukur & Menjaga Ketenangan Jiwa #WaslamReels',
         author: 'WaslamReels',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        likes: 1420,
+        likes: 2450,
         isLocal: false,
         isFallback: true
       },
       {
         id: 'fallback-waslamreels-2',
+        shareKey: 'fallback-waslamreels-2',
         title: 'Nasihat Singkat: Menjaga Lisan & Akhlak Mulia di Era Digital #WawasanIslam',
         author: 'Wawasan Islam',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-        likes: 985,
+        likes: 1890,
         isLocal: false,
         isFallback: true
       },
       {
         id: 'fallback-waslamreels-3',
+        shareKey: 'fallback-waslamreels-3',
         title: 'Tadabbur Alam: Mengingat Kebesaran Sang Pencipta di Setiap Langkah',
         author: 'WaslamReels',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-        likes: 760,
+        likes: 3120,
         isLocal: false,
         isFallback: true
       }
@@ -493,6 +1591,41 @@
     let currentSharePayload = { title: '', text: '', url: '' };
     let initialLoadCompleted = false;
     let scrollTicking = false;
+
+    function getSharedVideoParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return (params.get('v') || params.get('video') || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function prioritizeSharedVideo(list) {
+      const targetKey = getSharedVideoParam();
+      if (!targetKey || !Array.isArray(list) || list.length === 0) return list;
+
+      const lowerTarget = targetKey.toLowerCase();
+      const matchIndex = list.findIndex(v => {
+        const sk = (v.shareKey || '').toLowerCase();
+        const id = (v.id || '').toLowerCase();
+        const fileName = (v.url || '').split('/').pop().split('?')[0].toLowerCase();
+        return (
+          sk === lowerTarget ||
+          id === lowerTarget ||
+          fileName === lowerTarget ||
+          decodeURIComponent(fileName) === lowerTarget
+        );
+      });
+
+      if (matchIndex > 0) {
+        const copy = [...list];
+        const [sharedItem] = copy.splice(matchIndex, 1);
+        copy.unshift(sharedItem);
+        return copy;
+      }
+      return list;
+    }
 
     function shuffleArray(array) {
       const shuffled = [...array];
@@ -517,8 +1650,14 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
+        getOrCreateDeviceId();
+        loadOwnStatusIds();
         loadLikedVideosFromStorage();
+        loadCommentsFromStorage();
         updateProfileStats();
+        setupHorizontalSwipeNav();
+        setupStatusViewerGestures();
+        loadStatusVideos(false);
       } catch (e) {}
 
       const container = document.getElementById('reels-container');
@@ -556,10 +1695,10 @@
         return;
       }
       initialLoadCompleted = true;
-      onlineVideos = shuffleArray(FALLBACK_VIDEOS);
+      onlineVideos = prioritizeSharedVideo(shuffleArray(FALLBACK_VIDEOS));
       updateProfileStats();
       hideInitialLoader();
-      setSourceStatus('Mode Offline (Acak) • WaslamReels', 'offline');
+      setSourceStatus('Geser kiri/kanan menu • Mode Offline', 'offline');
       if (currentFeedMode === 'online') {
         renderVirtualFeed(onlineVideos, 0);
       }
@@ -639,38 +1778,41 @@
               ? item.title || item.judul || item.caption || item.name || item.deskripsi || item.description
               : '';
 
+          let rawFileName = '';
           let fallbackName = `Wawasan Islam #${idx + 1}`;
           if (videoUrl) {
             try {
-              fallbackName = decodeURIComponent(
-                videoUrl
-                  .split('/')
-                  .pop()
-                  .split('?')[0]
-                  .replace(/\.[^/.]+$/, '')
-                  .replace(/[-_]/g, ' ')
-              );
+              rawFileName = decodeURIComponent(videoUrl.split('/').pop().split('?')[0]);
+              fallbackName = rawFileName.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
             } catch (e) {
-              fallbackName = videoUrl.split('/').pop().replace(/\.[^/.]+$/, '');
+              rawFileName = videoUrl.split('/').pop().split('?')[0];
+              fallbackName = rawFileName.replace(/\.[^/.]+$/, '');
             }
           }
+
+          const shareKey =
+            typeof item === 'object' && item?.id !== undefined && item?.id !== null
+              ? String(item.id)
+              : rawFileName || String(idx + 1);
+
+          const rawLikeVal =
+            typeof item === 'object' && item !== null
+              ? item.likes || item.like
+              : undefined;
 
           return {
             id:
               typeof item === 'object' && item?.id
                 ? `${sourceName}-${item.id}`
                 : `${sourceName}-${idx}-${videoUrl.slice(-16).replace(/[^a-zA-Z0-9]/g, '')}`,
+            shareKey,
             title: rawTitle || fallbackName,
             author:
               typeof item === 'object' && item !== null
                 ? item.author || item.ustadz || item.channel || item.creator || 'WaslamReels'
                 : 'WaslamReels',
             url: videoUrl,
-            likes: Number(
-              typeof item === 'object' && item !== null
-                ? item.likes || item.like || Math.floor(150 + Math.random() * 850)
-                : Math.floor(150 + Math.random() * 850)
-            ),
+            likes: boostLikesAboveThousand(rawLikeVal),
             isLocal: false
           };
         })
@@ -708,11 +1850,11 @@
             const jsonData = await fetchWithTimeout(endpoint.jsonUrl, 2400);
             const parsed = parseVideosJsonPayload(jsonData, endpoint.baseUrl, endpoint.name);
             if (parsed.length > 0) {
-              onlineVideos = shuffleArray(parsed);
+              onlineVideos = prioritizeSharedVideo(shuffleArray(parsed));
               initialLoadCompleted = true;
               loaded = true;
               updateProfileStats();
-              setSourceStatus(`Acak • ${onlineVideos.length} video (${endpoint.name})`, 'online');
+              setSourceStatus(`Geser kiri/kanan menu • ${onlineVideos.length} video`, 'online');
               if (currentFeedMode === 'online') {
                 renderVirtualFeed(onlineVideos, 0);
               }
@@ -722,20 +1864,20 @@
               break;
             }
           } catch (err) {
-            // Coba endpoint cadangan berikutnya
+            // Lanjut ke endpoint cadangan
           }
         }
 
         if (!loaded) {
           if (!initialLoadCompleted || onlineVideos.length === 0) {
-            onlineVideos = shuffleArray(FALLBACK_VIDEOS);
+            onlineVideos = prioritizeSharedVideo(shuffleArray(FALLBACK_VIDEOS));
             initialLoadCompleted = true;
             updateProfileStats();
             if (currentFeedMode === 'online') {
               renderVirtualFeed(onlineVideos, 0);
             }
           }
-          setSourceStatus('Mode Offline (Acak) • Folder HP', 'offline');
+          setSourceStatus('Geser kiri/kanan menu • Offline', 'offline');
           if (isManual) {
             showToast('JSON belum terjangkau dari jaringan ini. Coba lagi di browser HP.', 'warning');
           }
@@ -748,7 +1890,6 @@
 
     function manualSyncVideos() {
       currentFeedMode = 'online';
-      updateFeedSourcePills();
       switchTab('reels', false);
       fetchSingleBestJsonSource(true);
     }
@@ -763,9 +1904,6 @@
       });
     }
 
-    // =========================================================================
-    // VIRTUAL FEED ENGINE (SLIDING WINDOW)
-    // =========================================================================
     function renderVirtualFeed(videosList, startIndex = 0) {
       const container = document.getElementById('reels-container');
       activeFeedList = videosList || [];
@@ -893,7 +2031,9 @@
 
     function hydrateSlideSlot(slide, videoData, index, isCurrent) {
       const isLiked = likedVideos.some(item => item.id === videoData.id || item.url === videoData.url);
-      const displayLikes = (videoData.likes || 0) + (isLiked ? 1 : 0);
+      const baseLikes = videoData.isLocal ? (videoData.likes || 0) : boostLikesAboveThousand(videoData.likes);
+      const displayLikes = baseLikes + (isLiked ? 1 : 0);
+      const commentCount = getVideoComments(videoData).length;
 
       slide.innerHTML = `
         <video
@@ -906,9 +2046,13 @@
           preload="${isCurrent ? 'auto' : 'metadata'}"
         ></video>
 
-        <div class="buffering-overlay absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/45 pointer-events-none transition-opacity duration-200">
-          <div class="waslim-spinner"></div>
-          <span class="mt-2.5 text-[11px] font-semibold text-amber-300 tracking-wide bg-black/60 px-3 py-0.5 rounded-full">Memuat video...</span>
+        <div class="buffering-overlay absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/50 pointer-events-none transition-opacity duration-200">
+          <div class="waslam-loader-ring">
+            <div class="waslam-spinner"></div>
+            <img src="img/waslam80.png" alt="Logo WaslamReels" class="w-12 h-12 rounded-full object-cover shadow-md" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <i class="fa-solid fa-mosque text-lg text-amber-400 hidden"></i>
+          </div>
+          <span class="mt-3 text-[11px] font-semibold text-amber-300 tracking-wide bg-black/65 border border-amber-400/25 px-3.5 py-0.5 rounded-full">Memuat video...</span>
         </div>
 
         <div class="error-overlay hidden absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/85 px-6 text-center pointer-events-auto">
@@ -936,51 +2080,65 @@
 
         <div class="tap-zone absolute inset-0 z-[5]"></div>
 
-        <div class="absolute right-3 bottom-20 z-20 flex flex-col items-center gap-5">
+        <div class="absolute right-2.5 bottom-14 z-20 flex flex-col items-center gap-2.5">
           <button
             type="button"
             onclick="toggleLikeVideo('${escapeJs(videoData.id)}', this)"
-            class="like-btn group flex flex-col items-center gap-1 focus:outline-none"
+            class="like-btn group flex flex-col items-center gap-0.5 focus:outline-none"
             aria-label="Sukai Video"
           >
-            <div class="w-12 h-12 rounded-full bg-black/45 backdrop-blur-md border ${isLiked ? 'border-amber-400 bg-amber-500/20' : 'border-white/15'} flex items-center justify-center transition-transform active:scale-75 shadow-lg">
-              <i class="fa-solid fa-heart text-xl transition-colors ${isLiked ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-white'}"></i>
+            <div class="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border ${isLiked ? 'border-amber-400 bg-amber-500/20' : 'border-white/15'} flex items-center justify-center transition-transform active:scale-75 shadow-md">
+              <i class="fa-solid fa-heart text-lg transition-colors ${isLiked ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-white'}"></i>
             </div>
-            <span class="like-count text-xs font-bold ${isLiked ? 'text-amber-300' : 'text-white'} drop-shadow">${formatNumber(displayLikes)}</span>
+            <span class="like-count text-[11px] font-bold ${isLiked ? 'text-amber-300' : 'text-white'} drop-shadow">${formatNumber(displayLikes)}</span>
+          </button>
+
+          <button
+            type="button"
+            data-vid="${escapeHtml(videoData.id)}"
+            onclick="openCommentModal('${escapeJs(videoData.id)}')"
+            class="comment-btn group flex flex-col items-center gap-0.5 focus:outline-none"
+            aria-label="Komentar Video"
+          >
+            <div class="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/15 hover:border-amber-400/50 flex items-center justify-center transition-transform active:scale-75 shadow-md">
+              <i class="fa-solid fa-comment-dots text-lg text-white group-hover:text-amber-300"></i>
+            </div>
+            <span class="comment-count text-[11px] font-semibold text-white drop-shadow">${formatNumber(commentCount)}</span>
           </button>
 
           <button
             type="button"
             onclick="shareVideo('${escapeJs(videoData.id)}')"
-            class="group flex flex-col items-center gap-1 focus:outline-none"
+            class="group flex flex-col items-center gap-0.5 focus:outline-none"
             aria-label="Bagikan Video"
           >
-            <div class="w-12 h-12 rounded-full bg-black/45 backdrop-blur-md border border-white/15 hover:border-amber-400/50 flex items-center justify-center transition-transform active:scale-75 shadow-lg">
-              <i class="fa-solid fa-share text-xl text-white group-hover:text-amber-300"></i>
+            <div class="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/15 hover:border-amber-400/50 flex items-center justify-center transition-transform active:scale-75 shadow-md">
+              <i class="fa-solid fa-share text-lg text-white group-hover:text-amber-300"></i>
             </div>
-            <span class="text-xs font-semibold text-white drop-shadow">Bagikan</span>
+            <span class="text-[11px] font-semibold text-white drop-shadow">Bagikan</span>
           </button>
 
           <button
             type="button"
             onclick="downloadVideo('${escapeJs(videoData.id)}', this)"
-            class="group flex flex-col items-center gap-1 focus:outline-none"
+            class="group flex flex-col items-center gap-0.5 focus:outline-none"
             aria-label="Unduh Video"
           >
-            <div class="w-12 h-12 rounded-full bg-black/45 backdrop-blur-md border border-white/15 hover:border-amber-400/50 flex items-center justify-center transition-transform active:scale-75 shadow-lg">
-              <i class="download-icon fa-solid fa-download text-xl text-amber-300"></i>
+            <div class="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/15 hover:border-amber-400/50 flex items-center justify-center transition-transform active:scale-75 shadow-md">
+              <i class="download-icon fa-solid fa-download text-lg text-amber-300"></i>
             </div>
-            <span class="download-label text-xs font-semibold text-white drop-shadow">Unduh</span>
+            <span class="download-label text-[11px] font-semibold text-white drop-shadow">Unduh</span>
           </button>
 
-          <div class="mt-1 w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 p-0.5 spin-disc shadow-md">
-            <div class="w-full h-full rounded-full bg-stone-950 flex items-center justify-center text-amber-400 text-xs">
-              <i class="fa-solid fa-kaaba"></i>
+          <div class="mt-0.5 w-9 h-9 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 p-0.5 spin-disc shadow-md">
+            <div class="w-full h-full rounded-full bg-stone-950 overflow-hidden flex items-center justify-center text-amber-400 text-xs">
+              <img src="img/waslam80.png" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <i class="fa-solid fa-kaaba hidden"></i>
             </div>
           </div>
         </div>
 
-        <div class="absolute left-0 right-16 bottom-4 z-20 px-4 pointer-events-none bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-10 pb-2">
+        <div class="absolute left-0 right-14 bottom-4 z-20 px-4 pointer-events-none bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-10 pb-2">
           <div class="flex items-center gap-2 mb-1.5">
             <span class="px-2 py-0.5 rounded-md bg-waslim-gradient text-stone-950 text-[10px] font-extrabold uppercase tracking-wider">
               ${videoData.isLocal ? 'Folder HP' : videoData.isFallback ? 'WaslamReels' : 'Wawasan Islam'}
@@ -1169,9 +2327,9 @@
       const icon = document.getElementById('global-mute-icon');
       if (!icon) return;
       if (isGlobalMuted) {
-        icon.className = 'fa-solid fa-volume-xmark text-xs text-amber-300';
+        icon.className = 'fa-solid fa-volume-xmark text-[11px] text-amber-300';
       } else {
-        icon.className = 'fa-solid fa-volume-high text-xs text-amber-400';
+        icon.className = 'fa-solid fa-volume-high text-[11px] text-amber-400';
       }
     }
 
@@ -1192,6 +2350,7 @@
       try {
         const serializable = likedVideos.map(v => ({
           id: v.id,
+          shareKey: v.shareKey || v.id,
           title: v.title,
           author: v.author,
           url: v.url,
@@ -1233,7 +2392,7 @@
         const circle = btnElement.querySelector('div');
         const icon = btnElement.querySelector('i');
         const countSpan = btnElement.querySelector('.like-count');
-        const baseLikes = videoObj.likes || 100;
+        const baseLikes = videoObj.isLocal ? (videoObj.likes || 0) : boostLikesAboveThousand(videoObj.likes);
 
         if (isNowLiked) {
           circle.classList.remove('border-white/15');
@@ -1255,6 +2414,7 @@
       }
 
       saveLikedVideosToStorage();
+      syncLikeToSheet(videoObj, isNowLiked);
     }
 
     function renderLikedVideosGrid() {
@@ -1331,29 +2491,39 @@
       modal.classList.add('hidden');
     }
 
+    function buildWebsiteShareUrl(videoObj) {
+      if (!videoObj || videoObj.isLocal) return WEBSITE_BASE_URL;
+      const key = videoObj.shareKey || (videoObj.url ? videoObj.url.split('/').pop().split('?')[0] : '');
+      return key ? `${WEBSITE_BASE_URL}?v=${encodeURIComponent(key)}` : WEBSITE_BASE_URL;
+    }
+
     async function shareVideo(videoId) {
       const videoObj = findVideoById(videoId);
       if (!videoObj) return;
 
       const shareTitle = `WaslamReels - ${videoObj.title}`;
-      const shareText = `Simak "${videoObj.title}" di WaslamReels (Wawasan Islam)`;
-      const shareUrl = videoObj.isLocal ? window.location.href : videoObj.url;
+      const shareUrl = buildWebsiteShareUrl(videoObj);
+      const shareText = `Simak "${videoObj.title}" di WaslamReels (Wawasan Islam)\nTonton langsung di website:\n${shareUrl}`;
 
       currentSharePayload = { title: shareTitle, text: shareText, url: shareUrl };
-      await copyTextToClipboard(`${shareText}\n${shareUrl}`);
+      await copyTextToClipboard(shareText);
 
       if (navigator.share) {
         try {
-          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
-          showToast('Berhasil membagikan video', 'success');
+          await navigator.share({
+            title: shareTitle,
+            text: `Simak "${videoObj.title}" di WaslamReels (Wawasan Islam)`,
+            url: shareUrl
+          });
+          showToast('Berhasil membagikan link website!', 'success');
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
         }
       }
 
-      openShareModal(videoObj.title, shareText, shareUrl);
-      showToast('Tautan video disalin ke papan klip!', 'success');
+      openShareModal(videoObj.title, `Simak "${videoObj.title}" di WaslamReels (Wawasan Islam)`, shareUrl);
+      showToast('Link website WaslamReels disalin!', 'success');
     }
 
     function openShareModal(title, shareText, shareUrl) {
@@ -1382,8 +2552,8 @@
         urlInput.select();
         urlInput.setSelectionRange(0, 99999);
       }
-      await copyTextToClipboard(currentSharePayload.url || urlInput?.value || '');
-      showToast('Tautan video berhasil disalin!', 'success');
+      await copyTextToClipboard(currentSharePayload.url || urlInput?.value || WEBSITE_BASE_URL);
+      showToast('Link website berhasil disalin!', 'success');
     }
 
     async function copyTextToClipboard(text) {
@@ -1418,7 +2588,7 @@
       const icon = btnElement ? btnElement.querySelector('.download-icon') : null;
       const label = btnElement ? btnElement.querySelector('.download-label') : null;
 
-      if (icon) icon.className = 'download-icon fa-solid fa-spinner fa-spin text-xl text-amber-400';
+      if (icon) icon.className = 'download-icon fa-solid fa-spinner fa-spin text-lg text-amber-400';
       if (label) label.textContent = 'Proses...';
 
       showToast('Menyiapkan unduhan video...', 'info');
@@ -1455,7 +2625,7 @@
         document.body.removeChild(a);
         showToast('Membuka tautan unduhan video...', 'warning');
       } finally {
-        if (icon) icon.className = 'download-icon fa-solid fa-download text-xl text-amber-300';
+        if (icon) icon.className = 'download-icon fa-solid fa-download text-lg text-amber-300';
         if (label) label.textContent = 'Unduh';
       }
     }
@@ -1482,6 +2652,7 @@
         const folderPath = file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : 'Galeri HP';
         return {
           id: `local-${idx}-${file.name}-${file.size}`,
+          shareKey: '',
           title: cleanTitle,
           author: folderPath,
           url: URL.createObjectURL(file),
@@ -1501,17 +2672,13 @@
       const listContainer = document.getElementById('local-videos-list');
       const countSpan = document.getElementById('folder-list-count');
       const playAllBtn = document.getElementById('play-all-local-btn');
-      const localBadge = document.getElementById('local-count-badge');
 
       countSpan.textContent = localVideos.length;
-      localBadge.textContent = localVideos.length;
 
       if (localVideos.length > 0) {
         playAllBtn.classList.remove('hidden');
-        localBadge.classList.remove('hidden');
       } else {
         playAllBtn.classList.add('hidden');
-        localBadge.classList.add('hidden');
       }
 
       listContainer.innerHTML = '';
@@ -1551,85 +2718,61 @@
         return;
       }
       currentFeedMode = 'local';
-      updateFeedSourcePills();
       setSourceStatus(`Folder HP Acak (${localVideos.length} video)`, 'local');
       switchTab('reels', false);
       renderVirtualFeed(localVideos, index);
     }
 
     function switchTab(tabName, autoRender = true) {
+      currentActiveTab = tabName;
+
       const viewReels = document.getElementById('view-reels');
+      const viewStatus = document.getElementById('view-status');
       const viewFolder = document.getElementById('view-folder');
       const viewProfile = document.getElementById('view-profile');
       const topHeader = document.getElementById('top-header');
 
       const navReels = document.getElementById('nav-reels');
+      const navStatus = document.getElementById('nav-status');
       const navFolder = document.getElementById('nav-folder');
       const navProfile = document.getElementById('nav-profile');
 
       viewReels.classList.add('hidden');
+      viewStatus.classList.add('hidden');
       viewFolder.classList.add('hidden');
       viewProfile.classList.add('hidden');
 
-      navReels.className = 'flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1';
-      navFolder.className = 'flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-24 py-1';
-      navProfile.className = 'relative flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1';
+      navReels.className = 'flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-16 py-1';
+      navStatus.className = 'flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-16 py-1';
+      navFolder.className = 'flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-20 py-1';
+      navProfile.className = 'relative flex flex-col items-center justify-center gap-1 text-amber-100/55 hover:text-amber-300 transition w-16 py-1';
 
       if (tabName === 'reels') {
         viewReels.classList.remove('hidden');
         topHeader.classList.remove('hidden');
-        navReels.className = 'flex flex-col items-center justify-center gap-1 text-amber-400 transition w-20 py-1';
-        if (activeVideoElement && activeVideoElement.paused) {
+        navReels.className = 'flex flex-col items-center justify-center gap-1 text-amber-400 transition w-16 py-1';
+        if (autoRender && activeFeedList.length === 0 && onlineVideos.length > 0) {
+          renderVirtualFeed(onlineVideos, 0);
+        } else if (activeVideoElement && activeVideoElement.paused) {
           activeVideoElement.play().catch(() => {});
         }
+      } else if (tabName === 'status') {
+        viewStatus.classList.remove('hidden');
+        topHeader.classList.add('hidden');
+        navStatus.className = 'flex flex-col items-center justify-center gap-1 text-amber-400 transition w-16 py-1';
+        if (activeVideoElement) activeVideoElement.pause();
+        loadStatusVideos(false);
       } else if (tabName === 'folder') {
         viewFolder.classList.remove('hidden');
         topHeader.classList.add('hidden');
-        navFolder.className = 'flex flex-col items-center justify-center gap-1 text-amber-400 transition w-24 py-1';
+        navFolder.className = 'flex flex-col items-center justify-center gap-1 text-amber-400 transition w-20 py-1';
         if (activeVideoElement) activeVideoElement.pause();
       } else if (tabName === 'profile') {
         viewProfile.classList.remove('hidden');
         topHeader.classList.add('hidden');
-        navProfile.className = 'relative flex flex-col items-center justify-center gap-1 text-amber-400 transition w-20 py-1';
+        navProfile.className = 'relative flex flex-col items-center justify-center gap-1 text-amber-400 transition w-16 py-1';
         if (activeVideoElement) activeVideoElement.pause();
         renderLikedVideosGrid();
-      }
-    }
-
-    function switchFeedSource(mode) {
-      if (mode === 'local' && localVideos.length === 0) {
-        switchTab('folder');
-        showToast('Pilih video dari folder HP terlebih dahulu', 'info');
-        return;
-      }
-
-      currentFeedMode = mode;
-      updateFeedSourcePills();
-      switchTab('reels', false);
-
-      if (mode === 'online') {
-        const hasFallbackOnly = onlineVideos.length > 0 && onlineVideos[0].isFallback;
-        setSourceStatus(
-          hasFallbackOnly ? 'Mode Offline (Acak)' : `Acak • ${onlineVideos.length} video`,
-          hasFallbackOnly ? 'offline' : 'online'
-        );
-        renderVirtualFeed(onlineVideos, 0);
-      } else {
-        setSourceStatus(`Folder HP Acak (${localVideos.length} video)`, 'local');
-        renderVirtualFeed(localVideos, 0);
-      }
-    }
-
-    function updateFeedSourcePills() {
-      const pillOnline = document.getElementById('pill-online');
-      const pillLocal = document.getElementById('pill-local');
-
-      if (currentFeedMode === 'online') {
-        pillOnline.className = 'px-2.5 py-1 rounded-full bg-waslim-gradient text-stone-950 transition-all';
-        pillLocal.className = 'px-2.5 py-1 rounded-full text-amber-100/80 hover:text-white transition-all flex items-center gap-1';
-      } else {
-        pillOnline.className = 'px-2.5 py-1 rounded-full text-amber-100/80 hover:text-white transition-all';
-        pillLocal.className = 'px-2.5 py-1 rounded-full bg-waslim-gradient text-stone-950 transition-all flex items-center gap-1';
       }
     }
 
