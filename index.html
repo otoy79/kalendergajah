@@ -626,7 +626,7 @@
         <i class="fa-solid fa-calendar-check"></i>
         <span>Kal Full</span>
       </a>
-      <a href="kal-up.html" class="menu-card">
+      <a href="my-kal.html" class="menu-card">
         <i class="fa-solid fa-calendar-days"></i>
         <span>Kal 4G3S</span>
       </a>
@@ -685,7 +685,7 @@
         <i class="fa-solid fa-hands-praying"></i>
         <span>Sholawat</span>
       </a>
-      <a href="religi/religi.html" class="menu-card">
+      <a href="webapp/msc/religi.html" class="menu-card">
         <i class="fa-solid fa-mosque"></i>
         <span>Religi</span>
       </a>
@@ -1102,6 +1102,12 @@ document.addEventListener('click', function (e) {
     openOfflineModal(); // Munculkan popup peringatan
   }
 });
+
+ if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
 
    const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
 
