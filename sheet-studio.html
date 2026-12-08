@@ -34,81 +34,172 @@
       overflow: hidden;
     }
 
-    /* TOP BAR */
+    /* TOP BAR — 3 BARIS TERSTRUKTUR */
     .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 10px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* BARIS 1: IDENTITAS APLIKASI (KIRI) & STATUS SIMPAN (KANAN) */
+    .header-identity-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 120px 8px 12px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-      min-height: 48px;
+      padding-right: 98px;
+      min-height: 44px;
     }
-    .brand-area {
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-icon-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.16);
+      padding: 2px;
+      border: 1px solid rgba(217, 119, 6, 0.25);
+    }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--primary-dark);
+    }
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .logo-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: #78350f;
+      letter-spacing: -0.2px;
+      line-height: 1.1;
+    }
+    .logo-tagline {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .save-status {
+      font-size: 11px;
+      color: #15803d;
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* BARIS 2: MANAJEMEN FILE (1 BARIS OVERFLOW-X BERSIH) */
+    .file-bar-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
     }
-    .logo-badge {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 12.5px;
-      padding: 5px 9px;
-      border-radius: 7px;
-      letter-spacing: 0.3px;
-    }
+    .file-bar-row::-webkit-scrollbar { display: none; }
+    .file-bar-row > * { flex-shrink: 0; }
+
     .file-input {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 600;
       padding: 5px 9px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       background: #fff;
-      width: 155px;
+      width: 148px;
       color: var(--text-main);
     }
     .file-input:focus {
       outline: 2px solid var(--primary);
       border-color: var(--primary);
     }
-    .save-status {
-      font-size: 11.5px;
-      color: #15803d;
-      background: #dcfce7;
-      padding: 3px 8px;
-      border-radius: 99px;
-      font-weight: 600;
+
+    /* BARIS 3: EXPORT & COPY/PASTE (KIRI) — UNDO/REDO TERPISAH DI KANAN */
+    .tools-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+      border-top: 1px dashed rgba(203, 213, 225, 0.75);
     }
-    .action-area {
+    .tools-left-scroll {
       display: flex;
       align-items: center;
       gap: 5px;
-      flex-wrap: wrap;
-   width: 100%;
-   overflow-x-auto
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tools-left-scroll::-webkit-scrollbar { display: none; }
+    .tools-left-scroll > * { flex-shrink: 0; }
+
+    .undo-redo-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .undo-redo-group .btn {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+    }
+    .undo-redo-group .btn:hover:not(:disabled) {
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
     /* FIXED FORMAT BUTTON POJOK KANAN ATAS */
     .fixed-format-trigger {
       position: fixed;
-      top: 8px;
+      top: 10px;
       right: 10px;
       z-index: 950;
       background: #1e293b;
       color: #ffffff;
       border: 1px solid #0f172a;
       border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 12.5px;
+      padding: 7px 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
       transition: all 0.15s ease;
     }
@@ -121,27 +212,43 @@
       border-color: var(--primary-dark);
     }
 
-    /* FLOATING DROPDOWN PANEL FORMAT */
+    /* SLIDE DOWN / SLIDE UP DROPDOWN PANEL FORMAT */
     .format-dropdown-panel {
       position: fixed;
       top: 48px;
       right: 10px;
       width: 345px;
       max-width: calc(100vw - 20px);
-      max-height: calc(100vh - 64px);
-      overflow-y: auto;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-10px) scaleY(0.96);
+      transform-origin: top center;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid transparent;
       border-radius: 12px;
       box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
-      padding: 12px;
+      padding: 0 12px;
       z-index: 940;
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 10px;
+      pointer-events: none;
+      transition:
+        max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.25s ease,
+        border-color 0.2s ease;
     }
     .format-dropdown-panel.open {
-      display: flex;
+      max-height: calc(100vh - 64px);
+      opacity: 1;
+      overflow-y: auto;
+      transform: translateY(0) scaleY(1);
+      padding: 12px;
+      border-color: #cbd5e1;
+      pointer-events: auto;
     }
     .dd-section {
       border-bottom: 1px solid #f1f5f9;
@@ -202,6 +309,8 @@
     .btn-blue:hover:not(:disabled) { background: #1d4ed8; }
     .btn-green { background: #16a34a; color: #fff; border-color: #15803d; }
     .btn-green:hover:not(:disabled) { background: #15803d; }
+    .btn-danger-soft { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .btn-danger-soft:hover:not(:disabled) { background: #fee2e2; }
     .btn-active { background: #dbeafe !important; border-color: #2563eb !important; color: #1d4ed8 !important; }
     .btn-xs { padding: 4px 7px; font-size: 11.5px; }
 
@@ -246,41 +355,67 @@
       cursor: pointer;
     }
 
-    /* FORMULA BAR */
+    /* FORMULA BAR + QUICK FORMULA BUTTONS */
     .formulabar {
       display: flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 10px;
+      padding: 4px 10px;
       background: rgba(245, 158, 11, 0.11);
       border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .formulabar::-webkit-scrollbar { display: none; }
     .cell-ref {
-      min-width: 58px;
+      min-width: 52px;
       text-align: center;
       font-weight: 700;
       font-size: 12px;
       background: #fff;
       border: 1px solid #cbd5e1;
       border-radius: 5px;
-      padding: 4px 7px;
+      padding: 4px 6px;
       color: var(--primary-dark);
+      flex-shrink: 0;
     }
     .fx-badge {
       font-family: 'Fira Code', monospace;
       font-weight: 700;
       color: #64748b;
       font-size: 12.5px;
+      flex-shrink: 0;
     }
     .formula-input {
       flex: 1;
-      min-width: 140px;
-      padding: 4px 9px;
+      min-width: 110px;
+      padding: 4px 8px;
       font-size: 12.5px;
       border: 1px solid #cbd5e1;
       border-radius: 5px;
       background: #fff;
+    }
+    .quick-fx-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .btn-fx-quick {
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: 'Fira Code', monospace;
+      border-radius: 5px;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      background: #fffbeb;
+      color: #92400e;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-fx-quick:active {
+      background: #fde68a;
+      transform: scale(0.96);
     }
 
     /* GRID CONTAINER */
@@ -291,10 +426,135 @@
       padding: 12px;
       position: relative;
     }
+    .grid-wrapper.touch-blocking {
+      touch-action: none;
+    }
     .export-surface {
       display: inline-block;
       background: #ffffff;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      transform-origin: top left;
+      transition: transform 0.12s ease;
+    }
+
+    /* D-PAD HP MENGAMBANG DI KIRI BAWAH + TOMBOL LIPAT/TAMPILKAN */
+    .dpad-floating-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 850;
+      user-select: none;
+    }
+    .dpad-floating {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 34px);
+      grid-template-rows: repeat(3, 34px);
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+    }
+    .dpad-floating-wrap.collapsed .dpad-floating {
+      display: none;
+    }
+    .dpad-minimize-btn {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      touch-action: manipulation;
+    }
+    .dpad-restore-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .dpad-floating-wrap.collapsed .dpad-restore-btn {
+      display: inline-flex;
+    }
+    .dpad-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+    .dpad-btn:active {
+      background: #e2e8f0;
+      transform: scale(0.95);
+    }
+    .dpad-btn.dpad-lock.active {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+    .dpad-empty {
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+    }
+
+    /* ZOOM CONTROLS POJOK KANAN BAWAH AREA EDIT SHEET */
+    .zoom-floating-bar {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 850;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 6px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+    }
+    .zoom-label {
+      min-width: 44px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      user-select: none;
     }
 
     /* BORDER TIPIS 0.5px & HEADER ORANGE KEKUNINGAN AGAK TRANSPARAN */
@@ -352,7 +612,7 @@
       background: rgba(217, 119, 6, 0.55);
     }
 
-    /* CELL CONTENT */
+    /* CELL CONTENT & IMAGE IN CELL */
     td.sheet-cell {
       height: 28px;
       cursor: cell;
@@ -365,7 +625,6 @@
       outline-offset: -1.5px;
       z-index: 5;
     }
-    /* HIGHLIGHT AREA YANG SEDANG DI-COPY */
     td.sheet-cell.copied-cell {
       box-shadow: inset 0 0 0 1.5px dashed #16a34a;
     }
@@ -380,6 +639,22 @@
       line-height: 1.25;
       display: flex;
       align-items: center;
+    }
+    .cell-image-wrap {
+      width: 100%;
+      height: 100%;
+      min-height: 54px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cell-image-wrap img {
+      max-width: 100%;
+      max-height: 140px;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
     }
 
     /* TOAST / RESIZE TOOLTIP */
@@ -397,7 +672,7 @@
     }
     #toastNotice {
       position: fixed;
-      bottom: 16px;
+      bottom: 64px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
@@ -456,6 +731,7 @@
 
     /* HIDE HEADERS & OUTLINE WHEN EXPORTING PNG */
     .exporting-mode {
+      transform: scale(1) !important;
       box-shadow: none !important;
     }
     .exporting-mode th.corner-th,
@@ -479,12 +755,17 @@
 </head>
 <body>
 
-  <!-- TOMBOL FIXED POJOK KANAN ATAS UNTUK DROPDOWN EDIT & WARNA -->
+  <!-- HIDDEN FILE PICKER UNTUK AMBIL FILE DARI FOLDER HP / PERANGKAT -->
+  <input type="file" id="deviceFilePicker" accept=".xlsx,.xls,.csv,.json" style="display:none;" />
+  <!-- HIDDEN IMAGE PICKER UNTUK MASUKKAN GAMBAR DARI HP KE DALAM SEL -->
+  <input type="file" id="cellImagePicker" accept="image/*" style="display:none;" />
+
+  <!-- TOMBOL FIXED POJOK KANAN ATAS UNTUK SLIDE DOWN/UP FORMAT -->
   <button class="fixed-format-trigger" id="btnToggleFormatPanel" title="Buka/Tutup Menu Edit Sel, Ukuran Kolom & Warna">
     🎨 Format ▾
   </button>
 
-  <!-- PANEL DROPDOWN EDIT & FORMAT -->
+  <!-- PANEL SLIDE DOWN / SLIDE UP EDIT & FORMAT -->
   <div class="format-dropdown-panel" id="formatDropdownPanel">
     <div class="dd-section">
       <div class="dd-title">
@@ -493,12 +774,14 @@
       </div>
       <div class="dd-row">
         <button class="btn btn-blue btn-xs" id="btnFocusEdit">✏️ Edit Sel</button>
-        <button class="btn btn-xs" id="btnRangeMode">🔲 Blok Sel</button>
+        <button class="btn btn-xs" id="btnRangeMode" title="Aktifkan seret jari/mouse untuk blok banyak sel">🔲 Blok Sel</button>
         <button class="btn btn-xs" id="btnMerge">🔗 Gabung Sel</button>
+        <button class="btn btn-xs btn-primary" id="btnInsertCellImageDD" title="Sisipkan foto/gambar dari galeri HP ke sel aktif">🖼️ Gambar</button>
       </div>
       <div class="dd-row">
         <button class="btn btn-xs" id="btnCopyCellsDD">📄 Copy Blok</button>
         <button class="btn btn-xs btn-green" id="btnPasteCellsDD" disabled>📋 Paste Blok</button>
+        <button class="btn btn-danger-soft btn-xs" id="btnClearCellsDD" title="Hapus isi/gambar di sel yang dipilih">🧹 Hapus Isi</button>
       </div>
     </div>
 
@@ -578,6 +861,7 @@
           <span>Latar:</span>
           <input type="color" id="bgColorPicker" value="#ffffff" />
         </label>
+        <button class="btn btn-xs" id="btnResetCellFormat" title="Hapus warna dan format font sel tanpa menghapus isi tulisan">🔄 Reset Format</button>
       </div>
       <div class="swatch-row" style="margin-top:2px;">
         <span class="swatch" data-bg="#ffffff" style="background:#ffffff;" title="Putih"></span>
@@ -592,36 +876,70 @@
     </div>
   </div>
 
-  <!-- TOP BAR -->
+  <!-- TOP BAR — 3 BARIS TERSTRUKTUR -->
   <div class="topbar">
-    <div class="brand-area">
-      <span class="logo-badge">SheetStudio</span>
+    <!-- BARIS 1: ICON BESAR + TOYSDEV | JUDUL SHEETSTUDIO | STATUS WAKTU SIMPAN (TERPISAH) -->
+    <div class="header-identity-row">
+      <div class="brand-group">
+        <div class="brand-icon-box" title="SheetStudio by ToysDev">
+          <img
+            src="https://otoy79.github.io/kalendergajah/img/icon-sheet.png"
+            alt="SheetStudio Icon"
+            class="brand-icon"
+            onerror="this.style.display='none'"
+          />
+          <span class="brand-sub">ToysDev</span>
+        </div>
+        <div class="brand-title-wrap">
+          <span class="logo-title">SheetStudio</span>
+          <span class="logo-tagline">Editor Tabel &amp; Spreadsheet</span>
+        </div>
+      </div>
+
+      <span class="save-status" id="saveStatus" title="Waktu simpan otomatis terakhir">✓ Tersimpan</span>
+    </div>
+
+    <!-- BARIS 2: NAMA FILE & TOMBOL FILE (1 BARIS OVERFLOW-X) -->
+    <div class="file-bar-row">
       <input type="text" id="fileNameInput" class="file-input" placeholder="Nama File..." title="Ubah nama file (otomatis tersimpan)" />
       <select id="fileSwitcher" class="tool-select" title="Pindah ke file tersimpan lainnya"></select>
       <button class="btn btn-xs" id="btnNewFile">+ Baru</button>
       <button class="btn btn-xs btn-primary" id="btnDuplicateFile" title="Duplikat file ini beserta seluruh desain/format tabelnya">📋 Duplikat</button>
       <button class="btn btn-xs" id="btnManageFiles">📁 File Saya</button>
-      <span class="save-status" id="saveStatus">✓ Tersimpan</span>
+      <button class="btn btn-xs btn-blue" id="btnOpenDeviceFile" title="Ambil file (.xlsx, .csv, .json) dari folder HP untuk diedit">📂 Folder HP</button>
     </div>
 
-    <div class="action-area" style="width:100%;">
-      <button class="btn btn-blue btn-xs" id="btnExportPng">🖼️ PNG</button>
-      <button class="btn btn-primary btn-xs" id="btnSharePng">📤 Bagikan</button>
-      <button class="btn btn-green btn-xs" id="btnExportXlsx">📊 .XLSX</button>
-      <span style="width:1px;height:16px;background:#cbd5e1;margin:0 2px;"></span>
-      <button class="btn btn-xs" id="btnCopyCells" title="Copy blok sel aktif (Ctrl+C)">📄 Copy</button>
-      <button class="btn btn-xs btn-green" id="btnPasteCells" title="Paste blok sel (Ctrl+V)" disabled>📋 Paste</button>
-      <span style="width:1px;height:16px;background:#cbd5e1;margin:0 2px;"></span>
-      <button class="btn btn-xs" id="btnUndo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
-      <button class="btn btn-xs" id="btnRedo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
+    <!-- BARIS 3: EXPORT, GAMBAR & COPY/PASTE/CLEAR (KIRI) — UNDO & REDO TERPISAH DI KANAN -->
+    <div class="tools-bar-row">
+      <div class="tools-left-scroll">
+        <button class="btn btn-blue btn-xs" id="btnExportPng">🖼️ PNG</button>
+        <button class="btn btn-primary btn-xs" id="btnSharePng">📤 Bagikan</button>
+        <button class="btn btn-green btn-xs" id="btnExportXlsx">📊 .XLSX</button>
+        <span style="width:1px;height:16px;background:#cbd5e1;margin:0 2px;"></span>
+        <button class="btn btn-xs" id="btnInsertCellImage" title="Masukkan gambar/foto dari HP ke sel aktif">🖼️ + Gambar</button>
+        <button class="btn btn-xs" id="btnCopyCells" title="Copy blok sel aktif (Ctrl+C)">📄 Copy</button>
+        <button class="btn btn-xs btn-green" id="btnPasteCells" title="Paste blok sel (Ctrl+V)" disabled>📋 Paste</button>
+        <button class="btn btn-danger-soft btn-xs" id="btnClearCells" title="Hapus isi/gambar di sel yang dipilih (Delete)">🧹 Hapus Isi</button>
+      </div>
+
+      <div class="undo-redo-group">
+        <button class="btn btn-xs" id="btnUndo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+        <span style="width:1px;height:14px;background:#cbd5e1;"></span>
+        <button class="btn btn-xs" id="btnRedo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
+      </div>
     </div>
   </div>
 
-  <!-- FORMULA BAR -->
+  <!-- FORMULA BAR + TOMBOL RUMUS CEPAT +, -, % -->
   <div class="formulabar">
     <div class="cell-ref" id="cellRefBadge">A1</div>
     <span class="fx-badge">fx</span>
     <input type="text" id="formulaInput" class="formula-input" placeholder="Teks atau rumus (contoh: =SUM(B2:B5))..." />
+    <div class="quick-fx-group" title="Rumus Cepat Baris Aktif">
+      <button type="button" class="btn-fx-quick" id="btnQuickPlus" title="Tambah (=A+B)">+</button>
+      <button type="button" class="btn-fx-quick" id="btnQuickMinus" title="Kurang (=A-B)">-</button>
+      <button type="button" class="btn-fx-quick" id="btnQuickPercent" title="Persen (=(B/A)*100)">%</button>
+    </div>
   </div>
 
   <!-- MAIN SPREADSHEET GRID -->
@@ -629,6 +947,32 @@
     <div class="export-surface" id="exportSurface">
       <table class="sheet-table" id="sheetTable"></table>
     </div>
+  </div>
+
+  <!-- D-PAD HP MENGAMBANG DI KIRI BAWAH (BISA DILIPAT/TAMPILKAN) -->
+  <div class="dpad-floating-wrap" id="dpadWrap">
+    <button type="button" class="dpad-restore-btn" id="btnShowDpad" title="Tampilkan D-Pad Arah Sel">🕹️ D-Pad</button>
+    <div class="dpad-floating" id="dpadFloating" aria-label="Kontrol Arah Sel HP">
+      <button type="button" class="dpad-minimize-btn" id="btnHideDpad" title="Sembunyikan D-Pad">✕</button>
+      <span class="dpad-empty"></span>
+      <button type="button" class="dpad-btn" id="dpadUp" title="Geser ke Atas">▲</button>
+      <span class="dpad-empty"></span>
+
+      <button type="button" class="dpad-btn" id="dpadLeft" title="Geser ke Kiri">◀</button>
+      <button type="button" class="dpad-btn dpad-lock" id="dpadLock" title="Mode Blok Sel (tap arah memperluas blok)">🔲</button>
+      <button type="button" class="dpad-btn" id="dpadRight" title="Geser ke Kanan">▶</button>
+
+      <span class="dpad-empty"></span>
+      <button type="button" class="dpad-btn" id="dpadDown" title="Geser ke Bawah">▼</button>
+      <span class="dpad-empty"></span>
+    </div>
+  </div>
+
+  <!-- TOMBOL ZOOM DI BAWAH KANAN AREA EDIT SHEET -->
+  <div class="zoom-floating-bar" id="zoomFloatingBar" title="Atur Zoom Area Edit Sheet">
+    <button class="btn btn-xs" id="btnZoomOut" title="Perkecil Zoom">🔍-</button>
+    <span class="zoom-label" id="zoomLabel" title="Klik untuk reset 100%">100%</span>
+    <button class="btn btn-xs" id="btnZoomIn" title="Perbesar Zoom">🔍+</button>
   </div>
 
   <div id="resizeTooltip">Lebar: 78px</div>
@@ -643,29 +987,30 @@
       </div>
       <p style="font-size:12px;color:#64748b;margin:6px 0 0;">Klik <b>Duplikat</b> pada template tabel kosongan untuk langsung membuat salinan siap isi.</p>
       <div class="file-list" id="modalFileList"></div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="btnModalPickDevice">📂 Ambil dari Folder HP</button>
         <button class="btn btn-primary" id="btnModalNewFile">+ Buat File Kosong Baru</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'sheetstudio_id_v6_files';
-    const ACTIVE_FILE_KEY = 'sheetstudio_id_v6_active';
+    const STORAGE_KEY = 'sheetstudio_id_v7_files';
+    const ACTIVE_FILE_KEY = 'sheetstudio_id_v7_active';
+    const DPAD_COLLAPSED_KEY = 'sheetstudio_id_dpad_collapsed';
     const HISTORY_LIMIT = 50;
 
     let filesDB = {};
     let activeFileId = null;
 
-    // Undo/Redo stacks per fileId
-    const historyStacks = {}; // { [fileId]: { past: [], future: [] } }
-
-    // Internal Clipboard untuk Copy/Paste multi-sel (nilai, rumus, style, merge)
-    let copiedBuffer = null; // { fileId, r1, c1, r2, c2, rowsCount, colsCount, cells: { "dr,dc": cellObj }, merges: [] }
+    let currentZoom = 1.0;
+    const historyStacks = {};
+    let copiedBuffer = null;
 
     let selStart = { r: 0, c: 0 };
     let selEnd = { r: 0, c: 0 };
     let isDraggingSelect = false;
+    let isTouchDraggingSelect = false;
     let rangeSelectMode = false;
 
     let toastTimer = null;
@@ -674,7 +1019,32 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function setDpadCollapsed(collapsed) {
+      const wrap = document.getElementById('dpadWrap');
+      if (wrap) wrap.classList.toggle('collapsed', collapsed);
+      try {
+        localStorage.setItem(DPAD_COLLAPSED_KEY, collapsed ? '1' : '0');
+      } catch (e) {}
+    }
+
+    function setRangeSelectMode(active) {
+      rangeSelectMode = active;
+      const btnRange = document.getElementById('btnRangeMode');
+      if (btnRange) btnRange.classList.toggle('btn-active', rangeSelectMode);
+      const dpadLock = document.getElementById('dpadLock');
+      if (dpadLock) dpadLock.classList.toggle('active', rangeSelectMode);
+      const gw = document.getElementById('gridWrapper');
+      if (gw) gw.classList.toggle('touch-blocking', rangeSelectMode);
+    }
+
+    function setZoom(nextZoom) {
+      currentZoom = Math.max(0.5, Math.min(2.0, Math.round(nextZoom * 10) / 10));
+      const surface = document.getElementById('exportSurface');
+      surface.style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoomLabel').textContent = `${Math.round(currentZoom * 100)}%`;
     }
 
     function colIndexToLetter(index) {
@@ -792,7 +1162,284 @@
       applySnapshot(nextSnap);
     }
 
-    // COPY MULTI-SEL (NILAI, RUMUS, WARNA, FONT, MERGE)
+    function clearSelectionContents() {
+      recordUndoSnapshot();
+      const sheet = getCurrentFile();
+      const range = getNormalizedRange();
+      let clearedCount = 0;
+
+      for (let r = range.r1; r <= range.r2; r++) {
+        for (let c = range.c1; c <= range.c2; c++) {
+          const cell = sheet.cells[`${r},${c}`];
+          if (cell) {
+            let changed = false;
+            if (cell.v !== undefined && String(cell.v) !== '') {
+              delete cell.v;
+              changed = true;
+            }
+            if (cell.img) {
+              delete cell.img;
+              changed = true;
+            }
+            if (changed) clearedCount++;
+          }
+        }
+      }
+
+      saveDatabase();
+      renderGrid();
+      showToast(clearedCount > 0 ? `🧹 Isi ${clearedCount} sel dihapus` : '🧹 Sel sudah kosong');
+    }
+
+    function resetSelectionFormat() {
+      recordUndoSnapshot();
+      const sheet = getCurrentFile();
+      const range = getNormalizedRange();
+      let resetCount = 0;
+
+      for (let r = range.r1; r <= range.r2; r++) {
+        for (let c = range.c1; c <= range.c2; c++) {
+          const key = `${r},${c}`;
+          const cell = sheet.cells[key];
+          if (cell) {
+            const keepVal = cell.v;
+            const keepImg = cell.img;
+            const nextObj = {};
+            if (keepVal !== undefined && String(keepVal) !== '') nextObj.v = keepVal;
+            if (keepImg) nextObj.img = keepImg;
+            if (Object.keys(nextObj).length > 0) {
+              sheet.cells[key] = nextObj;
+            } else {
+              delete sheet.cells[key];
+            }
+            resetCount++;
+          }
+        }
+      }
+
+      saveDatabase();
+      renderGrid();
+      showToast(resetCount > 0 ? `🔄 Format ${resetCount} sel direset` : '🔄 Format sel sudah standar');
+    }
+
+    function moveSelectionByArrow(dr, dc, extendRange = false) {
+      const sheet = getCurrentFile();
+      if (!extendRange) {
+        const nextR = Math.max(0, Math.min(sheet.rows - 1, selStart.r + dr));
+        const nextC = Math.max(0, Math.min(sheet.cols - 1, selStart.c + dc));
+        selStart = { r: nextR, c: nextC };
+        selEnd = { r: nextR, c: nextC };
+      } else {
+        const nextR = Math.max(0, Math.min(sheet.rows - 1, selEnd.r + dr));
+        const nextC = Math.max(0, Math.min(sheet.cols - 1, selEnd.c + dc));
+        selEnd = { r: nextR, c: nextC };
+      }
+      updateSelectionVisuals();
+      const targetTd = document.querySelector(`td.sheet-cell[data-r="${extendRange ? selEnd.r : selStart.r}"][data-c="${extendRange ? selEnd.c : selStart.c}"]`);
+      if (targetTd) {
+        targetTd.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+
+    // APPLY QUICK FORMULA (+, -, %) TO ACTIVE CELL
+    function applyQuickFormula(type) {
+      recordUndoSnapshot();
+      const sheet = getCurrentFile();
+      const r = selStart.r;
+      const c = selStart.c;
+      const rowNum = r + 1;
+
+      const c1 = c >= 2 ? c - 2 : 0;
+      const c2 = c >= 2 ? c - 1 : 1;
+      const col1 = colIndexToLetter(c1);
+      const col2 = colIndexToLetter(c2);
+
+      let formula = '';
+      if (type === '+') {
+        formula = `=${col1}${rowNum}+${col2}${rowNum}`;
+      } else if (type === '-') {
+        formula = `=${col1}${rowNum}-${col2}${rowNum}`;
+      } else if (type === '%') {
+        formula = `=(${col2}${rowNum}/${col1}${rowNum})*100`;
+      }
+
+      const key = `${r},${c}`;
+      if (!sheet.cells[key]) sheet.cells[key] = {};
+      delete sheet.cells[key].img;
+      sheet.cells[key].v = formula;
+
+      saveDatabase();
+      renderGrid();
+      showToast(`⚡ Rumus ${formula} dipasang di ${colIndexToLetter(c)}${rowNum}`);
+    }
+
+    // INSERT IMAGE FROM PHONE INTO ACTIVE CELL
+    function compressAndInsertCellImage(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 420;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          recordUndoSnapshot();
+          const sheet = getCurrentFile();
+          const key = `${selStart.r},${selStart.c}`;
+          if (!sheet.cells[key]) sheet.cells[key] = {};
+          sheet.cells[key].img = dataUrl;
+          delete sheet.cells[key].v;
+
+          if ((sheet.colWidths[selStart.c] || 78) < 110) {
+            sheet.colWidths[selStart.c] = 110;
+          }
+
+          try {
+            saveDatabase();
+            renderGrid();
+            showToast(`🖼️ Gambar dipasang di ${colIndexToLetter(selStart.c)}${selStart.r + 1}`);
+          } catch (err) {
+            showToast('Ukuran penyimpanan penuh, coba gambar yang lebih kecil.');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function normalizeHexColor(rgb) {
+      if (!rgb) return null;
+      const clean = String(rgb).replace(/^FF/i, '').replace(/^#/, '');
+      if (/^[0-9A-Fa-f]{6}$/.test(clean)) return '#' + clean.toLowerCase();
+      return null;
+    }
+
+    async function handleDeviceFileImport(file) {
+      if (!file) return;
+      const baseName = file.name.replace(/\.[^/.]+$/, '') || 'File Impor';
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+
+      try {
+        if (ext === 'json') {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const imported = createEmptySheetData(parsed.name || baseName);
+          imported.rows = Math.max(1, parsed.rows || 12);
+          imported.cols = Math.max(1, parsed.cols || 7);
+          imported.colWidths = Array.isArray(parsed.colWidths) && parsed.colWidths.length
+            ? parsed.colWidths
+            : Array(imported.cols).fill(78);
+          imported.cells = parsed.cells || {};
+          imported.merges = parsed.merges || [];
+
+          filesDB[imported.id] = imported;
+          activeFileId = imported.id;
+          selStart = { r: 0, c: 0 };
+          selEnd = { r: 0, c: 0 };
+          saveDatabase();
+          refreshFileUI();
+          renderGrid();
+          showToast(`📂 Berhasil membuka "${imported.name}"`);
+          return;
+        }
+
+        const buffer = await file.arrayBuffer();
+        const wb = XLSX.read(buffer, { type: 'array', cellStyles: true });
+        const firstSheetName = wb.SheetNames[0];
+        const ws = wb.Sheets[firstSheetName];
+        if (!ws || !ws['!ref']) {
+          showToast('File kosong atau tidak ada data sel.');
+          return;
+        }
+
+        const range = XLSX.utils.decode_range(ws['!ref']);
+        const rowsCount = Math.max(1, range.e.r - range.s.r + 1);
+        const colsCount = Math.max(1, range.e.c - range.s.c + 1);
+
+        const imported = createEmptySheetData(baseName);
+        imported.rows = rowsCount;
+        imported.cols = colsCount;
+        imported.colWidths = Array.from({ length: colsCount }, (_, idx) => {
+          const colInfo = (ws['!cols'] || [])[range.s.c + idx];
+          if (colInfo && colInfo.wpx) return Math.max(32, Math.round(colInfo.wpx));
+          if (colInfo && colInfo.wch) return Math.max(32, Math.round(colInfo.wch * 8 + 12));
+          return 84;
+        });
+
+        for (let r = range.s.r; r <= range.e.r; r++) {
+          for (let c = range.s.c; c <= range.e.c; c++) {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            const rawCell = ws[addr];
+            if (!rawCell) continue;
+
+            const nr = r - range.s.r;
+            const nc = c - range.s.c;
+            const cellObj = {
+              v: rawCell.f ? ('=' + rawCell.f) : (rawCell.v !== undefined ? String(rawCell.v) : '')
+            };
+
+            const st = rawCell.s || {};
+            if (st.font) {
+              if (st.font.name) cellObj.font = st.font.name;
+              if (st.font.sz) cellObj.size = Math.max(8, Math.min(48, Math.round(st.font.sz)));
+              if (st.font.bold) cellObj.bold = true;
+              if (st.font.italic) cellObj.italic = true;
+              if (st.font.underline) cellObj.underline = true;
+              if (st.font.strike) cellObj.strike = true;
+              const fgHex = normalizeHexColor(st.font.color && st.font.color.rgb);
+              if (fgHex) cellObj.color = fgHex;
+            }
+            if (st.fill && st.fill.fgColor) {
+              const bgHex = normalizeHexColor(st.fill.fgColor.rgb);
+              if (bgHex && bgHex !== '#ffffff') cellObj.bg = bgHex;
+            }
+            if (st.alignment && st.alignment.horizontal) {
+              if (['left', 'center', 'right'].includes(st.alignment.horizontal)) {
+                cellObj.align = st.alignment.horizontal;
+              }
+            }
+
+            imported.cells[`${nr},${nc}`] = cellObj;
+          }
+        }
+
+        imported.merges = (ws['!merges'] || []).map(m => ({
+          r1: Math.max(0, m.s.r - range.s.r),
+          c1: Math.max(0, m.s.c - range.s.c),
+          r2: Math.min(rowsCount - 1, m.e.r - range.s.r),
+          c2: Math.min(colsCount - 1, m.e.c - range.s.c)
+        })).filter(m => m.r2 >= m.r1 && m.c2 >= m.c1);
+
+        filesDB[imported.id] = imported;
+        activeFileId = imported.id;
+        selStart = { r: 0, c: 0 };
+        selEnd = { r: 0, c: 0 };
+        saveDatabase();
+        refreshFileUI();
+        renderGrid();
+        showToast(`📂 Berhasil memuat "${imported.name}" (${rowsCount}×${colsCount})`);
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal membaca file. Pastikan format .xlsx, .csv, atau .json valid.');
+      }
+    }
+
     function copySelectionBlock() {
       const sheet = getCurrentFile();
       const range = getNormalizedRange();
@@ -815,7 +1462,6 @@
         tsvLines.push(lineVals.join('\t'));
       }
 
-      // Tangkap merge yang berada sepenuhnya di dalam blok pilihan
       const relMerges = (sheet.merges || [])
         .filter(m => m.r1 >= range.r1 && m.r2 <= range.r2 && m.c1 >= range.c1 && m.c2 <= range.c2)
         .map(m => ({
@@ -837,7 +1483,6 @@
         merges: relMerges
       };
 
-      // Salin juga ke clipboard sistem (TSV) supaya bisa di-paste ke Excel/WA/Catatan
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(tsvLines.join('\n')).catch(() => {});
       }
@@ -850,7 +1495,6 @@
       showToast(`📄 Tersalin: ${label} (${rowsCount}×${colsCount} sel)`);
     }
 
-    // PASTE MULTI-SEL KE POSISI SEL AKTIF (DENGAN AUTO-EKSPANSI BARIS/KOLOM)
     function pasteSelectionBlock() {
       if (!copiedBuffer) {
         showToast('Belum ada blok sel yang di-Copy.');
@@ -863,21 +1507,16 @@
       const endR = targetR + copiedBuffer.rowsCount - 1;
       const endC = targetC + copiedBuffer.colsCount - 1;
 
-      // Auto tambah baris/kolom jika target paste melebihi ukuran tabel saat ini
-      while (sheet.rows <= endR) {
-        sheet.rows += 1;
-      }
+      while (sheet.rows <= endR) sheet.rows += 1;
       while (sheet.cols <= endC) {
         sheet.cols += 1;
         sheet.colWidths.push(78);
       }
 
-      // Hapus merge lama yang bertabrakan dengan area tujuan paste
       sheet.merges = (sheet.merges || []).filter(m =>
         m.r2 < targetR || m.r1 > endR || m.c2 < targetC || m.c1 > endC
       );
 
-      // Tempel seluruh isi & style sel
       for (let dr = 0; dr < copiedBuffer.rowsCount; dr++) {
         for (let dc = 0; dc < copiedBuffer.colsCount; dc++) {
           const destKey = `${targetR + dr},${targetC + dc}`;
@@ -890,7 +1529,6 @@
         }
       }
 
-      // Terapkan ulang merge sel relatif terhadap titik paste
       copiedBuffer.merges.forEach(m => {
         sheet.merges.push({
           r1: targetR + m.r1,
@@ -900,7 +1538,6 @@
         });
       });
 
-      // Sorot hasil area yang baru di-paste
       selStart = { r: targetR, c: targetC };
       selEnd = { r: endR, c: endC };
 
@@ -909,7 +1546,6 @@
       showToast(`📋 Berhasil Paste ke ${colIndexToLetter(targetC)}${targetR + 1}`);
     }
 
-    // PASTE TEKS EKSTERNAL (DARI EXCEL / GOOGLE SHEETS / TABEL TEKS)
     function pasteExternalGridText(rawText) {
       const clean = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
       const lines = clean.endsWith('\n') ? clean.slice(0, -1).split('\n') : clean.split('\n');
@@ -1144,7 +1780,8 @@
           return getNum(parseInt(rowN, 10) - 1, letterToColIndex(colL));
         });
         if (/^[0-9+\-*/().\s]+$/.test(replaced)) {
-          return Function('"use strict";return (' + replaced + ')')();
+          const res = Function('"use strict";return (' + replaced + ')')();
+          return (typeof res === 'number' && !Number.isInteger(res)) ? Number(res.toFixed(2)) : res;
         }
       } catch (e) {
         return '#ERR';
@@ -1224,25 +1861,6 @@
             td.classList.add('copied-cell');
           }
 
-          const editor = document.createElement('div');
-          editor.className = 'cell-editor';
-          editor.contentEditable = 'true';
-          editor.spellcheck = false;
-          editor.style.fontFamily = cellData.font || 'Inter';
-          editor.style.fontSize = (cellData.size || 13) + 'px';
-          editor.style.fontWeight = cellData.bold ? '700' : '400';
-          editor.style.fontStyle = cellData.italic ? 'italic' : 'normal';
-          editor.style.textDecoration = [
-            cellData.underline ? 'underline' : '',
-            cellData.strike ? 'line-through' : ''
-          ].filter(Boolean).join(' ') || 'none';
-          editor.style.color = cellData.color || '#0f172a';
-          const align = cellData.align || 'left';
-          editor.style.textAlign = align;
-          editor.style.justifyContent = align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start');
-
-          editor.textContent = evaluateCellDisplay(cellData.v);
-
           td.addEventListener('mousedown', (e) => {
             if (e.shiftKey || rangeSelectMode) {
               selEnd = { r, c };
@@ -1262,44 +1880,82 @@
             }
           });
 
-          editor.addEventListener('focus', () => {
-            recordUndoSnapshot();
-            const raw = (sheet.cells[`${r},${c}`] || {}).v || '';
-            if (String(raw).startsWith('=')) editor.textContent = raw;
-            document.getElementById('formulaInput').value = raw;
-          });
+          td.addEventListener('touchstart', (e) => {
+            if (!rangeSelectMode || !e.touches || !e.touches[0]) return;
+            selStart = { r, c };
+            selEnd = { r, c };
+            isTouchDraggingSelect = true;
+            updateSelectionVisuals();
+          }, { passive: true });
 
-          editor.addEventListener('input', () => {
-            if (!sheet.cells[`${r},${c}`]) sheet.cells[`${r},${c}`] = {};
-            sheet.cells[`${r},${c}`].v = editor.textContent;
-            document.getElementById('formulaInput').value = editor.textContent;
-            saveDatabase();
-          });
+          if (cellData.img) {
+            const imgWrap = document.createElement('div');
+            imgWrap.className = 'cell-image-wrap';
+            const imgEl = document.createElement('img');
+            imgEl.src = cellData.img;
+            imgEl.alt = 'Gambar Sel';
+            imgWrap.appendChild(imgEl);
+            td.appendChild(imgWrap);
+          } else {
+            const editor = document.createElement('div');
+            editor.className = 'cell-editor';
+            editor.contentEditable = 'true';
+            editor.spellcheck = false;
+            editor.style.fontFamily = cellData.font || 'Inter';
+            editor.style.fontSize = (cellData.size || 13) + 'px';
+            editor.style.fontWeight = cellData.bold ? '700' : '400';
+            editor.style.fontStyle = cellData.italic ? 'italic' : 'normal';
+            editor.style.textDecoration = [
+              cellData.underline ? 'underline' : '',
+              cellData.strike ? 'line-through' : ''
+            ].filter(Boolean).join(' ') || 'none';
+            editor.style.color = cellData.color || '#0f172a';
+            const align = cellData.align || 'left';
+            editor.style.textAlign = align;
+            editor.style.justifyContent = align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start');
 
-          editor.addEventListener('blur', () => {
-            const raw = (sheet.cells[`${r},${c}`] || {}).v || '';
-            if (String(raw).startsWith('=')) renderGrid();
-          });
+            editor.textContent = evaluateCellDisplay(cellData.v);
 
-          editor.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              const nextR = Math.min(sheet.rows - 1, r + 1);
-              selStart = { r: nextR, c };
-              selEnd = { r: nextR, c };
-              renderGrid();
-              focusActiveEditor();
-            } else if (e.key === 'Tab') {
-              e.preventDefault();
-              const nextC = Math.min(sheet.cols - 1, c + 1);
-              selStart = { r, c: nextC };
-              selEnd = { r, c: nextC };
-              renderGrid();
-              focusActiveEditor();
-            }
-          });
+            editor.addEventListener('focus', () => {
+              recordUndoSnapshot();
+              const raw = (sheet.cells[`${r},${c}`] || {}).v || '';
+              if (String(raw).startsWith('=')) editor.textContent = raw;
+              document.getElementById('formulaInput').value = raw;
+            });
 
-          td.appendChild(editor);
+            editor.addEventListener('input', () => {
+              if (!sheet.cells[`${r},${c}`]) sheet.cells[`${r},${c}`] = {};
+              sheet.cells[`${r},${c}`].v = editor.textContent;
+              document.getElementById('formulaInput').value = editor.textContent;
+              saveDatabase();
+            });
+
+            editor.addEventListener('blur', () => {
+              const raw = (sheet.cells[`${r},${c}`] || {}).v || '';
+              if (String(raw).startsWith('=')) renderGrid();
+            });
+
+            editor.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                const nextR = Math.min(sheet.rows - 1, r + 1);
+                selStart = { r: nextR, c };
+                selEnd = { r: nextR, c };
+                renderGrid();
+                focusActiveEditor();
+              } else if (e.key === 'Tab') {
+                e.preventDefault();
+                const nextC = Math.min(sheet.cols - 1, c + 1);
+                selStart = { r, c: nextC };
+                selEnd = { r, c: nextC };
+                renderGrid();
+                focusActiveEditor();
+              }
+            });
+
+            td.appendChild(editor);
+          }
+
           tr.appendChild(td);
         }
         tbody.appendChild(tr);
@@ -1307,6 +1963,26 @@
       table.appendChild(tbody);
       syncToolbarState();
     }
+
+    document.getElementById('gridWrapper').addEventListener('touchmove', (e) => {
+      if (!isTouchDraggingSelect || !rangeSelectMode || !e.touches || !e.touches[0]) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+      const hit = document.elementFromPoint(touch.clientX, touch.clientY);
+      const td = hit && hit.closest ? hit.closest('td.sheet-cell') : null;
+      if (td) {
+        const r = parseInt(td.dataset.r, 10);
+        const c = parseInt(td.dataset.c, 10);
+        if (!isNaN(r) && !isNaN(c) && (selEnd.r !== r || selEnd.c !== c)) {
+          selEnd = { r, c };
+          updateSelectionVisuals();
+        }
+      }
+    }, { passive: false });
+
+    document.addEventListener('touchend', () => {
+      isTouchDraggingSelect = false;
+    });
 
     function updateSelectionVisuals() {
       const sheet = getCurrentFile();
@@ -1347,7 +2023,7 @@
       document.getElementById('ddActiveCellLabel').textContent = 'Sel ' + refLabel;
 
       const cell = sheet.cells[`${selStart.r},${selStart.c}`] || {};
-      document.getElementById('formulaInput').value = cell.v || '';
+      document.getElementById('formulaInput').value = cell.img ? '[Gambar]' : (cell.v || '');
       document.getElementById('fontFamilySelect').value = cell.font || 'Inter';
       document.getElementById('fontSizeSelect').value = String(cell.size || 13);
       document.getElementById('textColorPicker').value = cell.color || '#0f172a';
@@ -1395,7 +2071,7 @@
       tooltip.style.top = (e.clientY + 10) + 'px';
 
       const onMove = (ev) => {
-        const newW = Math.max(30, Math.round(startW + (ev.clientX - startX)));
+        const newW = Math.max(30, Math.round(startW + (ev.clientX - startX) / currentZoom));
         sheet.colWidths[colIdx] = newW;
         tooltip.textContent = `Kolom ${colIndexToLetter(colIdx)}: ${newW}px`;
         tooltip.style.left = (ev.clientX + 10) + 'px';
@@ -1429,7 +2105,9 @@
         const merge = getMergeAt(r, colIdx);
         if (merge && merge.c2 > merge.c1) continue;
         const cell = sheet.cells[`${r},${colIdx}`];
-        if (cell && cell.v !== undefined) {
+        if (cell && cell.img) {
+          maxLen = Math.max(maxLen, 12);
+        } else if (cell && cell.v !== undefined) {
           const text = String(evaluateCellDisplay(cell.v)).trim();
           if (text.length > maxLen) maxLen = text.length;
         }
@@ -1488,6 +2166,7 @@
         scale: 3
       });
       surface.classList.remove('exporting-mode');
+      surface.style.transform = `scale(${currentZoom})`;
       if (wasOpen) panel.classList.add('open');
       return canvas;
     }
@@ -1527,7 +2206,7 @@
         const rowArr = [];
         for (let c = 0; c < sheet.cols; c++) {
           const cell = sheet.cells[`${r},${c}`] || {};
-          const displayVal = evaluateCellDisplay(cell.v);
+          const displayVal = cell.img ? '[Gambar]' : evaluateCellDisplay(cell.v);
           const hexBg = (cell.bg || '#ffffff').replace('#', '').toUpperCase();
           const hexColor = (cell.color || '#0f172a').replace('#', '').toUpperCase();
 
@@ -1574,13 +2253,77 @@
       XLSX.writeFile(wb, (sheet.name || 'tabel') + '.xlsx');
     }
 
-    // COPY / PASTE BUTTONS
+    // QUICK FORMULA BUTTONS (+, -, %)
+    document.getElementById('btnQuickPlus').addEventListener('click', () => applyQuickFormula('+'));
+    document.getElementById('btnQuickMinus').addEventListener('click', () => applyQuickFormula('-'));
+    document.getElementById('btnQuickPercent').addEventListener('click', () => applyQuickFormula('%'));
+
+    // INSERT IMAGE FROM PHONE TO CELL
+    const cellImagePicker = document.getElementById('cellImagePicker');
+    document.getElementById('btnInsertCellImage').addEventListener('click', () => {
+      cellImagePicker.value = '';
+      cellImagePicker.click();
+    });
+    document.getElementById('btnInsertCellImageDD').addEventListener('click', () => {
+      setFormatPanelOpen(false);
+      cellImagePicker.value = '';
+      cellImagePicker.click();
+    });
+    cellImagePicker.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) compressAndInsertCellImage(f);
+    });
+
+    // D-PAD HP CONTROLS & SHOW/HIDE
+    document.getElementById('btnHideDpad').addEventListener('click', () => setDpadCollapsed(true));
+    document.getElementById('btnShowDpad').addEventListener('click', () => setDpadCollapsed(false));
+    document.getElementById('dpadUp').addEventListener('click', () => moveSelectionByArrow(-1, 0, rangeSelectMode));
+    document.getElementById('dpadDown').addEventListener('click', () => moveSelectionByArrow(1, 0, rangeSelectMode));
+    document.getElementById('dpadLeft').addEventListener('click', () => moveSelectionByArrow(0, -1, rangeSelectMode));
+    document.getElementById('dpadRight').addEventListener('click', () => moveSelectionByArrow(0, 1, rangeSelectMode));
+    document.getElementById('dpadLock').addEventListener('click', () => {
+      const next = !rangeSelectMode;
+      setRangeSelectMode(next);
+      showToast(next ? '🔲 Mode Blok D-Pad aktif' : '↔️ Mode Geser Sel D-Pad aktif');
+    });
+
+    // ZOOM CONTROLS
+    document.getElementById('btnZoomIn').addEventListener('click', () => setZoom(currentZoom + 0.1));
+    document.getElementById('btnZoomOut').addEventListener('click', () => setZoom(currentZoom - 0.1));
+    document.getElementById('zoomLabel').addEventListener('click', () => setZoom(1.0));
+    document.getElementById('gridWrapper').addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        setZoom(currentZoom + (e.deltaY < 0 ? 0.1 : -0.1));
+      }
+    }, { passive: false });
+
+    // PICK FILE FROM DEVICE FOLDER
+    const deviceFilePicker = document.getElementById('deviceFilePicker');
+    document.getElementById('btnOpenDeviceFile').addEventListener('click', () => {
+      deviceFilePicker.value = '';
+      deviceFilePicker.click();
+    });
+    document.getElementById('btnModalPickDevice').addEventListener('click', () => {
+      document.getElementById('fileModal').classList.remove('open');
+      deviceFilePicker.value = '';
+      deviceFilePicker.click();
+    });
+    deviceFilePicker.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleDeviceFileImport(f);
+    });
+
+    // COPY / PASTE / CLEAR BUTTONS
     document.getElementById('btnCopyCells').addEventListener('click', copySelectionBlock);
     document.getElementById('btnPasteCells').addEventListener('click', pasteSelectionBlock);
+    document.getElementById('btnClearCells').addEventListener('click', clearSelectionContents);
     document.getElementById('btnCopyCellsDD').addEventListener('click', copySelectionBlock);
     document.getElementById('btnPasteCellsDD').addEventListener('click', pasteSelectionBlock);
+    document.getElementById('btnClearCellsDD').addEventListener('click', clearSelectionContents);
+    document.getElementById('btnResetCellFormat').addEventListener('click', resetSelectionFormat);
 
-    // UNDO / REDO BUTTONS & KEYBOARD SHORTCUTS (CTRL+C, CTRL+V, CTRL+Z, CTRL+Y, ESC)
+    // UNDO / REDO BUTTONS & KEYBOARD SHORTCUTS
     document.getElementById('btnUndo').addEventListener('click', undoAction);
     document.getElementById('btnRedo').addEventListener('click', redoAction);
 
@@ -1588,18 +2331,23 @@
       const target = e.target;
       const isFormulaOrNameInput = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
       const isCellEditor = target && target.classList && target.classList.contains('cell-editor');
+      const isFocusedEditor = isCellEditor && document.activeElement === target;
       const range = getNormalizedRange();
       const isMultiRange = (range.r2 > range.r1) || (range.c2 > range.c1);
       const hasNativeTextSelection = window.getSelection && window.getSelection().toString().length > 0;
 
-      if (e.key === 'Escape' && copiedBuffer) {
-        copiedBuffer = null;
-        updateCopyPasteButtons();
-        updateSelectionVisuals();
+      if (e.key === 'Escape') {
+        if (copiedBuffer) {
+          copiedBuffer = null;
+          updateCopyPasteButtons();
+          updateSelectionVisuals();
+        }
+        if (rangeSelectMode) {
+          setRangeSelectMode(false);
+        }
         return;
       }
 
-      // Ctrl/Cmd + C
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
         if (!isFormulaOrNameInput && (isMultiRange || !hasNativeTextSelection)) {
           e.preventDefault();
@@ -1608,30 +2356,57 @@
         return;
       }
 
-      // Ctrl/Cmd + V
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') {
-        if (!isFormulaOrNameInput && copiedBuffer && (isMultiRange || !isCellEditor)) {
+        if (!isFormulaOrNameInput && copiedBuffer && (isMultiRange || !isFocusedEditor)) {
           e.preventDefault();
           pasteSelectionBlock();
         }
         return;
       }
 
-      // Ctrl/Cmd + Z
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
-        if (!isFormulaOrNameInput && !isCellEditor) {
+        if (!isFormulaOrNameInput && !isFocusedEditor) {
           e.preventDefault();
           undoAction();
         }
-      } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && e.shiftKey)) {
-        if (!isFormulaOrNameInput && !isCellEditor) {
+        return;
+      }
+
+      if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && e.shiftKey)) {
+        if (!isFormulaOrNameInput && !isFocusedEditor) {
           e.preventDefault();
           redoAction();
+        }
+        return;
+      }
+
+      if (!isFormulaOrNameInput && !isFocusedEditor) {
+        const arrowMap = {
+          ArrowUp: [-1, 0],
+          ArrowDown: [1, 0],
+          ArrowLeft: [0, -1],
+          ArrowRight: [0, 1]
+        };
+        if (arrowMap[e.key]) {
+          e.preventDefault();
+          const [dr, dc] = arrowMap[e.key];
+          moveSelectionByArrow(dr, dc, e.shiftKey);
+          return;
+        }
+
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+          e.preventDefault();
+          clearSelectionContents();
+          return;
+        }
+
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          focusActiveEditor();
         }
       }
     });
 
-    // TANGKAP PASTE TABEL EKSTERNAL (CONTOH DARI EXCEL / GOOGLE SHEETS)
     document.addEventListener('paste', (e) => {
       const target = e.target;
       const isFormulaOrNameInput = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
@@ -1647,21 +2422,23 @@
       }
     });
 
-    // TOGGLE FORMAT DROPDOWN POJOK KANAN ATAS
+    // TOGGLE SLIDE DOWN / SLIDE UP FORMAT PANEL
     const formatBtn = document.getElementById('btnToggleFormatPanel');
     const formatPanel = document.getElementById('formatDropdownPanel');
+    function setFormatPanelOpen(open) {
+      formatPanel.classList.toggle('open', open);
+      formatBtn.classList.toggle('open', open);
+      formatBtn.textContent = open ? '🎨 Tutup ▴' : '🎨 Format ▾';
+    }
+
     formatBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isOpen = formatPanel.classList.toggle('open');
-      formatBtn.classList.toggle('open', isOpen);
-      formatBtn.textContent = isOpen ? '🎨 Tutup ▴' : '🎨 Format ▾';
+      setFormatPanelOpen(!formatPanel.classList.contains('open'));
     });
 
     document.getElementById('gridWrapper').addEventListener('mousedown', () => {
       if (formatPanel.classList.contains('open')) {
-        formatPanel.classList.remove('open');
-        formatBtn.classList.remove('open');
-        formatBtn.textContent = '🎨 Format ▾';
+        setFormatPanelOpen(false);
       }
     });
 
@@ -1772,15 +2549,12 @@
     });
 
     document.getElementById('btnFocusEdit').addEventListener('click', () => {
-      formatPanel.classList.remove('open');
-      formatBtn.classList.remove('open');
-      formatBtn.textContent = '🎨 Format ▾';
+      setFormatPanelOpen(false);
       focusActiveEditor();
     });
 
-    document.getElementById('btnRangeMode').addEventListener('click', (e) => {
-      rangeSelectMode = !rangeSelectMode;
-      e.target.classList.toggle('btn-active', rangeSelectMode);
+    document.getElementById('btnRangeMode').addEventListener('click', () => {
+      setRangeSelectMode(!rangeSelectMode);
     });
 
     document.getElementById('btnMerge').addEventListener('click', toggleMergeSelection);
@@ -1905,6 +2679,7 @@
     document.getElementById('formulaInput').addEventListener('input', (e) => {
       const sheet = getCurrentFile();
       if (!sheet.cells[`${selStart.r},${selStart.c}`]) sheet.cells[`${selStart.r},${selStart.c}`] = {};
+      delete sheet.cells[`${selStart.r},${selStart.c}`].img;
       sheet.cells[`${selStart.r},${selStart.c}`].v = e.target.value;
       const activeEd = document.querySelector(`td.sheet-cell[data-r="${selStart.r}"][data-c="${selStart.c}"] .cell-editor`);
       if (activeEd) activeEd.textContent = e.target.value;
@@ -1922,9 +2697,15 @@
     document.getElementById('btnExportXlsx').addEventListener('click', exportAsXlsx);
 
     // INIT
+    try {
+      if (localStorage.getItem(DPAD_COLLAPSED_KEY) === '1') {
+        setDpadCollapsed(true);
+      }
+    } catch (e) {}
     loadDatabase();
     refreshFileUI();
     renderGrid();
+    setZoom(1.0);
   </script>
 </body>
 </html>
