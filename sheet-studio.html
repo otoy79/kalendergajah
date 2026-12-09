@@ -346,6 +346,7 @@
       display: inline-flex;
       gap: 4px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .swatch {
       width: 18px;
@@ -418,12 +419,12 @@
       transform: scale(0.96);
     }
 
-    /* GRID CONTAINER */
+    /* GRID CONTAINER + FLOATING STICKY HEADERS */
     .grid-wrapper {
       flex: 1;
       overflow: auto;
       background: #e2e8f0;
-      padding: 12px;
+      padding: 0 12px 12px 0;
       position: relative;
     }
     .grid-wrapper.touch-blocking {
@@ -435,6 +436,30 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
       transform-origin: top left;
       transition: transform 0.12s ease;
+    }
+
+    /* HEADER AKSI POPOVER SAAT KLIK A,B,C... ATAU 1,2,3... */
+    .header-action-popover {
+      position: fixed;
+      z-index: 960;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+    }
+    .header-action-popover.open {
+      display: inline-flex;
+    }
+    .header-pop-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #78350f;
+      padding: 0 4px;
+      white-space: nowrap;
     }
 
     /* D-PAD HP MENGAMBANG DI KIRI BAWAH + TOMBOL LIPAT/TAMPILKAN */
@@ -557,43 +582,74 @@
       user-select: none;
     }
 
-    /* BORDER TIPIS 0.5px & HEADER ORANGE KEKUNINGAN AGAK TRANSPARAN */
+    /* BORDER TIPIS 0.5px & HEADER ORANGE KEKUNINGAN MELAYANG */
     table.sheet-table {
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       table-layout: fixed;
       background: #ffffff;
     }
     table.sheet-table th,
     table.sheet-table td {
-      border: 0.1px solid #cbd5e1;
+      border-right: 0.5px solid #cbd5e1;
+      border-bottom: 0.5px solid #cbd5e1;
       padding: 0;
       position: relative;
       vertical-align: middle;
     }
-    table.sheet-table th {
-      background-color: var(--header-trans);
+    table.sheet-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-top: 0.5px solid #cbd5e1;
+      background-color: #fef3c7;
       color: #78350f;
       font-size: 11.5px;
       font-weight: 700;
       text-align: center;
       height: 26px;
       user-select: none;
+      cursor: pointer;
     }
     table.sheet-table th.corner-th {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 30;
       width: 36px;
       min-width: 36px;
-      background-color: rgba(245, 158, 11, 0.28);
+      border-left: 0.5px solid #cbd5e1;
+      background-color: #fde68a;
       color: #78350f;
+      cursor: default;
     }
     table.sheet-table th.row-th {
+      position: sticky;
+      left: 0;
+      z-index: 15;
       width: 36px;
       min-width: 36px;
-      background-color: rgba(251, 191, 36, 0.2);
+      border-left: 0.5px solid #cbd5e1;
+      background-color: #fef9c3;
       color: #78350f;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      user-select: none;
+      cursor: pointer;
+    }
+    table.sheet-table thead tr:first-child th.col-th {
+      border-left: none;
+    }
+    table.sheet-table tbody tr:first-child td.sheet-cell {
+      border-top: 0.5px solid #cbd5e1;
+    }
+    table.sheet-table tbody tr td.sheet-cell:nth-child(2) {
+      border-left: 0.5px solid #cbd5e1;
     }
     table.sheet-table th.col-th.active-hdr,
     table.sheet-table th.row-th.active-hdr {
-      background-color: var(--header-active-trans);
+      background-color: #fed7aa;
       color: #451a03;
     }
 
@@ -605,7 +661,7 @@
       width: 7px;
       height: 100%;
       cursor: col-resize;
-      z-index: 10;
+      z-index: 25;
     }
     .col-resizer:hover,
     .col-resizer.resizing {
@@ -749,7 +805,7 @@
       box-shadow: none !important;
     }
     .exporting-mode table.sheet-table td {
-      border: 0.5px solid #cbd5e1 !important;
+      border: 0.5px solid var(--cell-border-color, #cbd5e1) !important;
     }
   </style>
 </head>
@@ -759,6 +815,14 @@
   <input type="file" id="deviceFilePicker" accept=".xlsx,.xls,.csv,.json" style="display:none;" />
   <!-- HIDDEN IMAGE PICKER UNTUK MASUKKAN GAMBAR DARI HP KE DALAM SEL -->
   <input type="file" id="cellImagePicker" accept="image/*" style="display:none;" />
+
+  <!-- POPOVER AKSI CEPAT SAAT KLIK HEADER KOLOM (A,B,C...) ATAU BARIS (1,2,3...) -->
+  <div class="header-action-popover" id="headerActionPopover">
+    <span class="header-pop-label" id="headerPopLabel">Kolom A</span>
+    <button type="button" class="btn btn-xs btn-green" id="btnHeaderAdd">+ Sisipkan</button>
+    <button type="button" class="btn btn-danger-soft btn-xs" id="btnHeaderDelete">🗑️ Hapus</button>
+    <button type="button" class="btn btn-xs" id="btnHeaderClose">✕</button>
+  </div>
 
   <!-- TOMBOL FIXED POJOK KANAN ATAS UNTUK SLIDE DOWN/UP FORMAT -->
   <button class="fixed-format-trigger" id="btnToggleFormatPanel" title="Buka/Tutup Menu Edit Sel, Ukuran Kolom & Warna">
@@ -851,7 +915,7 @@
     </div>
 
     <div class="dd-section">
-      <div class="dd-title"><span>🎨 Warna Teks & Background Sel</span></div>
+      <div class="dd-title"><span>🎨 Warna Teks, Latar & Border Sel</span></div>
       <div class="dd-row">
         <label class="color-wrap" title="Warna Teks">
           <span>Teks:</span>
@@ -861,6 +925,12 @@
           <span>Latar:</span>
           <input type="color" id="bgColorPicker" value="#ffffff" />
         </label>
+        <label class="color-wrap" title="Warna Garis Border Sel">
+          <span>Border:</span>
+          <input type="color" id="borderColorPicker" value="#cbd5e1" />
+        </label>
+      </div>
+      <div class="dd-row">
         <button class="btn btn-xs" id="btnResetCellFormat" title="Hapus warna dan format font sel tanpa menghapus isi tulisan">🔄 Reset Format</button>
       </div>
       <div class="swatch-row" style="margin-top:2px;">
@@ -872,6 +942,15 @@
         <span class="swatch" data-bg="#fee2e2" style="background:#fee2e2;" title="Merah Lembut"></span>
         <span class="swatch" data-bg="#f1f5f9" style="background:#f1f5f9;" title="Abu Lembut"></span>
         <span class="swatch" data-bg="#fde047" style="background:#fde047;" title="Kuning Cerah"></span>
+      </div>
+      <div class="swatch-row" style="margin-top:2px;" title="Pilihan Cepat Warna Border">
+        <span style="font-size:10.5px;color:#64748b;margin-right:2px;">Border:</span>
+        <span class="swatch" data-border="#cbd5e1" style="background:#cbd5e1;" title="Abu Standar"></span>
+        <span class="swatch" data-border="#0f172a" style="background:#0f172a;" title="Hitam"></span>
+        <span class="swatch" data-border="#d97706" style="background:#d97706;" title="Oranye"></span>
+        <span class="swatch" data-border="#16a34a" style="background:#16a34a;" title="Hijau"></span>
+        <span class="swatch" data-border="#2563eb" style="background:#2563eb;" title="Biru"></span>
+        <span class="swatch" data-border="#dc2626" style="background:#dc2626;" title="Merah"></span>
       </div>
     </div>
   </div>
@@ -930,15 +1009,16 @@
     </div>
   </div>
 
-  <!-- FORMULA BAR + TOMBOL RUMUS CEPAT +, -, % -->
+  <!-- FORMULA BAR + TOMBOL RUMUS CEPAT +, -, %, Σ -->
   <div class="formulabar">
     <div class="cell-ref" id="cellRefBadge">A1</div>
     <span class="fx-badge">fx</span>
     <input type="text" id="formulaInput" class="formula-input" placeholder="Teks atau rumus (contoh: =SUM(B2:B5))..." />
-    <div class="quick-fx-group" title="Rumus Cepat Baris Aktif">
+    <div class="quick-fx-group" title="Rumus Cepat Sel Aktif">
       <button type="button" class="btn-fx-quick" id="btnQuickPlus" title="Tambah (=A+B)">+</button>
       <button type="button" class="btn-fx-quick" id="btnQuickMinus" title="Kurang (=A-B)">-</button>
       <button type="button" class="btn-fx-quick" id="btnQuickPercent" title="Persen (=(B/A)*100)">%</button>
+      <button type="button" class="btn-fx-quick" id="btnQuickSumDown" title="Jumlah ke Bawah (=SUM kolom ini ke atas)">Σ</button>
     </div>
   </div>
 
@@ -1013,6 +1093,8 @@
     let isTouchDraggingSelect = false;
     let rangeSelectMode = false;
 
+    let headerPopTarget = null; // { type: 'col' | 'row', index: number }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toastNotice');
@@ -1020,6 +1102,26 @@
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function closeHeaderPopover() {
+      headerPopTarget = null;
+      const pop = document.getElementById('headerActionPopover');
+      if (pop) pop.classList.remove('open');
+    }
+
+    function openHeaderPopover(type, index, anchorEl) {
+      headerPopTarget = { type, index };
+      const pop = document.getElementById('headerActionPopover');
+      const label = document.getElementById('headerPopLabel');
+      label.textContent = type === 'col' ? `Kolom ${colIndexToLetter(index)}` : `Baris ${index + 1}`;
+
+      const rect = anchorEl.getBoundingClientRect();
+      pop.classList.add('open');
+      const left = Math.max(10, Math.min(window.innerWidth - 230, rect.left));
+      const top = Math.max(46, Math.min(window.innerHeight - 60, rect.bottom + 6));
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
     }
 
     function setDpadCollapsed(collapsed) {
@@ -1241,26 +1343,35 @@
       }
     }
 
-    // APPLY QUICK FORMULA (+, -, %) TO ACTIVE CELL
+    // APPLY QUICK FORMULA (+, -, %, SUM KE BAWAH) TO ACTIVE CELL
     function applyQuickFormula(type) {
       recordUndoSnapshot();
       const sheet = getCurrentFile();
       const r = selStart.r;
       const c = selStart.c;
       const rowNum = r + 1;
-
-      const c1 = c >= 2 ? c - 2 : 0;
-      const c2 = c >= 2 ? c - 1 : 1;
-      const col1 = colIndexToLetter(c1);
-      const col2 = colIndexToLetter(c2);
+      const colLetter = colIndexToLetter(c);
 
       let formula = '';
-      if (type === '+') {
-        formula = `=${col1}${rowNum}+${col2}${rowNum}`;
-      } else if (type === '-') {
-        formula = `=${col1}${rowNum}-${col2}${rowNum}`;
-      } else if (type === '%') {
-        formula = `=(${col2}${rowNum}/${col1}${rowNum})*100`;
+      if (type === 'sum_down') {
+        if (r === 0) {
+          showToast('Tidak ada sel di atas baris 1 untuk di-SUM');
+          return;
+        }
+        formula = `=SUM(${colLetter}1:${colLetter}${r})`;
+      } else {
+        const c1 = c >= 2 ? c - 2 : 0;
+        const c2 = c >= 2 ? c - 1 : 1;
+        const col1 = colIndexToLetter(c1);
+        const col2 = colIndexToLetter(c2);
+
+        if (type === '+') {
+          formula = `=${col1}${rowNum}+${col2}${rowNum}`;
+        } else if (type === '-') {
+          formula = `=${col1}${rowNum}-${col2}${rowNum}`;
+        } else if (type === '%') {
+          formula = `=(${col2}${rowNum}/${col1}${rowNum})*100`;
+        }
       }
 
       const key = `${r},${c}`;
@@ -1270,7 +1381,7 @@
 
       saveDatabase();
       renderGrid();
-      showToast(`⚡ Rumus ${formula} dipasang di ${colIndexToLetter(c)}${rowNum}`);
+      showToast(`⚡ Rumus ${formula} dipasang di ${colLetter}${rowNum}`);
     }
 
     // INSERT IMAGE FROM PHONE INTO ACTIVE CELL
@@ -1679,6 +1790,7 @@
       selEnd = { r: idx, c: selStart.c };
       saveDatabase();
       renderGrid();
+      showToast(`➕ Baris disisipkan di baris ${idx + 1}`);
     }
 
     function insertColAt(insertIdx) {
@@ -1705,6 +1817,64 @@
       selEnd = { r: selStart.r, c: idx };
       saveDatabase();
       renderGrid();
+      showToast(`➕ Kolom disisipkan di kolom ${colIndexToLetter(idx)}`);
+    }
+
+    function deleteRowAt(targetR) {
+      const sheet = getCurrentFile();
+      if (sheet.rows <= 1) {
+        showToast('Minimal harus ada 1 baris');
+        return;
+      }
+      recordUndoSnapshot();
+      const newCells = {};
+      Object.entries(sheet.cells).forEach(([key, val]) => {
+        const [r, c] = key.split(',').map(Number);
+        if (r < targetR) newCells[`${r},${c}`] = val;
+        else if (r > targetR) newCells[`${r - 1},${c}`] = val;
+      });
+      sheet.cells = newCells;
+      sheet.merges = (sheet.merges || []).filter(m => !(targetR >= m.r1 && targetR <= m.r2)).map(m => ({
+        r1: m.r1 > targetR ? m.r1 - 1 : m.r1,
+        r2: m.r2 > targetR ? m.r2 - 1 : m.r2,
+        c1: m.c1,
+        c2: m.c2
+      }));
+      sheet.rows -= 1;
+      selStart.r = Math.min(targetR, sheet.rows - 1);
+      selEnd = { ...selStart };
+      saveDatabase();
+      renderGrid();
+      showToast(`🗑️ Baris ${targetR + 1} dihapus`);
+    }
+
+    function deleteColAt(targetC) {
+      const sheet = getCurrentFile();
+      if (sheet.cols <= 1) {
+        showToast('Minimal harus ada 1 kolom');
+        return;
+      }
+      recordUndoSnapshot();
+      const newCells = {};
+      Object.entries(sheet.cells).forEach(([key, val]) => {
+        const [r, c] = key.split(',').map(Number);
+        if (c < targetC) newCells[`${r},${c}`] = val;
+        else if (c > targetC) newCells[`${r},${c - 1}`] = val;
+      });
+      sheet.cells = newCells;
+      sheet.merges = (sheet.merges || []).filter(m => !(targetC >= m.c1 && targetC <= m.c2)).map(m => ({
+        r1: m.r1,
+        r2: m.r2,
+        c1: m.c1 > targetC ? m.c1 - 1 : m.c1,
+        c2: m.c2 > targetC ? m.c2 - 1 : m.c2
+      }));
+      sheet.colWidths.splice(targetC, 1);
+      sheet.cols -= 1;
+      selStart.c = Math.min(targetC, sheet.cols - 1);
+      selEnd = { ...selStart };
+      saveDatabase();
+      renderGrid();
+      showToast(`🗑️ Kolom ${colIndexToLetter(targetC)} dihapus`);
     }
 
     function getMergeAt(r, c) {
@@ -1811,10 +1981,20 @@
         th.style.width = w + 'px';
         th.style.minWidth = w + 'px';
         th.textContent = colIndexToLetter(c);
+        th.title = `Klik untuk opsi Kolom ${colIndexToLetter(c)} (+ Sisipkan / Hapus)`;
+
+        th.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selStart = { r: 0, c };
+          selEnd = { r: sheet.rows - 1, c };
+          updateSelectionVisuals();
+          openHeaderPopover('col', c, th);
+        });
 
         const resizer = document.createElement('div');
         resizer.className = 'col-resizer';
         resizer.title = 'Geser untuk kecilkan/lebarkan kolom | Klik 2x untuk Auto-Ringkas';
+        resizer.addEventListener('click', (e) => e.stopPropagation());
         resizer.addEventListener('mousedown', (e) => startColumnResize(e, c));
         resizer.addEventListener('dblclick', (e) => {
           e.stopPropagation();
@@ -1832,6 +2012,16 @@
         const rth = document.createElement('th');
         rth.className = 'row-th' + (r >= range.r1 && r <= range.r2 ? ' active-hdr' : '');
         rth.textContent = r + 1;
+        rth.title = `Klik untuk opsi Baris ${r + 1} (+ Sisipkan / Hapus)`;
+
+        rth.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selStart = { r, c: 0 };
+          selEnd = { r, c: sheet.cols - 1 };
+          updateSelectionVisuals();
+          openHeaderPopover('row', r, rth);
+        });
+
         tr.appendChild(rth);
 
         for (let c = 0; c < sheet.cols; c++) {
@@ -1850,6 +2040,11 @@
 
           const cellData = sheet.cells[`${r},${c}`] || {};
           td.style.backgroundColor = cellData.bg || '#ffffff';
+          const bColor = cellData.border || '#cbd5e1';
+          td.style.borderRightColor = bColor;
+          td.style.borderBottomColor = bColor;
+          if (r === 0) td.style.borderTopColor = bColor;
+          if (c === 0) td.style.borderLeftColor = bColor;
 
           const isSelected = r >= range.r1 && r <= range.r2 && c >= range.c1 && c <= range.c2;
           if (isSelected) td.classList.add('in-range');
@@ -1862,6 +2057,7 @@
           }
 
           td.addEventListener('mousedown', (e) => {
+            closeHeaderPopover();
             if (e.shiftKey || rangeSelectMode) {
               selEnd = { r, c };
               updateSelectionVisuals();
@@ -1881,6 +2077,7 @@
           });
 
           td.addEventListener('touchstart', (e) => {
+            closeHeaderPopover();
             if (!rangeSelectMode || !e.touches || !e.touches[0]) return;
             selStart = { r, c };
             selEnd = { r, c };
@@ -1987,6 +2184,12 @@
     function updateSelectionVisuals() {
       const sheet = getCurrentFile();
       const range = getNormalizedRange();
+      document.querySelectorAll('th.col-th').forEach((th, idx) => {
+        th.classList.toggle('active-hdr', idx >= range.c1 && idx <= range.c2);
+      });
+      document.querySelectorAll('th.row-th').forEach((rth, idx) => {
+        rth.classList.toggle('active-hdr', idx >= range.r1 && idx <= range.r2);
+      });
       document.querySelectorAll('td.sheet-cell').forEach(td => {
         const r = parseInt(td.dataset.r, 10);
         const c = parseInt(td.dataset.c, 10);
@@ -2028,6 +2231,7 @@
       document.getElementById('fontSizeSelect').value = String(cell.size || 13);
       document.getElementById('textColorPicker').value = cell.color || '#0f172a';
       document.getElementById('bgColorPicker').value = cell.bg || '#ffffff';
+      document.getElementById('borderColorPicker').value = cell.border || '#cbd5e1';
 
       document.getElementById('btnBold').classList.toggle('btn-active', !!cell.bold);
       document.getElementById('btnItalic').classList.toggle('btn-active', !!cell.italic);
@@ -2154,6 +2358,7 @@
     }
 
     async function captureTableCanvas() {
+      closeHeaderPopover();
       const panel = document.getElementById('formatDropdownPanel');
       const wasOpen = panel.classList.contains('open');
       panel.classList.remove('open');
@@ -2209,6 +2414,7 @@
           const displayVal = cell.img ? '[Gambar]' : evaluateCellDisplay(cell.v);
           const hexBg = (cell.bg || '#ffffff').replace('#', '').toUpperCase();
           const hexColor = (cell.color || '#0f172a').replace('#', '').toUpperCase();
+          const hexBorder = (cell.border || '#cbd5e1').replace('#', '').toUpperCase();
 
           rowArr.push({
             v: displayVal,
@@ -2230,10 +2436,10 @@
                 wrapText: true
               },
               border: {
-                top: { style: 'hair', color: { rgb: 'CBD5E1' } },
-                bottom: { style: 'hair', color: { rgb: 'CBD5E1' } },
-                left: { style: 'hair', color: { rgb: 'CBD5E1' } },
-                right: { style: 'hair', color: { rgb: 'CBD5E1' } }
+                top: { style: 'thin', color: { rgb: hexBorder } },
+                bottom: { style: 'thin', color: { rgb: hexBorder } },
+                left: { style: 'thin', color: { rgb: hexBorder } },
+                right: { style: 'thin', color: { rgb: hexBorder } }
               }
             }
           });
@@ -2253,10 +2459,28 @@
       XLSX.writeFile(wb, (sheet.name || 'tabel') + '.xlsx');
     }
 
-    // QUICK FORMULA BUTTONS (+, -, %)
+    // HEADER POPOVER ACTIONS (+ SISIPKAN / HAPUS)
+    document.getElementById('btnHeaderAdd').addEventListener('click', () => {
+      if (!headerPopTarget) return;
+      const { type, index } = headerPopTarget;
+      closeHeaderPopover();
+      if (type === 'col') insertColAt(index);
+      else insertRowAt(index);
+    });
+    document.getElementById('btnHeaderDelete').addEventListener('click', () => {
+      if (!headerPopTarget) return;
+      const { type, index } = headerPopTarget;
+      closeHeaderPopover();
+      if (type === 'col') deleteColAt(index);
+      else deleteRowAt(index);
+    });
+    document.getElementById('btnHeaderClose').addEventListener('click', closeHeaderPopover);
+
+    // QUICK FORMULA BUTTONS (+, -, %, Σ)
     document.getElementById('btnQuickPlus').addEventListener('click', () => applyQuickFormula('+'));
     document.getElementById('btnQuickMinus').addEventListener('click', () => applyQuickFormula('-'));
     document.getElementById('btnQuickPercent').addEventListener('click', () => applyQuickFormula('%'));
+    document.getElementById('btnQuickSumDown').addEventListener('click', () => applyQuickFormula('sum_down'));
 
     // INSERT IMAGE FROM PHONE TO CELL
     const cellImagePicker = document.getElementById('cellImagePicker');
@@ -2337,6 +2561,7 @@
       const hasNativeTextSelection = window.getSelection && window.getSelection().toString().length > 0;
 
       if (e.key === 'Escape') {
+        closeHeaderPopover();
         if (copiedBuffer) {
           copiedBuffer = null;
           updateCopyPasteButtons();
@@ -2433,10 +2658,12 @@
 
     formatBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      closeHeaderPopover();
       setFormatPanelOpen(!formatPanel.classList.contains('open'));
     });
 
     document.getElementById('gridWrapper').addEventListener('mousedown', () => {
+      closeHeaderPopover();
       if (formatPanel.classList.contains('open')) {
         setFormatPanelOpen(false);
       }
@@ -2563,45 +2790,8 @@
     document.getElementById('btnInsRowBelow').addEventListener('click', () => insertRowAt(selStart.r + 1));
     document.getElementById('btnInsColLeft').addEventListener('click', () => insertColAt(selStart.c));
     document.getElementById('btnInsColRight').addEventListener('click', () => insertColAt(selStart.c + 1));
-
-    document.getElementById('btnDelCol').addEventListener('click', () => {
-      const sheet = getCurrentFile();
-      if (sheet.cols <= 1) return;
-      recordUndoSnapshot();
-      const targetC = selStart.c;
-      const newCells = {};
-      Object.entries(sheet.cells).forEach(([key, val]) => {
-        const [r, c] = key.split(',').map(Number);
-        if (c < targetC) newCells[`${r},${c}`] = val;
-        else if (c > targetC) newCells[`${r},${c - 1}`] = val;
-      });
-      sheet.cells = newCells;
-      sheet.colWidths.splice(targetC, 1);
-      sheet.cols -= 1;
-      selStart.c = Math.min(selStart.c, sheet.cols - 1);
-      selEnd = { ...selStart };
-      saveDatabase();
-      renderGrid();
-    });
-
-    document.getElementById('btnDelRow').addEventListener('click', () => {
-      const sheet = getCurrentFile();
-      if (sheet.rows <= 1) return;
-      recordUndoSnapshot();
-      const targetR = selStart.r;
-      const newCells = {};
-      Object.entries(sheet.cells).forEach(([key, val]) => {
-        const [r, c] = key.split(',').map(Number);
-        if (r < targetR) newCells[`${r},${c}`] = val;
-        else if (r > targetR) newCells[`${r - 1},${c}`] = val;
-      });
-      sheet.cells = newCells;
-      sheet.rows -= 1;
-      selStart.r = Math.min(selStart.r, sheet.rows - 1);
-      selEnd = { ...selStart };
-      saveDatabase();
-      renderGrid();
-    });
+    document.getElementById('btnDelCol').addEventListener('click', () => deleteColAt(selStart.c));
+    document.getElementById('btnDelRow').addEventListener('click', () => deleteRowAt(selStart.r));
 
     document.getElementById('btnColShrink').addEventListener('click', () => {
       recordUndoSnapshot();
@@ -2669,8 +2859,17 @@
     document.getElementById('bgColorPicker').addEventListener('input', (e) => {
       applyStyleToSelection(c => c.bg = e.target.value);
     });
-    document.querySelectorAll('.swatch').forEach(sw => {
+    document.getElementById('borderColorPicker').addEventListener('input', (e) => {
+      applyStyleToSelection(c => c.border = e.target.value);
+    });
+    document.querySelectorAll('.swatch[data-bg]').forEach(sw => {
       sw.addEventListener('click', () => applyStyleToSelection(c => c.bg = sw.dataset.bg));
+    });
+    document.querySelectorAll('.swatch[data-border]').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.getElementById('borderColorPicker').value = sw.dataset.border;
+        applyStyleToSelection(c => c.border = sw.dataset.border);
+      });
     });
 
     document.getElementById('formulaInput').addEventListener('focus', () => {
