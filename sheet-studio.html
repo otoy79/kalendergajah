@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -641,23 +641,24 @@
       top: 0;
       left: 0;
       z-index: 30;
-      width: 36px;
-      min-width: 36px;
+      width: 24px;
+      min-width: 24px;
       border-left: 0.5px solid #cbd5e1;
       background-color: #fde68a;
       color: #78350f;
+      font-size: 10.5px;
       cursor: default;
     }
     table.sheet-table th.row-th {
       position: sticky;
       left: 0;
       z-index: 15;
-      width: 36px;
-      min-width: 36px;
+      width: 24px;
+      min-width: 24px;
       border-left: 0.5px solid #cbd5e1;
       background-color: #fef9c3;
       color: #78350f;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       text-align: center;
       user-select: none;
@@ -712,29 +713,29 @@
     .cell-editor {
       width: 100%;
       height: 100%;
-      min-height: 27px;
-      padding: 3px 6px;
+      min-height: 16px;
+      padding: 2px 5px;
       outline: none;
       word-break: break-word;
       white-space: pre-wrap;
-      line-height: 1.25;
+      line-height: 1.2;
       display: flex;
       align-items: center;
     }
     .cell-image-wrap {
       width: 100%;
       height: 100%;
-      min-height: 54px;
-      padding: 3px;
+      min-height: 20px;
+      padding: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .cell-image-wrap img {
       max-width: 100%;
-      max-height: 140px;
+      max-height: 100%;
       object-fit: contain;
-      border-radius: 4px;
+      border-radius: 3px;
       display: block;
     }
 
@@ -829,9 +830,6 @@
     .exporting-mode td.sheet-cell.copied-cell {
       box-shadow: none !important;
     }
-    .exporting-mode table.sheet-table td {
-      border: 0.5px solid var(--cell-border-color, #cbd5e1) !important;
-    }
   </style>
 </head>
 <body>
@@ -850,7 +848,7 @@
   </div>
 
   <!-- TOMBOL FIXED POJOK KANAN ATAS UNTUK DROP-UP FORMAT -->
-  <button class="fixed-format-trigger" id="btnToggleFormatPanel" title="Buka/Tutup Menu Edit Sel, Ukuran Kolom & Warna">
+  <button class="fixed-format-trigger" id="btnToggleFormatPanel" title="Buka/Tutup Menu Edit Sel, Ukuran Kolom/Baris & Warna">
     🎨 Format ▴
   </button>
 
@@ -920,6 +918,18 @@
         <button class="btn btn-xs" id="btnColShrink">➖ Kecilkan</button>
         <button class="btn btn-xs" id="btnColGrow">➕ Lebarkan</button>
         <button class="btn btn-xs btn-primary" id="btnColAutoFit">↔️ Auto Ringkas</button>
+      </div>
+    </div>
+
+    <div class="dd-section">
+      <div class="dd-title">
+        <span>↕️ Tinggi Baris</span>
+        <span id="rowHeightBadge" style="color:#0f172a;">28px</span>
+      </div>
+      <div class="dd-row">
+        <button class="btn btn-xs" id="btnRowShrink">➖ Pendekkan</button>
+        <button class="btn btn-xs" id="btnRowGrow">➕ Tinggikan</button>
+        <button class="btn btn-xs btn-primary" id="btnRowAutoFit">↕️ Auto Tinggi</button>
       </div>
     </div>
 
@@ -1121,10 +1131,12 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'sheetstudio_id_v7_files';
-    const ACTIVE_FILE_KEY = 'sheetstudio_id_v7_active';
+    const STORAGE_KEY = 'sheetstudio_id_v8_files';
+    const ACTIVE_FILE_KEY = 'sheetstudio_id_v8_active';
     const DPAD_COLLAPSED_KEY = 'sheetstudio_id_dpad_collapsed';
     const HISTORY_LIMIT = 50;
+    const DEFAULT_ROW_HEIGHT = 28;
+    const MIN_ROW_HEIGHT = 18;
 
     const TABLE_PRESETS = {
       orange: { name: 'Oranye + Putih', headerBg: '#fed7aa', headerColor: '#7c2d12', bodyBg: '#ffffff', bodyColor: '#0f172a', border: '#f59e0b' },
@@ -1155,6 +1167,18 @@
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function ensureRowHeights(sheet) {
+      if (!Array.isArray(sheet.rowHeights)) {
+        sheet.rowHeights = Array(sheet.rows).fill(DEFAULT_ROW_HEIGHT);
+      }
+      while (sheet.rowHeights.length < sheet.rows) {
+        sheet.rowHeights.push(DEFAULT_ROW_HEIGHT);
+      }
+      if (sheet.rowHeights.length > sheet.rows) {
+        sheet.rowHeights.length = sheet.rows;
+      }
     }
 
     function applyTableBlockPreset(presetKey) {
@@ -1251,6 +1275,7 @@
       const rows = 12;
       const cols = 7;
       const colWidths = Array(cols).fill(78);
+      const rowHeights = Array(rows).fill(DEFAULT_ROW_HEIGHT);
       return {
         id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         name,
@@ -1258,6 +1283,7 @@
         rows,
         cols,
         colWidths,
+        rowHeights,
         cells: {},
         merges: []
       };
@@ -1271,10 +1297,12 @@
     }
 
     function snapshotSheet(sheet) {
+      ensureRowHeights(sheet);
       return JSON.stringify({
         rows: sheet.rows,
         cols: sheet.cols,
         colWidths: sheet.colWidths,
+        rowHeights: sheet.rowHeights,
         cells: sheet.cells,
         merges: sheet.merges || []
       });
@@ -1314,6 +1342,8 @@
       sheet.rows = data.rows;
       sheet.cols = data.cols;
       sheet.colWidths = data.colWidths;
+      sheet.rowHeights = Array.isArray(data.rowHeights) ? data.rowHeights : Array(data.rows).fill(DEFAULT_ROW_HEIGHT);
+      ensureRowHeights(sheet);
       sheet.cells = data.cells;
       sheet.merges = data.merges || [];
       selStart.r = Math.min(selStart.r, sheet.rows - 1);
@@ -1490,6 +1520,7 @@
 
           recordUndoSnapshot();
           const sheet = getCurrentFile();
+          ensureRowHeights(sheet);
           const key = `${selStart.r},${selStart.c}`;
           if (!sheet.cells[key]) sheet.cells[key] = {};
           sheet.cells[key].img = dataUrl;
@@ -1497,6 +1528,9 @@
 
           if ((sheet.colWidths[selStart.c] || 78) < 110) {
             sheet.colWidths[selStart.c] = 110;
+          }
+          if ((sheet.rowHeights[selStart.r] || DEFAULT_ROW_HEIGHT) < 64) {
+            sheet.rowHeights[selStart.r] = 64;
           }
 
           try {
@@ -1534,6 +1568,10 @@
           imported.colWidths = Array.isArray(parsed.colWidths) && parsed.colWidths.length
             ? parsed.colWidths
             : Array(imported.cols).fill(78);
+          imported.rowHeights = Array.isArray(parsed.rowHeights) && parsed.rowHeights.length
+            ? parsed.rowHeights
+            : Array(imported.rows).fill(DEFAULT_ROW_HEIGHT);
+          ensureRowHeights(imported);
           imported.cells = parsed.cells || {};
           imported.merges = parsed.merges || [];
 
@@ -1569,6 +1607,12 @@
           if (colInfo && colInfo.wpx) return Math.max(32, Math.round(colInfo.wpx));
           if (colInfo && colInfo.wch) return Math.max(32, Math.round(colInfo.wch * 8 + 12));
           return 84;
+        });
+        imported.rowHeights = Array.from({ length: rowsCount }, (_, idx) => {
+          const rowInfo = (ws['!rows'] || [])[range.s.r + idx];
+          if (rowInfo && rowInfo.hpx) return Math.max(MIN_ROW_HEIGHT, Math.round(rowInfo.hpx));
+          if (rowInfo && rowInfo.hpt) return Math.max(MIN_ROW_HEIGHT, Math.round(rowInfo.hpt * 1.33));
+          return DEFAULT_ROW_HEIGHT;
         });
 
         for (let r = range.s.r; r <= range.e.r; r++) {
@@ -1691,12 +1735,16 @@
       }
       recordUndoSnapshot();
       const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
       const targetR = selStart.r;
       const targetC = selStart.c;
       const endR = targetR + copiedBuffer.rowsCount - 1;
       const endC = targetC + copiedBuffer.colsCount - 1;
 
-      while (sheet.rows <= endR) sheet.rows += 1;
+      while (sheet.rows <= endR) {
+        sheet.rows += 1;
+        sheet.rowHeights.push(DEFAULT_ROW_HEIGHT);
+      }
       while (sheet.cols <= endC) {
         sheet.cols += 1;
         sheet.colWidths.push(78);
@@ -1743,6 +1791,7 @@
 
       recordUndoSnapshot();
       const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
       const targetR = selStart.r;
       const targetC = selStart.c;
       const rowsCount = matrix.length;
@@ -1750,7 +1799,10 @@
       const endR = targetR + rowsCount - 1;
       const endC = targetC + colsCount - 1;
 
-      while (sheet.rows <= endR) sheet.rows += 1;
+      while (sheet.rows <= endR) {
+        sheet.rows += 1;
+        sheet.rowHeights.push(DEFAULT_ROW_HEIGHT);
+      }
       while (sheet.cols <= endC) {
         sheet.cols += 1;
         sheet.colWidths.push(78);
@@ -1786,6 +1838,7 @@
       } else {
         const savedActive = localStorage.getItem(ACTIVE_FILE_KEY);
         activeFileId = (savedActive && filesDB[savedActive]) ? savedActive : Object.keys(filesDB)[0];
+        Object.values(filesDB).forEach(ensureRowHeights);
       }
       updateUndoRedoButtons();
       updateCopyPasteButtons();
@@ -1793,7 +1846,10 @@
 
     function saveDatabase(syncDropdown = true) {
       const sheet = getCurrentFile();
-      if (sheet) sheet.updatedAt = Date.now();
+      if (sheet) {
+        ensureRowHeights(sheet);
+        sheet.updatedAt = Date.now();
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(filesDB));
       localStorage.setItem(ACTIVE_FILE_KEY, activeFileId);
       const badge = document.getElementById('saveStatus');
@@ -1837,6 +1893,7 @@
       cloned.id = 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       cloned.name = (source.name || 'Tabel') + ' (Copy)';
       cloned.updatedAt = Date.now();
+      ensureRowHeights(cloned);
       filesDB[cloned.id] = cloned;
       activeFileId = cloned.id;
       selStart = { r: 0, c: 0 };
@@ -1849,6 +1906,7 @@
     function insertRowAt(insertIdx) {
       recordUndoSnapshot();
       const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
       const idx = Math.max(0, Math.min(sheet.rows, insertIdx));
       const newCells = {};
       Object.entries(sheet.cells).forEach(([key, val]) => {
@@ -1863,6 +1921,8 @@
         c1: m.c1,
         c2: m.c2
       }));
+      const defaultH = sheet.rowHeights[Math.min(idx, sheet.rowHeights.length - 1)] || DEFAULT_ROW_HEIGHT;
+      sheet.rowHeights.splice(idx, 0, defaultH);
       sheet.rows += 1;
       selStart = { r: idx, c: selStart.c };
       selEnd = { r: idx, c: selStart.c };
@@ -1905,6 +1965,7 @@
         return;
       }
       recordUndoSnapshot();
+      ensureRowHeights(sheet);
       const newCells = {};
       Object.entries(sheet.cells).forEach(([key, val]) => {
         const [r, c] = key.split(',').map(Number);
@@ -1918,6 +1979,7 @@
         c1: m.c1,
         c2: m.c2
       }));
+      sheet.rowHeights.splice(targetR, 1);
       sheet.rows -= 1;
       selStart.r = Math.min(targetR, sheet.rows - 1);
       selEnd = { ...selStart };
@@ -2039,6 +2101,7 @@
 
     function renderGrid() {
       const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
       const table = document.getElementById('sheetTable');
       table.innerHTML = '';
 
@@ -2087,8 +2150,12 @@
       const tbody = document.createElement('tbody');
       for (let r = 0; r < sheet.rows; r++) {
         const tr = document.createElement('tr');
+        const rh = Math.max(MIN_ROW_HEIGHT, sheet.rowHeights[r] || DEFAULT_ROW_HEIGHT);
+        tr.style.height = rh + 'px';
+
         const rth = document.createElement('th');
         rth.className = 'row-th' + (r >= range.r1 && r <= range.r2 ? ' active-hdr' : '');
+        rth.style.height = rh + 'px';
         rth.textContent = r + 1;
         rth.title = `Klik untuk opsi Baris ${r + 1} (+ Sisipkan / Hapus)`;
 
@@ -2114,6 +2181,13 @@
           if (merge) {
             td.rowSpan = merge.r2 - merge.r1 + 1;
             td.colSpan = merge.c2 - merge.c1 + 1;
+            let mergedH = 0;
+            for (let mr = merge.r1; mr <= merge.r2; mr++) {
+              mergedH += Math.max(MIN_ROW_HEIGHT, sheet.rowHeights[mr] || DEFAULT_ROW_HEIGHT);
+            }
+            td.style.height = mergedH + 'px';
+          } else {
+            td.style.height = rh + 'px';
           }
 
           const cellData = sheet.cells[`${r},${c}`] || {};
@@ -2296,6 +2370,7 @@
 
     function syncToolbarState() {
       const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
       const range = getNormalizedRange();
       const refStart = `${colIndexToLetter(range.c1)}${range.r1 + 1}`;
       const refEnd = `${colIndexToLetter(range.c2)}${range.r2 + 1}`;
@@ -2318,6 +2393,9 @@
 
       const curWidth = Math.max(30, sheet.colWidths[selStart.c] || 78);
       document.getElementById('colWidthBadge').textContent = curWidth + 'px';
+
+      const curHeight = Math.max(MIN_ROW_HEIGHT, sheet.rowHeights[selStart.r] || DEFAULT_ROW_HEIGHT);
+      document.getElementById('rowHeightBadge').textContent = curHeight + 'px';
 
       const mergeBtn = document.getElementById('btnMerge');
       const existingMerge = getMergeAt(selStart.r, selStart.c);
@@ -2400,6 +2478,33 @@
       renderGrid();
     }
 
+    function autoFitRow(rowIdx) {
+      recordUndoSnapshot();
+      const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
+      let neededH = DEFAULT_ROW_HEIGHT;
+      for (let c = 0; c < sheet.cols; c++) {
+        const cell = sheet.cells[`${rowIdx},${c}`];
+        if (!cell) continue;
+        if (cell.img) {
+          neededH = Math.max(neededH, 64);
+        } else if (cell.v !== undefined && String(cell.v).trim() !== '') {
+          const fontSize = cell.size || 13;
+          const colW = Math.max(30, sheet.colWidths[c] || 78) - 10;
+          const lines = String(evaluateCellDisplay(cell.v)).split('\n');
+          let lineCount = 0;
+          const charsPerLine = Math.max(1, Math.floor(colW / (fontSize * 0.58)));
+          lines.forEach(ln => {
+            lineCount += Math.max(1, Math.ceil(ln.length / charsPerLine));
+          });
+          neededH = Math.max(neededH, lineCount * Math.round(fontSize * 1.25) + 8);
+        }
+      }
+      sheet.rowHeights[rowIdx] = Math.max(MIN_ROW_HEIGHT, Math.min(320, neededH));
+      saveDatabase();
+      renderGrid();
+    }
+
     function toggleMergeSelection() {
       const sheet = getCurrentFile();
       const existing = getMergeAt(selStart.r, selStart.c);
@@ -2435,24 +2540,190 @@
       renderGrid();
     }
 
-    async function captureTableCanvas() {
-      closeHeaderPopover();
-      const panel = document.getElementById('formatDropdownPanel');
-      const wasOpen = panel.classList.contains('open');
-      panel.classList.remove('open');
+     async function captureTableCanvas() {
+  closeHeaderPopover();
+  const panel = document.getElementById('formatDropdownPanel');
+  const wasOpen = panel.classList.contains('open');
+  panel.classList.remove('open');
 
-      const surface = document.getElementById('exportSurface');
-      surface.classList.add('exporting-mode');
-      await new Promise(r => setTimeout(r, 50));
-      const canvas = await html2canvas(surface, {
-        backgroundColor: '#ffffff',
-        scale: 3
-      });
-      surface.classList.remove('exporting-mode');
-      surface.style.transform = `scale(${currentZoom})`;
-      if (wasOpen) panel.classList.add('open');
-      return canvas;
+  const sheet = getCurrentFile();
+  ensureRowHeights(sheet);
+
+  const cols = sheet.cols;
+  const rows = sheet.rows;
+  const colW = Array.from({ length: cols }, (_, c) => Math.max(30, sheet.colWidths[c] || 78));
+  const rowH = Array.from({ length: rows }, (_, r) => Math.max(MIN_ROW_HEIGHT, sheet.rowHeights[r] || DEFAULT_ROW_HEIGHT));
+
+  const totalW = colW.reduce((a, b) => a + b, 0);
+  const totalH = rowH.reduce((a, b) => a + b, 0);
+
+  const xPos = [0];
+  for (let c = 0; c < cols; c++) xPos.push(xPos[c] + colW[c]);
+
+  const yPos = [0];
+  for (let r = 0; r < rows; r++) yPos.push(yPos[r] + rowH[r]);
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(totalW * dpr));
+  canvas.height = Math.max(1, Math.round(totalH * dpr));
+
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  // Latar dasar putih bersih
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, totalW, totalH);
+
+  // Preload gambar jika ada sel berisi gambar
+  const loadedImages = {};
+  const imgPromises = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cell = sheet.cells[`${r},${c}`];
+      if (cell && cell.img) {
+        const p = new Promise((resolve) => {
+          const im = new Image();
+          im.onload = () => {
+            loadedImages[`${r},${c}`] = im;
+            resolve();
+          };
+          im.onerror = () => resolve();
+          im.src = cell.img;
+        });
+        imgPromises.push(p);
+      }
     }
+  }
+  if (imgPromises.length) {
+    await Promise.all(imgPromises);
+  }
+
+  // 1. Gambar latar & isi tiap sel / merge
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const merge = getMergeAt(r, c);
+      if (merge && (merge.r1 !== r || merge.c1 !== c)) continue;
+
+      const rEnd = merge ? merge.r2 : r;
+      const cEnd = merge ? merge.c2 : c;
+      const x = xPos[c];
+      const y = yPos[r];
+      const w = xPos[cEnd + 1] - x;
+      const h = yPos[rEnd + 1] - y;
+
+      const cellData = sheet.cells[`${r},${c}`] || {};
+      ctx.fillStyle = cellData.bg || '#ffffff';
+      ctx.fillRect(x, y, w, h);
+
+      if (loadedImages[`${r},${c}`]) {
+        const im = loadedImages[`${r},${c}`];
+        const pad = 3;
+        const maxW = Math.max(4, w - pad * 2);
+        const maxH = Math.max(4, h - pad * 2);
+        const ratio = Math.min(maxW / im.width, maxH / im.height, 1);
+        const dw = im.width * ratio;
+        const dh = im.height * ratio;
+        ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      } else {
+        const text = String(evaluateCellDisplay(cellData.v) ?? '');
+        if (text !== '') {
+          const fontSize = cellData.size || 13;
+          const fontFamily = cellData.font || 'Inter';
+          const weight = cellData.bold ? '700' : '400';
+          const style = cellData.italic ? 'italic' : 'normal';
+          ctx.font = `${style} ${weight} ${fontSize}px "${fontFamily}", sans-serif`;
+          ctx.fillStyle = cellData.color || '#0f172a';
+          ctx.textBaseline = 'middle';
+
+          const align = cellData.align || 'left';
+          const padX = 5;
+          const lines = text.split('\n');
+          const lineStep = fontSize * 1.2;
+          const startY = y + h / 2 - ((lines.length - 1) * lineStep) / 2;
+
+          lines.forEach((ln, idx) => {
+            let tx = x + padX;
+            if (align === 'center') {
+              ctx.textAlign = 'center';
+              tx = x + w / 2;
+            } else if (align === 'right') {
+              ctx.textAlign = 'right';
+              tx = x + w - padX;
+            } else {
+              ctx.textAlign = 'left';
+              tx = x + padX;
+            }
+            const ty = startY + idx * lineStep;
+            ctx.fillText(ln, tx, ty, Math.max(8, w - padX * 2));
+
+            if (cellData.underline || cellData.strike) {
+              const metrics = ctx.measureText(ln);
+              const mw = Math.min(metrics.width, Math.max(8, w - padX * 2));
+              let lx = tx;
+              if (align === 'center') lx = tx - mw / 2;
+              else if (align === 'right') lx = tx - mw;
+
+              ctx.strokeStyle = cellData.color || '#0f172a';
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              if (cellData.underline) {
+                const uy = ty + fontSize * 0.42;
+                ctx.moveTo(lx, uy);
+                ctx.lineTo(lx + mw, uy);
+              }
+              if (cellData.strike) {
+                const sy = ty;
+                ctx.moveTo(lx, sy);
+                ctx.lineTo(lx + mw, sy);
+              }
+              ctx.stroke();
+            }
+          });
+        }
+      }
+    }
+  }
+
+  // 2. Gambar border tipis 0.5px setipis layar HP
+  ctx.lineWidth = 0.5;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const merge = getMergeAt(r, c);
+      if (merge && (merge.r1 !== r || merge.c1 !== c)) continue;
+
+      const rEnd = merge ? merge.r2 : r;
+      const cEnd = merge ? merge.c2 : c;
+      const cellData = sheet.cells[`${r},${c}`] || {};
+      const bColor = cellData.border || '#cbd5e1';
+
+      const x1 = xPos[c] + 0.25;
+      const y1 = yPos[r] + 0.25;
+      const x2 = xPos[cEnd + 1] - 0.25;
+      const y2 = yPos[rEnd + 1] - 0.25;
+
+      ctx.strokeStyle = bColor;
+      ctx.beginPath();
+      if (r === 0) {
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y1);
+      }
+      if (c === 0) {
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, y2);
+      }
+      ctx.moveTo(x2, y1);
+      ctx.lineTo(x2, y2);
+      ctx.moveTo(x1, y2);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+  }
+
+  if (wasOpen) panel.classList.add('open');
+  return canvas;
+}
+
 
     async function exportAsPng() {
       const canvas = await captureTableCanvas();
@@ -2484,6 +2755,7 @@
 
     function exportAsXlsx() {
       const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
       const wsData = [];
       for (let r = 0; r < sheet.rows; r++) {
         const rowArr = [];
@@ -2527,6 +2799,7 @@
 
       const ws = XLSX.utils.aoa_to_sheet(wsData);
       ws['!cols'] = sheet.colWidths.map(w => ({ wpx: Math.max(30, w) }));
+      ws['!rows'] = sheet.rowHeights.map(h => ({ hpx: Math.max(MIN_ROW_HEIGHT, h) }));
       ws['!merges'] = (sheet.merges || []).map(m => ({
         s: { r: m.r1, c: m.c1 },
         e: { r: m.r2, c: m.c2 }
@@ -2902,6 +3175,37 @@
       const range = getNormalizedRange();
       for (let c = range.c1; c <= range.c2; c++) {
         autoFitColumn(c);
+      }
+    });
+
+    document.getElementById('btnRowShrink').addEventListener('click', () => {
+      recordUndoSnapshot();
+      const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
+      const range = getNormalizedRange();
+      for (let r = range.r1; r <= range.r2; r++) {
+        sheet.rowHeights[r] = Math.max(MIN_ROW_HEIGHT, (sheet.rowHeights[r] || DEFAULT_ROW_HEIGHT) - 4);
+      }
+      saveDatabase();
+      renderGrid();
+    });
+
+    document.getElementById('btnRowGrow').addEventListener('click', () => {
+      recordUndoSnapshot();
+      const sheet = getCurrentFile();
+      ensureRowHeights(sheet);
+      const range = getNormalizedRange();
+      for (let r = range.r1; r <= range.r2; r++) {
+        sheet.rowHeights[r] = Math.min(320, (sheet.rowHeights[r] || DEFAULT_ROW_HEIGHT) + 4);
+      }
+      saveDatabase();
+      renderGrid();
+    });
+
+    document.getElementById('btnRowAutoFit').addEventListener('click', () => {
+      const range = getNormalizedRange();
+      for (let r = range.r1; r <= range.r2; r++) {
+        autoFitRow(r);
       }
     });
 
