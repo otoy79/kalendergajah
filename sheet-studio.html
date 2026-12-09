@@ -212,22 +212,25 @@
       border-color: var(--primary-dark);
     }
 
-    /* SLIDE DOWN / SLIDE UP DROPDOWN PANEL FORMAT */
+    /* DROP-UP PANEL FORMAT DARI BAWAH (~35vh OVERFLOW) */
     .format-dropdown-panel {
       position: fixed;
-      top: 48px;
+      left: 10px;
       right: 10px;
-      width: 345px;
-      max-width: calc(100vw - 20px);
-      max-height: 0;
+      bottom: 62px;
+      width: auto;
+      max-width: 560px;
+      margin-left: auto;
+      height: 35vh;
+      max-height: 35vh;
       opacity: 0;
       overflow: hidden;
-      transform: translateY(-10px) scaleY(0.96);
-      transform-origin: top center;
+      transform: translateY(18px) scaleY(0.96);
+      transform-origin: bottom center;
       background: #ffffff;
       border: 1px solid transparent;
-      border-radius: 12px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+      border-radius: 14px;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.22);
       padding: 0 12px;
       z-index: 940;
       display: flex;
@@ -235,14 +238,12 @@
       gap: 10px;
       pointer-events: none;
       transition:
-        max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.2s ease,
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        padding 0.25s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.2s ease,
         border-color 0.2s ease;
     }
     .format-dropdown-panel.open {
-      max-height: calc(100vh - 64px);
       opacity: 1;
       overflow-y: auto;
       transform: translateY(0) scaleY(1);
@@ -281,6 +282,30 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 5px;
+    }
+    .preset-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .preset-theme-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .preset-chip {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.2);
+      display: inline-block;
     }
 
     /* BUTTONS */
@@ -824,13 +849,34 @@
     <button type="button" class="btn btn-xs" id="btnHeaderClose">✕</button>
   </div>
 
-  <!-- TOMBOL FIXED POJOK KANAN ATAS UNTUK SLIDE DOWN/UP FORMAT -->
+  <!-- TOMBOL FIXED POJOK KANAN ATAS UNTUK DROP-UP FORMAT -->
   <button class="fixed-format-trigger" id="btnToggleFormatPanel" title="Buka/Tutup Menu Edit Sel, Ukuran Kolom & Warna">
-    🎨 Format ▾
+    🎨 Format ▴
   </button>
 
-  <!-- PANEL SLIDE DOWN / SLIDE UP EDIT & FORMAT -->
+  <!-- PANEL DROP-UP FORMAT DARI BAWAH (~35vh OVERFLOW) -->
   <div class="format-dropdown-panel" id="formatDropdownPanel">
+    <div class="dd-section">
+      <div class="dd-title">
+        <span>🎨 Cepat Warnai Blok Tabel (Header + Isi)</span>
+        <span style="color:#d97706;">1x Tap</span>
+      </div>
+      <div class="dd-row">
+        <button type="button" class="preset-theme-btn" data-preset="orange" title="Header Oranye + Isi Putih">
+          <span class="preset-chip" style="background:#fed7aa;"></span> Oranye + Putih
+        </button>
+        <button type="button" class="preset-theme-btn" data-preset="green" title="Header Hijau + Isi Putih">
+          <span class="preset-chip" style="background:#bbf7d0;"></span> Hijau + Putih
+        </button>
+        <button type="button" class="preset-theme-btn" data-preset="blue" title="Header Biru + Isi Putih">
+          <span class="preset-chip" style="background:#bfdbfe;"></span> Biru + Putih
+        </button>
+        <button type="button" class="preset-theme-btn" data-preset="yellow" title="Header Kuning + Isi Putih">
+          <span class="preset-chip" style="background:#fde047;"></span> Kuning + Putih
+        </button>
+      </div>
+    </div>
+
     <div class="dd-section">
       <div class="dd-title">
         <span>✏️ Edit, Blok & Salin Sel</span>
@@ -1080,6 +1126,13 @@
     const DPAD_COLLAPSED_KEY = 'sheetstudio_id_dpad_collapsed';
     const HISTORY_LIMIT = 50;
 
+    const TABLE_PRESETS = {
+      orange: { name: 'Oranye + Putih', headerBg: '#fed7aa', headerColor: '#7c2d12', bodyBg: '#ffffff', bodyColor: '#0f172a', border: '#f59e0b' },
+      green:  { name: 'Hijau + Putih',  headerBg: '#bbf7d0', headerColor: '#14532d', bodyBg: '#ffffff', bodyColor: '#0f172a', border: '#22c55e' },
+      blue:   { name: 'Biru + Putih',   headerBg: '#bfdbfe', headerColor: '#1e3a8a', bodyBg: '#ffffff', bodyColor: '#0f172a', border: '#3b82f6' },
+      yellow: { name: 'Kuning + Putih', headerBg: '#fde047', headerColor: '#713f12', bodyBg: '#ffffff', bodyColor: '#0f172a', border: '#eab308' }
+    };
+
     let filesDB = {};
     let activeFileId = null;
 
@@ -1093,7 +1146,7 @@
     let isTouchDraggingSelect = false;
     let rangeSelectMode = false;
 
-    let headerPopTarget = null; // { type: 'col' | 'row', index: number }
+    let headerPopTarget = null;
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1102,6 +1155,33 @@
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function applyTableBlockPreset(presetKey) {
+      const preset = TABLE_PRESETS[presetKey];
+      if (!preset) return;
+      recordUndoSnapshot();
+      const sheet = getCurrentFile();
+      const range = getNormalizedRange();
+
+      for (let r = range.r1; r <= range.r2; r++) {
+        const isHeaderRow = (r === range.r1);
+        for (let c = range.c1; c <= range.c2; c++) {
+          const key = `${r},${c}`;
+          if (!sheet.cells[key]) sheet.cells[key] = {};
+          const cell = sheet.cells[key];
+          cell.bg = isHeaderRow ? preset.headerBg : preset.bodyBg;
+          cell.color = isHeaderRow ? preset.headerColor : preset.bodyColor;
+          cell.border = preset.border;
+          if (isHeaderRow) {
+            cell.bold = true;
+          }
+        }
+      }
+
+      saveDatabase();
+      renderGrid();
+      showToast(`🎨 Tema "${preset.name}" diterapkan ke blok`);
     }
 
     function closeHeaderPopover() {
@@ -1343,7 +1423,6 @@
       }
     }
 
-    // APPLY QUICK FORMULA (+, -, %, SUM KE BAWAH) TO ACTIVE CELL
     function applyQuickFormula(type) {
       recordUndoSnapshot();
       const sheet = getCurrentFile();
@@ -1384,7 +1463,6 @@
       showToast(`⚡ Rumus ${formula} dipasang di ${colLetter}${rowNum}`);
     }
 
-    // INSERT IMAGE FROM PHONE INTO ACTIVE CELL
     function compressAndInsertCellImage(file) {
       if (!file) return;
       const reader = new FileReader();
@@ -2459,6 +2537,11 @@
       XLSX.writeFile(wb, (sheet.name || 'tabel') + '.xlsx');
     }
 
+    // PRESET WARNA BLOK TABEL (HEADER + ISI)
+    document.querySelectorAll('.preset-theme-btn[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyTableBlockPreset(btn.dataset.preset));
+    });
+
     // HEADER POPOVER ACTIONS (+ SISIPKAN / HAPUS)
     document.getElementById('btnHeaderAdd').addEventListener('click', () => {
       if (!headerPopTarget) return;
@@ -2647,13 +2730,13 @@
       }
     });
 
-    // TOGGLE SLIDE DOWN / SLIDE UP FORMAT PANEL
+    // TOGGLE DROP-UP FORMAT PANEL
     const formatBtn = document.getElementById('btnToggleFormatPanel');
     const formatPanel = document.getElementById('formatDropdownPanel');
     function setFormatPanelOpen(open) {
       formatPanel.classList.toggle('open', open);
       formatBtn.classList.toggle('open', open);
-      formatBtn.textContent = open ? '🎨 Tutup ▴' : '🎨 Format ▾';
+      formatBtn.textContent = open ? '🎨 Tutup ▾' : '🎨 Format ▴';
     }
 
     formatBtn.addEventListener('click', (e) => {
