@@ -1610,7 +1610,7 @@ function resolveXlsxColor(colorObj, fallback = null) {
       return fallback;
     }
 
- function xlsxColWidthToPx(colInfo, fallback = 78) {
+  function xlsxColWidthToPx(colInfo, fallback = 78) {
       if (!colInfo) return fallback;
       if (typeof colInfo.wpx === 'number' && colInfo.wpx > 0) {
         return Math.max(30, Math.min(400, Math.round(colInfo.wpx)));
@@ -1626,9 +1626,11 @@ function resolveXlsxColor(colorObj, fallback = null) {
 
     function pxToXlsxColWidth(px) {
       const safePx = Math.max(30, Number(px) || 78);
+      const charWidth = Number(Math.max(4, (safePx - 8) / 7.5).toFixed(2));
       return {
-        wpx: safePx,
-        wch: Number(Math.max(4, (safePx - 8) / 7.5).toFixed(2))
+        width: charWidth,
+        wch: charWidth,
+        wpx: safePx
       };
     }
 
@@ -1939,43 +1941,45 @@ function resolveXlsxColor(colorObj, fallback = null) {
         }
 
         const range = XLSX.utils.decode_range(ws['!ref']);
-        const rowsCount = Math.max(1, range.e.r - range.s.r + 1);
-        const colsCount = Math.max(1, range.e.c - range.s.c + 1);
+        // Mulai selalu dari baris 0 & kolom 0 agar posisi sel dan ukuran tidak bergeser
+        const startRow = 0;
+        const startCol = 0;
+        const rowsCount = Math.max(1, range.e.r - startRow + 1);
+        const colsCount = Math.max(1, range.e.c - startCol + 1);
 
         const imported = createEmptySheetData(baseName);
         imported.rows = rowsCount;
         imported.cols = colsCount;
 
         imported.colWidths = Array.from({ length: colsCount }, (_, idx) => {
-          const origCol = range.s.c + idx;
+          const origCol = startCol + idx;
           if (xmlStyles.xmlColWidths[origCol]) return xmlStyles.xmlColWidths[origCol];
           const colInfo = (ws['!cols'] || [])[origCol];
           return xlsxColWidthToPx(colInfo, 78);
         });
 
         imported.rowHeights = Array.from({ length: rowsCount }, (_, idx) => {
-          const rowInfo = (ws['!rows'] || [])[range.s.r + idx];
+          const rowInfo = (ws['!rows'] || [])[startRow + idx];
           if (rowInfo && rowInfo.hpx) return Math.max(MIN_ROW_HEIGHT, Math.round(rowInfo.hpx));
-          if (rowInfo && rowInfo.hpt) return Math.max(MIN_ROW_HEIGHT, Math.round(rowInfo.hpt * 1.33));
+          if (rowInfo && rowInfo.hpt) return Math.max(MIN_ROW_HEIGHT, Math.round(rowInfo.hpt * 1.333));
           return DEFAULT_ROW_HEIGHT;
         });
 
-        for (let r = range.s.r; r <= range.e.r; r++) {
-          for (let c = range.s.c; c <= range.e.c; c++) {
+        for (let r = startRow; r <= range.e.r; r++) {
+          for (let c = startCol; c <= range.e.c; c++) {
             const addr = XLSX.utils.encode_cell({ r, c });
             const rawCell = ws[addr];
             const xmlXf = xmlStyles.cellStyleMap[addr.toUpperCase()] || null;
             if (!rawCell && !xmlXf) continue;
 
             const st = (rawCell && rawCell.s) || {};
-            const nr = r - range.s.r;
-            const nc = c - range.s.c;
+            const nr = r - startRow;
+            const nc = c - startCol;
 
             const hasFormula = !!(rawCell && rawCell.f);
             const hasRawVal = !!(rawCell && rawCell.v !== undefined && rawCell.v !== null && String(rawCell.v) !== '');
             const hasVal = hasFormula || hasRawVal;
 
-            // Prioritaskan hasil baca XML langsung, fallback ke rawCell.s
             let bgHex = xmlXf ? xmlXf.bg : null;
             if (!bgHex && st.fill) {
               const pType = String(st.fill.patternType || '').toLowerCase();
@@ -2011,9 +2015,11 @@ function resolveXlsxColor(colorObj, fallback = null) {
             const hasStyle = !!(fontName || fontSz || isBold || isItalic || isUnderline || isStrike || fgHex || bgHex || borderHex || alignHoriz);
             if (!hasVal && !hasStyle) continue;
 
+            // Pastikan rumus selalu berawalan satu tanda '='
+            const cleanFormula = hasFormula ? ('=' + String(rawCell.f).replace(/^=+/, '').trim()) : '';
             const cellObj = {
               v: hasFormula
-                ? ('=' + rawCell.f)
+                ? cleanFormula
                 : (hasRawVal ? String(rawCell.v) : '')
             };
 
@@ -2038,10 +2044,10 @@ function resolveXlsxColor(colorObj, fallback = null) {
         }
 
         imported.merges = (ws['!merges'] || []).map(m => ({
-          r1: Math.max(0, m.s.r - range.s.r),
-          c1: Math.max(0, m.s.c - range.s.c),
-          r2: Math.min(rowsCount - 1, m.e.r - range.s.r),
-          c2: Math.min(colsCount - 1, m.e.c - range.s.c)
+          r1: Math.max(0, m.s.r - startRow),
+          c1: Math.max(0, m.s.c - startCol),
+          r2: Math.min(rowsCount - 1, m.e.r - startRow),
+          c2: Math.min(colsCount - 1, m.e.c - startCol)
         })).filter(m => m.r2 >= m.r1 && m.c2 >= m.c1);
 
         imported.merges.forEach(m => {
@@ -2445,17 +2451,45 @@ function resolveXlsxColor(colorObj, fallback = null) {
       return { r1, c1, r2, c2 };
     }
 
-    function evaluateCellDisplay(rawVal) {
+    function refreshFormulaCellsOnly() {
+      const sheet = getCurrentFile();
+      document.querySelectorAll('td.sheet-cell').forEach(td => {
+        const r = parseInt(td.dataset.r, 10);
+        const c = parseInt(td.dataset.c, 10);
+        const cellData = sheet.cells[`${r},${c}`];
+        if (!cellData || cellData.img) return;
+        const raw = String(cellData.v ?? '');
+        if (raw.startsWith('=')) {
+          const ed = td.querySelector('.cell-editor');
+          if (ed && document.activeElement !== ed) {
+            ed.textContent = evaluateCellDisplay(raw);
+          }
+        }
+      });
+    }
+
+    function evaluateCellDisplay(rawVal, visited = new Set()) {
       if (rawVal === undefined || rawVal === null) return '';
-      const str = String(rawVal);
+      const str = String(rawVal).trim();
       if (!str.startsWith('=')) return str;
-      const expr = str.slice(1).trim().toUpperCase();
+
+      // Bersihkan jika ada dobel '=' seperti '==SUM(...)'
+      const normalizedFormula = '=' + str.replace(/^=+/, '').trim();
+      const expr = normalizedFormula.slice(1).trim().toUpperCase();
       const sheet = getCurrentFile();
 
       const getNum = (r, c) => {
-        const cell = sheet.cells[`${r},${c}`];
-        if (!cell || cell.v === undefined) return 0;
-        const val = String(cell.v).startsWith('=') ? evaluateCellDisplay(cell.v) : cell.v;
+        const cellKey = `${r},${c}`;
+        if (visited.has(cellKey)) return 0; // Cegah circular reference
+        const cell = sheet.cells[cellKey];
+        if (!cell || cell.v === undefined || cell.v === null) return 0;
+        const raw = String(cell.v).trim();
+        let val = raw;
+        if (raw.startsWith('=')) {
+          const nextVisited = new Set(visited);
+          nextVisited.add(cellKey);
+          val = evaluateCellDisplay(raw, nextVisited);
+        }
         const n = parseFloat(String(val).replace(/,/g, ''));
         return isNaN(n) ? 0 : n;
       };
@@ -2463,8 +2497,8 @@ function resolveXlsxColor(colorObj, fallback = null) {
       const expandRangeNums = (rangeStr) => {
         const parts = rangeStr.split(':');
         if (parts.length !== 2) return [];
-        const m1 = parts[0].match(/^([A-Z]+)(\d+)$/);
-        const m2 = parts[1].match(/^([A-Z]+)(\d+)$/);
+        const m1 = parts[0].trim().match(/^\$?([A-Z]+)\$?(\d+)$/);
+        const m2 = parts[1].trim().match(/^\$?([A-Z]+)\$?(\d+)$/);
         if (!m1 || !m2) return [];
         const c1 = letterToColIndex(m1[1]), r1 = parseInt(m1[2], 10) - 1;
         const c2 = letterToColIndex(m2[1]), r2 = parseInt(m2[2], 10) - 1;
@@ -2478,27 +2512,34 @@ function resolveXlsxColor(colorObj, fallback = null) {
       };
 
       try {
-        const sumMatch = expr.match(/^SUM\(([A-Z]+\d+:[A-Z]+\d+)\)$/);
-        if (sumMatch) {
-          return expandRangeNums(sumMatch[1]).reduce((a, b) => a + b, 0);
-        }
-        const avgMatch = expr.match(/^AVERAGE\(([A-Z]+\d+:[A-Z]+\d+)\)$/);
-        if (avgMatch) {
-          const arr = expandRangeNums(avgMatch[1]);
-          return arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2)) : 0;
-        }
-        const replaced = expr.replace(/\b([A-Z]+)(\d+)\b/g, (_, colL, rowN) => {
+        // Dukung SUM, AVERAGE, MIN, MAX, COUNT di dalam ekspresi apa pun
+        let parsedExpr = expr.replace(
+          /\b(SUM|AVERAGE|MIN|MAX|COUNT)\(\s*([A-Z0-9$:]+)\s*\)/g,
+          (_, fn, rng) => {
+            const arr = expandRangeNums(rng);
+            if (fn === 'SUM') return arr.reduce((a, b) => a + b, 0);
+            if (fn === 'AVERAGE') return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+            if (fn === 'MIN') return arr.length ? Math.min(...arr) : 0;
+            if (fn === 'MAX') return arr.length ? Math.max(...arr) : 0;
+            if (fn === 'COUNT') return arr.length;
+            return 0;
+          }
+        );
+
+        // Ganti referensi sel tunggal (termasuk yang memakai tanda $)
+        parsedExpr = parsedExpr.replace(/\$?([A-Z]+)\$?(\d+)\b/g, (_, colL, rowN) => {
           return getNum(parseInt(rowN, 10) - 1, letterToColIndex(colL));
         });
-        if (/^[0-9+\-*/().\s]+$/.test(replaced)) {
-          const res = Function('"use strict";return (' + replaced + ')')();
+
+        if (/^[0-9+\-*/().\s]+$/.test(parsedExpr)) {
+          const res = Function('"use strict";return (' + parsedExpr + ')')();
           if (typeof res !== 'number' || !isFinite(res)) return '#ERR';
           return !Number.isInteger(res) ? Number(res.toFixed(2)) : res;
         }
       } catch (e) {
         return '#ERR';
       }
-      return str;
+      return normalizedFormula;
     }
 
     function renderGrid() {
@@ -2682,6 +2723,7 @@ function resolveXlsxColor(colorObj, fallback = null) {
               sheet.cells[`${r},${c}`].v = editor.textContent;
               document.getElementById('formulaInput').value = editor.textContent;
               saveDatabase();
+          refreshFormulaCellsOnly();
             });
 
             editor.addEventListener('blur', () => {
@@ -3162,7 +3204,7 @@ function resolveXlsxColor(colorObj, fallback = null) {
       for (let r = 0; r < sheet.rows; r++) {
         for (let c = 0; c < sheet.cols; c++) {
           const cell = sheet.cells[`${r},${c}`] || {};
-          const rawStr = cell.v !== undefined && cell.v !== null ? String(cell.v) : '';
+          const rawStr = cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : '';
           const isFormula = rawStr.startsWith('=');
           const evaluated = cell.img ? '[Gambar]' : evaluateCellDisplay(rawStr);
 
@@ -3171,39 +3213,50 @@ function resolveXlsxColor(colorObj, fallback = null) {
           const hexBorder = (cell.border || '#cbd5e1').replace('#', '').toUpperCase();
           const alignHoriz = ['left', 'center', 'right'].includes(cell.align) ? cell.align : 'left';
 
-          const cellObj = {
-            t: (typeof evaluated === 'number' && !isNaN(evaluated)) ? 'n' : 's',
-            v: (typeof evaluated === 'number' && !isNaN(evaluated)) ? evaluated : String(evaluated ?? ''),
-            s: {
-              font: {
-                name: cell.font || 'Inter',
-                sz: cell.size || 13,
-                bold: !!cell.bold,
-                italic: !!cell.italic,
-                underline: !!cell.underline,
-                strike: !!cell.strike,
-                color: { rgb: hexColor }
-              },
-              fill: {
-                patternType: 'solid',
-                fgColor: { rgb: hexBg }
-              },
-              alignment: {
-                horizontal: alignHoriz,
-                vertical: 'center',
-                wrapText: true
-              },
-              border: {
-                top: { style: 'thin', color: { rgb: hexBorder } },
-                bottom: { style: 'thin', color: { rgb: hexBorder } },
-                left: { style: 'thin', color: { rgb: hexBorder } },
-                right: { style: 'thin', color: { rgb: hexBorder } }
-              }
+          const styleObj = {
+            font: {
+              name: cell.font || 'Inter',
+              sz: cell.size || 13,
+              bold: !!cell.bold,
+              italic: !!cell.italic,
+              underline: !!cell.underline,
+              strike: !!cell.strike,
+              color: { rgb: hexColor }
+            },
+            fill: {
+              patternType: 'solid',
+              fgColor: { rgb: hexBg }
+            },
+            alignment: {
+              horizontal: alignHoriz,
+              vertical: 'center',
+              wrapText: true
+            },
+            border: {
+              top: { style: 'thin', color: { rgb: hexBorder } },
+              bottom: { style: 'thin', color: { rgb: hexBorder } },
+              left: { style: 'thin', color: { rgb: hexBorder } },
+              right: { style: 'thin', color: { rgb: hexBorder } }
             }
           };
 
+          let cellObj;
           if (isFormula) {
-            cellObj.f = rawStr.slice(1);
+            const formulaBody = rawStr.replace(/^=+/, '').trim();
+            const numResult = (typeof evaluated === 'number' && !isNaN(evaluated)) ? evaluated : 0;
+            cellObj = {
+              t: 'n',
+              v: numResult,
+              f: formulaBody,
+              s: styleObj
+            };
+          } else {
+            const isNumeric = typeof evaluated === 'number' && !isNaN(evaluated);
+            cellObj = {
+              t: isNumeric ? 'n' : 's',
+              v: isNumeric ? evaluated : String(evaluated ?? ''),
+              s: styleObj
+            };
           }
 
           const addr = XLSX.utils.encode_cell({ r, c });
@@ -3213,7 +3266,13 @@ function resolveXlsxColor(colorObj, fallback = null) {
 
       ws['!ref'] = XLSX.utils.encode_range(range);
       ws['!cols'] = sheet.colWidths.map(w => pxToXlsxColWidth(w));
-      ws['!rows'] = sheet.rowHeights.map(h => ({ hpx: Math.max(MIN_ROW_HEIGHT, h) }));
+      ws['!rows'] = sheet.rowHeights.map(h => {
+        const safeH = Math.max(MIN_ROW_HEIGHT, Math.round(h || DEFAULT_ROW_HEIGHT));
+        return {
+          hpx: safeH,
+          hpt: Number((safeH * 0.75).toFixed(2))
+        };
+      });
       ws['!merges'] = (sheet.merges || []).map(m => ({
         s: { r: m.r1, c: m.c1 },
         e: { r: m.r2, c: m.c2 }
@@ -3685,6 +3744,7 @@ function resolveXlsxColor(colorObj, fallback = null) {
       const activeEd = document.querySelector(`td.sheet-cell[data-r="${selStart.r}"][data-c="${selStart.c}"] .cell-editor`);
       if (activeEd) activeEd.textContent = e.target.value;
       saveDatabase();
+    refreshFormulaCellsOnly();
     });
     document.getElementById('formulaInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
