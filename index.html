@@ -1121,17 +1121,7 @@ document.addEventListener('click', function (e) {
 
    const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
 
-<!-- 2. Daftarkan Service Worker -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker
-          .register("/kalendergajah/sw.js")
-          .then((reg) => console.log("SW terdaftar:", reg.scope))
-          .catch((err) => console.error("SW gagal:", err));
-      });
-    }
-  </script>
+
   </script>
 </body>
 </html>
