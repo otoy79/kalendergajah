@@ -1,0 +1,21 @@
+{
+  "name": "Kalender Gajah",
+  "short_name": "KalenderGajah",
+  "start_url": "/kalendergajah/",
+  "scope": "/kalendergajah/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+  {
+    "src": "/kalendergajah/img/iconbulat.png",
+    "sizes": "192x192",
+    "type": "image/png"
+  },
+  {
+    "src": "/kalendergajah/img/iconbulat.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }
+ ]
+}

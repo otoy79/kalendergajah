@@ -1,27 +1,8 @@
-const CACHE_NAME = 'kalendergajah-v3';
-const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap', 'https://kalendergajah.pages.dev/2024/update/1.webp',
-  'https://kalendergajah.pages.dev/2024/update/2.webp',
-  'https://kalendergajah.pages.dev/2024/update/3.webp',
-  'https://kalendergajah.pages.dev/2024/update/4.webp',
-  'https://kalendergajah.pages.dev/2024/update/5.webp',
-  'https://kalendergajah.pages.dev/2024/update/6.webp',
-  'https://kalendergajah.pages.dev/2024/update/7.webp',
-  'https://kalendergajah.pages.dev/2024/update/8.webp',
-  'https://kalendergajah.pages.dev/2024/update/9.webp',
-  'https://kalendergajah.pages.dev/2024/update/10.webp',
-  'https://kalendergajah.pages.dev/2024/update/11.webp',
-  'https://kalendergajah.pages.dev/2024/update/12.webp',
-  'https://kalendergajah.pages.dev/2024/update/1B.webp',
-  'https://kalendergajah.pages.dev/2024/update/2B.webp',
-  'https://kalendergajah.pages.dev/2024/update/3B.webp',
-  'https://kalendergajah.pages.dev/2024/update/4B.webp',
-  'https://kalendergajah.pages.dev/2024/update/5B.webp',
-  'https://kalendergajah.pages.dev/2024/update/6B.webp',
-  'https://kalendergajah.pages.dev/2024/update/1C.webp',
+const CACHE_NAME = 'kalendergajah-v4';
+const ASSETS = [
+  "/kalendergajah/",
+  "/kalendergajah/index.html",
+  "/kalendergajah/img/iconbulat.png"
 ];
 
 // Install & simpan aset satu per satu agar aman jika ada 1 URL yang gagal

@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Aplikasi Dashboard</title>
+<!-- 1. Hubungkan ke Web App Manifest -->
+  <link rel="manifest" href="/kalendergajah/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" href="/kalendergajah/img/iconbulat.png" />
+<link rel="apple-touch-icon" href="/kalendergajah/img/iconbulat.png" />
+
   <!-- Font Awesome & Google Fonts -->
   <link rel="stylesheet" href="webapp/css/icon.css">
   <link rel="stylesheet" href="webapp/css/font.css">
@@ -1115,7 +1121,17 @@ document.addEventListener('click', function (e) {
 
    const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
 
-
+<!-- 2. Daftarkan Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/kalendergajah/sw.js")
+          .then((reg) => console.log("SW terdaftar:", reg.scope))
+          .catch((err) => console.error("SW gagal:", err));
+      });
+    }
+  </script>
   </script>
 </body>
 </html>
