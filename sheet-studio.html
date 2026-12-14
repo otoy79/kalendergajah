@@ -697,6 +697,8 @@
     /* CELL CONTENT & IMAGE IN CELL */
     td.sheet-cell {
       height: 28px;
+      max-width: 0;
+      overflow: hidden;
       cursor: cell;
     }
     td.sheet-cell.in-range {
@@ -710,18 +712,31 @@
     td.sheet-cell.copied-cell {
       box-shadow: inset 0 0 0 1.5px dashed #16a34a;
     }
+
     .cell-editor {
+      display: block;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       height: 100%;
       min-height: 16px;
-      padding: 2px 5px;
+      padding: 4px 5px;
       outline: none;
-      word-break: break-word;
-      white-space: pre-wrap;
-      line-height: 1.2;
-      display: flex;
-      align-items: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+      word-break: normal;
+      line-height: 1.3;
     }
+
+    .cell-editor:focus {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cell-editor:focus::-webkit-scrollbar {
+      display: none;
+    }
+
     .cell-image-wrap {
       width: 100%;
       height: 100%;
@@ -2702,12 +2717,9 @@ function resolveXlsxColor(colorObj, fallback = null) {
               cellData.strike ? 'line-through' : ''
             ].filter(Boolean).join(' ') || 'none';
             editor.style.color = cellData.color || '#0f172a';
-                        const align = ['left', 'center', 'right'].includes(cellData.align) ? cellData.align : 'left';
-            editor.style.display = 'flex';
-            editor.style.alignItems = 'center';
+                                    const align = ['left', 'center', 'right'].includes(cellData.align) ? cellData.align : 'left';
             editor.style.textAlign = align;
-            editor.style.justifyContent =
-              align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start');
+
 
             editor.textContent = evaluateCellDisplay(cellData.v);
 
@@ -3056,9 +3068,14 @@ function resolveXlsxColor(colorObj, fallback = null) {
           const w = xPos[cEnd + 1] - x;
           const h = yPos[rEnd + 1] - y;
 
-          const cellData = sheet.cells[`${r},${c}`] || {};
+                    const cellData = sheet.cells[`${r},${c}`] || {};
           ctx.fillStyle = cellData.bg || '#ffffff';
           ctx.fillRect(x, y, w, h);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x + 1, y + 1, Math.max(0, w - 2), Math.max(0, h - 2));
+          ctx.clip();
 
           if (loadedImages[`${r},${c}`]) {
             const im = loadedImages[`${r},${c}`];
@@ -3083,7 +3100,7 @@ function resolveXlsxColor(colorObj, fallback = null) {
               const align = cellData.align || 'left';
               const padX = 5;
               const lines = text.split('\n');
-              const lineStep = fontSize * 1.2;
+              const lineStep = fontSize * 1.25;
               const startY = y + h / 2 - ((lines.length - 1) * lineStep) / 2;
 
               lines.forEach((ln, idx) => {
@@ -3099,11 +3116,12 @@ function resolveXlsxColor(colorObj, fallback = null) {
                   tx = x + padX;
                 }
                 const ty = startY + idx * lineStep;
-                ctx.fillText(ln, tx, ty, Math.max(8, w - padX * 2));
+                // Tanpa maxWidth agar teks tidak dipaksa gepeng, melainkan terpotong rapi oleh clip()
+                ctx.fillText(ln, tx, ty);
 
                 if (cellData.underline || cellData.strike) {
                   const metrics = ctx.measureText(ln);
-                  const mw = Math.min(metrics.width, Math.max(8, w - padX * 2));
+                  const mw = metrics.width;
                   let lx = tx;
                   if (align === 'center') lx = tx - mw / 2;
                   else if (align === 'right') lx = tx - mw;
@@ -3126,6 +3144,8 @@ function resolveXlsxColor(colorObj, fallback = null) {
               });
             }
           }
+          ctx.restore();
+
         }
       }
 
