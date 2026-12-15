@@ -1082,5 +1082,17 @@
   loadMessages(true);
   setInterval(() => loadMessages(false), 4000);
 </script>
+ <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "a44faa87-7a23-4e24-9ef4-e40fbd0b4f58",
+      serviceWorkerPath: "OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/kalendergajah/" }
+    });
+  });
+</script>
+
 </body>
 </html>
