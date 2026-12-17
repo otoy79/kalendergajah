@@ -953,6 +953,15 @@
       });
 
       if (!resp.ok) throw new Error('HTTP error');
+    fetch('https://notif-chat-kal.otoy079.workers.dev/', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    nama: userProfile.name,
+    pesan: pesan,
+    mediaType: selectedFile ? (selectedFile.type.startsWith('video/') ? 'video' : 'image') : ''
+  })
+}).catch(() => {});
 
       document.getElementById('pesanInput').value = '';
       cancelReply();
