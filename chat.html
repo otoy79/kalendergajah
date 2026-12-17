@@ -954,10 +954,25 @@
 
       if (!resp.ok) throw new Error('HTTP error');
     fetch('https://notif-chat-kal.otoy079.workers.dev/', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ nama: 'Tes', pesan: 'Cek notif', mediaType: '' })
-}).then(r => r.text()).then(t => alert(t));
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nama: userProfile.name,
+          pesan: pesan,
+          mediaType: selectedFile ? (selectedFile.type.startsWith('video/') ? 'video' : 'image') : ''
+        })
+      })
+      .then(async r => {
+        const txt = await r.text();
+        console.log('Worker response:', r.status, txt);
+        if (!r.ok) {
+          showToast('Notif gagal: ' + txt.slice(0, 80), 'error', 6000);
+        }
+      })
+      .catch(err => {
+        console.error('Worker fetch error:', err);
+        showToast('Error Worker: ' + err.message, 'error', 6000);
+      });
       document.getElementById('pesanInput').value = '';
       cancelReply();
       cancelFile();
