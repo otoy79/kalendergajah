@@ -817,7 +817,7 @@
   }
 
   const hasil = B.prepareNotificationSound(
-    "/assets/background_music.mp3"
+    "http://localhost/background_music.mp3"
   );
 
   alert(
@@ -839,7 +839,7 @@ function tesAlarmAdzan() {
       title: "Waktu Sholat",
       body: "Tes suara adzan Kalender Gajah",
       alarm: true,
-      sound: "/assets/background_music.mp3",
+      sound: "file:///android_asset/background_music.mp3",
       ringSeconds: 600,
       vibrate: true
     })
