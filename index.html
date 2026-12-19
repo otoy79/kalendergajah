@@ -810,7 +810,7 @@
 
 (function () {
   const audio = new Audio(
-    "file:///android_assets/background_music.mp3"
+    "file:///android_asset/background_music.mp3"
   );
 
   audio.oncanplay = function () {
@@ -818,7 +818,7 @@
   };
 
   audio.onerror = function () {
-    alert("File tidak bisa dibaca melalui alamat Android Assets.");
+    alert("File 🚫 tdk dibaca melalui alamat Android Assets.");
   };
 
   audio.load();
