@@ -808,6 +808,15 @@
       }
     }
 
+  const b = window.WebToApk;
+
+alert(
+  "Alarm support: " +
+  (b && b.getAlarmSupport
+    ? b.getAlarmSupport()
+    : "API tidak tersedia")
+);
+
     window.addEventListener('online', () => {
       updateOnlineStatus();
       getPrayerTimes(); // Otomatis refresh data saat internet kembali menyala
