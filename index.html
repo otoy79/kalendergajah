@@ -808,27 +808,8 @@
       }
     }
 
- function tesFileAdzan() {
-  const B = window.WebToApk;
-
-  if (!B || !B.prepareNotificationSound) {
-    alert("Fitur suara AppMint tidak tersedia.");
-    return;
-  }
-
-  const hasil = B.prepareNotificationSound(
-    "http://localhost/background_music.mp3"
-  );
-
-  alert(
-    hasil
-      ? "BERHASIL! File adzan ditemukan dan siap digunakan."
-      : "GAGAL! File belum terbaca AppMint."
-  );
-}
-
-tesFileAdzan();
   
+
 function tesAlarmAdzan() {
   const B = window.WebToApk;
 
