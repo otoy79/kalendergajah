@@ -808,36 +808,6 @@
       }
     }
 
-function tesAlarmResource() {
-  const B = window.WebToApk;
-
-  if (!B || B.getAlarmSupport() !== "ready") {
-    alert("Fitur alarm belum siap.");
-    return;
-  }
-
-  const hasil = B.scheduleNotificationEx(
-    "tes-adzan-resource",
-    JSON.stringify({
-      at: Date.now() + 120000,
-      title: "Tes Adzan Kalender Gajah",
-      body: "Menguji suara BG Sound",
-      alarm: true,
-      sound: "/background_music.mp3",
-      ringSeconds: 600,
-      vibrate: true
-    })
-  );
-
-  alert(
-    hasil
-      ? "Alarm berhasil dijadwalkan. Tunggu 2 menit."
-      : "AppMint menolak nama suara tersebut."
-  );
-}
-
-tesAlarmResource();
-
     window.addEventListener('online', () => {
       updateOnlineStatus();
       getPrayerTimes(); // Otomatis refresh data saat internet kembali menyala
@@ -983,6 +953,10 @@ tesAlarmResource();
       document.getElementById('isya').innerText = timings.Isha.split(' ')[0];
 
       highlightCurrentPrayer(new Date(), timings);
+
+if (window.KG_syncAdzanAlarms) {
+  window.KG_syncAdzanAlarms();
+      }
     }
 
     // Muat jadwal sholat hari ini dari localStorage (untuk mode offline)
@@ -1076,6 +1050,262 @@ tesAlarmResource();
       const activeCard = document.getElementById(activeId);
       if (activeCard) activeCard.classList.add('active-prayer');
     }
+ 
+  
+// ==========================================
+// KALENDER GAJAH - SISTEM ALARM ADZAN
+// ==========================================
+(function () {
+  const B = window.WebToApk;
+  const SOUND = "/background_music.mp3";
+  const PREFIX = "kg-adzan-";
+  const STORAGE_KEY = "kg_adzan_enabled";
+
+  const prayers = [
+    { key: "Fajr", name: "Subuh" },
+    { key: "Dhuhr", name: "Dzuhur" },
+    { key: "Asr", name: "Ashar" },
+    { key: "Maghrib", name: "Maghrib" },
+    { key: "Isha", name: "Isya" }
+  ];
+
+  // Default pertama kali: AKTIF
+  if (localStorage.getItem(STORAGE_KEY) === null) {
+    localStorage.setItem(STORAGE_KEY, "true");
+  }
+
+  let alarmButton = null;
+
+  function isEnabled() {
+    return localStorage.getItem(STORAGE_KEY) === "true";
+  }
+
+  function cancelOldAlarms() {
+    if (!B || !B.getScheduledNotifications ||
+        !B.cancelNotification) return;
+
+    try {
+      const list = JSON.parse(
+        B.getScheduledNotifications() || "[]"
+      );
+
+      list.forEach(item => {
+        if (item.id && item.id.indexOf(PREFIX) === 0) {
+          B.cancelNotification(item.id);
+        }
+      });
+
+      // Bersihkan alarm percobaan sebelumnya
+      B.cancelNotification("tes-adzan-gajah");
+    } catch (e) {
+      console.warn("Gagal membersihkan alarm lama:", e);
+    }
+  }
+
+  function updateButton(message) {
+    if (!alarmButton) return;
+
+    alarmButton.textContent = isEnabled()
+      ? "🔔 Alarm Adzan: AKTIF"
+      : "🔕 Alarm Adzan: NONAKTIF";
+
+    alarmButton.style.background = isEnabled()
+      ? "#16803c"
+      : "#777";
+
+    if (message) {
+      alarmButton.title = message;
+    }
+  }
+
+  function scheduleOne(id, name, date, time) {
+    const match = String(time || "").match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return false;
+
+    const at = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+      Number(match[1]),
+      Number(match[2]),
+      0,
+      0
+    ).getTime();
+
+    // Jangan jadwalkan waktu yang sudah lewat
+    if (at <= Date.now() + 5000) return false;
+
+    return B.scheduleNotificationEx(
+      id,
+      JSON.stringify({
+        at: at,
+        title: "Waktu Sholat " + name,
+        body: "Saatnya menunaikan sholat " + name +
+          ". Kalender Gajah.",
+        alarm: true,
+        sound: SOUND,
+        ringSeconds: 600,
+        vibrate: true
+      })
+    );
+  }
+
+  function syncAlarms() {
+    if (!isEnabled()) {
+      cancelOldAlarms();
+      updateButton();
+      return;
+    }
+
+    if (!B || !B.scheduleNotificationEx ||
+        !B.prepareNotificationSound ||
+        !B.cancelNotification) {
+      updateButton("Fitur alarm AppMint tidak tersedia.");
+      return;
+    }
+
+    if (B.getAlarmSupport() !== "ready") {
+      updateButton("Periksa izin alarm Android.");
+      return;
+    }
+
+    if (!B.prepareNotificationSound(SOUND)) {
+      updateButton("File suara adzan tidak ditemukan.");
+      return;
+    }
+
+    let cache;
+
+    try {
+      cache = JSON.parse(
+        localStorage.getItem("prayer_calendar_cache") || "null"
+      );
+    } catch (e) {
+      cache = null;
+    }
+
+    if (!cache || !Array.isArray(cache.days)) {
+      updateButton("Jadwal bulanan belum tersedia.");
+      return;
+    }
+
+    // Hapus alarm lama agar tidak terjadi duplikasi
+    cancelOldAlarms();
+
+    let total = 0;
+    let gagal = 0;
+
+    cache.days.forEach((dayData, index) => {
+      if (!dayData || !dayData.timings) return;
+
+      const date = new Date(
+        Number(cache.year),
+        Number(cache.month) - 1,
+        index + 1
+      );
+
+      const tanggal =
+        date.getFullYear() +
+        String(date.getMonth() + 1).padStart(2, "0") +
+        String(date.getDate()).padStart(2, "0");
+
+      prayers.forEach(prayer => {
+        const time = dayData.timings[prayer.key];
+        if (!time) return;
+
+        const id = PREFIX + tanggal + "-" + prayer.name.toLowerCase();
+
+        const ok = scheduleOne(
+          id,
+          prayer.name,
+          date,
+          time
+        );
+
+        if (ok) {
+          total++;
+        } else {
+          const match = String(time).match(/^(\d{1,2}):(\d{2})/);
+          if (match) {
+            const at = new Date(
+              date.getFullYear(),
+              date.getMonth(),
+              date.getDate(),
+              Number(match[1]),
+              Number(match[2])
+            ).getTime();
+
+            if (at > Date.now() + 5000) gagal++;
+          }
+        }
+      });
+    });
+
+    updateButton(
+      "Alarm dijadwalkan: " + total +
+      (gagal ? " | Gagal: " + gagal : "")
+    );
+
+    console.log("Alarm adzan dijadwalkan:", total);
+  }
+
+  function createButton() {
+    if (document.getElementById("kg-adzan-toggle")) {
+      alarmButton = document.getElementById("kg-adzan-toggle");
+      updateButton();
+      return;
+    }
+
+    alarmButton = document.createElement("button");
+    alarmButton.id = "kg-adzan-toggle";
+    alarmButton.type = "button";
+
+    alarmButton.style.cssText = [
+      "display:block",
+      "width:100%",
+      "padding:6px",
+      "margin:6px 0",
+      "border:0",
+      "border-radius:10px",
+      "color:white",
+      "font-size: 12px",
+      "font-weight:600",
+      "cursor:pointer"
+    ].join(";");
+
+    alarmButton.addEventListener("click", function () {
+      const next = !isEnabled();
+
+      localStorage.setItem(STORAGE_KEY, String(next));
+      updateButton();
+
+      if (next) {
+        syncAlarms();
+      } else {
+        cancelOldAlarms();
+        updateButton("Semua alarm adzan dinonaktifkan.");
+      }
+    });
+
+    const loc = document.getElementById("locStatus");
+
+    if (loc && loc.parentNode) {
+      loc.insertAdjacentElement("afterend", alarmButton);
+    } else {
+      document.body.appendChild(alarmButton);
+    }
+
+    updateButton();
+  }
+
+  window.KG_syncAdzanAlarms = syncAlarms;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", createButton);
+  } else {
+    createButton();
+  }
+})();
 
     getPrayerTimes();
 
