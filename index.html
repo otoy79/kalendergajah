@@ -809,7 +809,7 @@
     }
 
   
-function tesAdzanGajah() {
+async function tesAdzanGajah() {
   const B = window.WebToApk;
 
   if (!B || !B.scheduleNotificationEx) {
@@ -817,38 +817,60 @@ function tesAdzanGajah() {
     return;
   }
 
-  // Periksa apakah file MP3 bisa dibaca
-  const fileSiap = B.prepareNotificationSound(
-    "https://otoy79.github.io/kalendergajah/asset/audio/adzan.mp3"
-  );
+  const url = "https://otoy79.github.io/kalendergajah/asset/audio/adzan.mp3";
 
-  if (!fileSiap) {
-    alert(
-      "File adzan.mp3 tidak ditemukan!\n" +
-      "Periksa apakah file sudah masuk ke APK."
-    );
-    return;
+  try {
+    alert("Mengambil suara adzan dari GitHub...");
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("File GitHub tidak bisa diakses.");
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.type.includes("audio") && blob.size === 0) {
+      throw new Error("File audio tidak valid.");
+    }
+
+    const reader = new FileReader();
+
+    reader.onloadend = function () {
+      const audioData = reader.result;
+
+      const siap = B.prepareNotificationSound(audioData);
+
+      if (!siap) {
+        alert("Audio berhasil diambil, tetapi tidak diterima AppMint.");
+        return;
+      }
+
+      const berhasil = B.scheduleNotificationEx(
+        "tes-adzan-gajah-github",
+        JSON.stringify({
+          at: Date.now() + 2 * 60 * 1000,
+          title: "Tes Suara Adzan",
+          body: "Tes adzan dari GitHub Kalender Gajah",
+          alarm: true,
+          sound: audioData,
+          ringSeconds: 600,
+          vibrate: true
+        })
+      );
+
+      alert(
+        berhasil
+          ? "BERHASIL! Tunggu 2 menit untuk tes suara adzan."
+          : "Gagal menjadwalkan alarm."
+      );
+    };
+
+    reader.readAsDataURL(blob);
+
+  } catch (error) {
+    alert("GAGAL: " + error.message);
   }
-
-  // Jadwalkan alarm dua menit lagi
-  const berhasil = B.scheduleNotificationEx(
-    "tes-adzan-gajah",
-    JSON.stringify({
-      at: Date.now() + 2 * 60 * 1000,
-      title: "Waktu Tes Adzan",
-      body: "Tes suara adzan Kalender Gajah",
-      alarm: true,
-      sound: "/asset/audio/adzan.mp3",
-      ringSeconds: 600,
-      vibrate: true
-    })
-  );
-
-  alert(
-    berhasil
-      ? "BERHASIL! Tes adzan dijadwalkan 2 menit lagi."
-      : "Gagal menjadwalkan tes adzan."
-  );
 }
 
 tesAdzanGajah();
