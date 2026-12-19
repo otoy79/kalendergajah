@@ -808,72 +808,51 @@
       }
     }
 
-  
-async function tesAdzanGajah() {
+ function tesFileAdzan() {
   const B = window.WebToApk;
 
-  if (!B || !B.scheduleNotificationEx) {
-    alert("Fitur alarm tidak tersedia.");
+  if (!B || !B.prepareNotificationSound) {
+    alert("Fitur suara AppMint tidak tersedia.");
     return;
   }
 
-  const url = "https://otoy79.github.io/kalendergajah/asset/audio/adzan.mp3";
+  const hasil = B.prepareNotificationSound(
+    "/assets/background_music.mp3"
+  );
 
-  try {
-    alert("Mengambil suara adzan dari GitHub...");
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("File GitHub tidak bisa diakses.");
-    }
-
-    const blob = await response.blob();
-
-    if (!blob.type.includes("audio") && blob.size === 0) {
-      throw new Error("File audio tidak valid.");
-    }
-
-    const reader = new FileReader();
-
-    reader.onloadend = function () {
-      const audioData = reader.result;
-
-      const siap = B.prepareNotificationSound(audioData);
-
-      if (!siap) {
-        alert("Audio berhasil diambil, tetapi tidak diterima AppMint.");
-        return;
-      }
-
-      const berhasil = B.scheduleNotificationEx(
-        "tes-adzan-gajah-github",
-        JSON.stringify({
-          at: Date.now() + 2 * 60 * 1000,
-          title: "Tes Suara Adzan",
-          body: "Tes adzan dari GitHub Kalender Gajah",
-          alarm: true,
-          sound: audioData,
-          ringSeconds: 600,
-          vibrate: true
-        })
-      );
-
-      alert(
-        berhasil
-          ? "BERHASIL! Tunggu 2 menit untuk tes suara adzan."
-          : "Gagal menjadwalkan alarm."
-      );
-    };
-
-    reader.readAsDataURL(blob);
-
-  } catch (error) {
-    alert("GAGAL: " + error.message);
-  }
+  alert(
+    hasil
+      ? "BERHASIL! File adzan ditemukan dan siap digunakan."
+      : "GAGAL! File belum terbaca AppMint."
+  );
 }
 
-tesAdzanGajah();
+tesFileAdzan();
+  
+function tesAlarmAdzan() {
+  const B = window.WebToApk;
+
+  const berhasil = B.scheduleNotificationEx(
+    "tes-adzan-background",
+    JSON.stringify({
+      at: Date.now() + 120000,
+      title: "Waktu Sholat",
+      body: "Tes suara adzan Kalender Gajah",
+      alarm: true,
+      sound: "/assets/background_music.mp3",
+      ringSeconds: 600,
+      vibrate: true
+    })
+  );
+
+  alert(
+    berhasil
+      ? "Alarm adzan berhasil dijadwalkan!"
+      : "Alarm gagal dijadwalkan."
+  );
+}
+
+tesAlarmAdzan();
 
 
     window.addEventListener('online', () => {
