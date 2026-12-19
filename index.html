@@ -808,40 +808,51 @@
       }
     }
 
-  function tesAlarmGajah() {
+  
+function tesAdzanGajah() {
   const B = window.WebToApk;
 
   if (!B || !B.scheduleNotificationEx) {
-    alert("Fungsi alarm tidak tersedia.");
+    alert("Fitur alarm tidak tersedia.");
     return;
   }
 
-  const support = B.getAlarmSupport();
+  // Periksa apakah file MP3 bisa dibaca
+  const fileSiap = B.prepareNotificationSound(
+    "/asset/audio/adzan.mp3"
+  );
 
-  if (support !== "ready") {
-    alert("Status alarm: " + support);
+  if (!fileSiap) {
+    alert(
+      "File adzan.mp3 tidak ditemukan!\n" +
+      "Periksa apakah file sudah masuk ke APK."
+    );
     return;
   }
 
-  const ok = B.scheduleNotificationEx(
-    "tes-alarm-gajah",
+  // Jadwalkan alarm dua menit lagi
+  const berhasil = B.scheduleNotificationEx(
+    "tes-adzan-gajah",
     JSON.stringify({
       at: Date.now() + 2 * 60 * 1000,
-      title: "Tes Alarm Kalender Gajah",
-      body: "Alhamdulillah, alarm berhasil dijadwalkan!",
+      title: "Waktu Tes Adzan",
+      body: "Tes suara adzan Kalender Gajah",
       alarm: true,
-      sound: ""
+      sound: "/asset/audio/adzan.mp3",
+      ringSeconds: 600,
+      vibrate: true
     })
   );
 
   alert(
-    ok
-      ? "BERHASIL! Alarm dijadwalkan 2 menit lagi."
-      : "GAGAL! Alarm tidak berhasil dijadwalkan."
+    berhasil
+      ? "BERHASIL! Tes adzan dijadwalkan 2 menit lagi."
+      : "Gagal menjadwalkan tes adzan."
   );
 }
 
-tesAlarmGajah();
+tesAdzanGajah();
+
 
     window.addEventListener('online', () => {
       updateOnlineStatus();
