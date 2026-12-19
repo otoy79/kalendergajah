@@ -808,33 +808,21 @@
       }
     }
 
-  
-
-function tesAlarmAdzan() {
-  const B = window.WebToApk;
-
-  const berhasil = B.scheduleNotificationEx(
-    "tes-adzan-background",
-    JSON.stringify({
-      at: Date.now() + 120000,
-      title: "Waktu Sholat",
-      body: "Tes suara adzan Kalender Gajah",
-      alarm: true,
-      sound: "asset/audio/adzan.mp3",
-      ringSeconds: 600,
-      vibrate: true
-    })
+(function () {
+  const audio = new Audio(
+    "file:///android_assets/background_music.mp3"
   );
 
-  alert(
-    berhasil
-      ? "Alarm adzan berhasil dijadwalkan!"
-      : "Alarm adzan gagal dijadwalkan."
-  );
-}
+  audio.oncanplay = function () {
+    alert("File BG Sound ditemukan dan bisa diputar di WebView.");
+  };
 
-tesAlarmAdzan();
+  audio.onerror = function () {
+    alert("File tidak bisa dibaca melalui alamat Android Assets.");
+  };
 
+  audio.load();
+})();
 
     window.addEventListener('online', () => {
       updateOnlineStatus();
