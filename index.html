@@ -808,24 +808,40 @@
       }
     }
 
-  async function tesAlarm() {
-  try {
-    const hasil = await window.WebToApk.scheduleNotificationEx({
-      id: "tes-alarm-gajah",
-      title: "Tes Alarm Kalender Gajah",
-      message: "Alhamdulillah, alarm berhasil dijadwalkan!",
-      time: Date.now() + 2 * 60 * 1000,
-      alarm: true,
-      sound: "default"
-    });
+  function tesAlarmGajah() {
+  const B = window.WebToApk;
 
-    alert("Hasil penjadwalan:\n" + JSON.stringify(hasil));
-  } catch (e) {
-    alert("Gagal menjadwalkan alarm:\n" + e.message);
+  if (!B || !B.scheduleNotificationEx) {
+    alert("Fungsi alarm tidak tersedia.");
+    return;
   }
+
+  const support = B.getAlarmSupport();
+
+  if (support !== "ready") {
+    alert("Status alarm: " + support);
+    return;
+  }
+
+  const ok = B.scheduleNotificationEx(
+    "tes-alarm-gajah",
+    JSON.stringify({
+      at: Date.now() + 2 * 60 * 1000,
+      title: "Tes Alarm Kalender Gajah",
+      body: "Alhamdulillah, alarm berhasil dijadwalkan!",
+      alarm: true,
+      sound: ""
+    })
+  );
+
+  alert(
+    ok
+      ? "BERHASIL! Alarm dijadwalkan 2 menit lagi."
+      : "GAGAL! Alarm tidak berhasil dijadwalkan."
+  );
 }
 
-tesAlarm();
+tesAlarmGajah();
 
     window.addEventListener('online', () => {
       updateOnlineStatus();
