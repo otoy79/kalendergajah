@@ -143,7 +143,9 @@
       margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .msg-text { font-size: 0.92rem; line-height: 1.42; white-space: pre-wrap; word-break: break-word; user-select: text; }
+    .msg-text { font-size: 0.92rem; line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; user-select: text; }
+    .msg-text a { color: #075985; text-decoration: underline; font-weight: 700; overflow-wrap: anywhere; }
+    .msg-text a:active { color: #c2410c; }
 
     .msg-footer-meta {
       display: flex; justify-content: flex-end; align-items: center; gap: 4px;
@@ -214,6 +216,25 @@
       border-color: var(--primary); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
 
+   .custom-file-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbbf24, #ea580c);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(234,88,12,.25);
+}
+
+.custom-file-btn:active {
+  transform: scale(.97);
+}
+
     #pesanInput {
       flex: 1 1 auto; min-width: 0; width: 100%;
       height: 42px; min-height: 42px; max-height: 100px;
@@ -260,8 +281,10 @@
     /* Modal Backdrop */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(28, 13, 4, 0.72); backdrop-filter: blur(3px);
-      display: none; justify-content: center; align-items: center; z-index: 50; padding: 12px;
+      display: none; justify-content: center; align-items: center; z-index: 140; padding: 12px;
     }
+    /* Popup profil harus berada di atas navigasi bawah */
+    #profileModal { z-index: 160; }
     .modal-backdrop.active { display: flex; }
 
     .modal-card {
@@ -384,6 +407,125 @@
       from { transform: translateY(-12px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
+
+
+    /* Navigasi bawah melayang dan selalu menempel di layar */
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+      width: min(100%, 620px); z-index: 80;
+      height: calc(66px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+      background: rgba(255,253,247,.97); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); box-shadow: 0 -6px 22px rgba(69,26,3,.15);
+    }
+    .nav-btn {
+      border: 0; border-radius: 14px; background: transparent; color: #92400e;
+      font-weight: 700; font-size: .73rem; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px; cursor: pointer;
+      transition: background .18s, transform .18s, color .18s;
+    }
+    .nav-btn:active { transform: scale(.94); }
+    .nav-btn .nav-icon { font-size: 1.3rem; line-height: 1; }
+    .nav-btn.active { color: #ea580c; background: #fff0cc; box-shadow: inset 0 0 0 1px #fcd34d; }
+    /* Ruang aman agar pesan terakhir tidak tertutup composer dan navigasi bawah */
+    .chat-box { padding-bottom: calc(178px + env(safe-area-inset-bottom)); scroll-padding-bottom: 178px; }
+    .chat-box[hidden] { display: none !important; }
+    .chat-box.composer-open { padding-bottom: calc(238px + env(safe-area-inset-bottom)); scroll-padding-bottom: 238px; }
+    .floating-composer-wrap { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .floating-composer-wrap.nav-hidden { display: none; }
+
+    .status-view {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px calc(100px + env(safe-area-inset-bottom));
+      background: #fffbeb; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    }
+    .status-view[hidden] { display: none !important; }
+    .status-intro {
+      background: linear-gradient(135deg,#fff7d6,#ffedd5); border: 1px solid var(--border);
+      border-radius: 15px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .status-intro h2 { font-size: .98rem; margin-bottom: 3px; }
+    .status-intro p { color: var(--text-muted); font-size: .74rem; line-height: 1.35; }
+    .status-create-btn {
+      margin-top: 8px; border: 0; border-radius: 10px; padding: 9px 13px;
+      background: linear-gradient(135deg,#f59e0b,#ea580c); color: white; font-weight: 800;
+      box-shadow: 0 3px 9px rgba(234,88,12,.2);
+    }
+    /* Status ala WhatsApp: deretan mendatar di bagian atas, geser ke kanan */
+    .status-list {
+      display: flex; flex-direction: row; align-items: stretch; gap: 9px;
+      width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 1px 12px;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin; overscroll-behavior-x: contain;
+    }
+    .status-item {
+      display: flex; flex: 0 0 29%; min-width: 104px; max-width: 138px;
+      flex-direction: column; align-items: flex-start; justify-content: flex-start;
+      gap: 7px; min-height: 132px; padding: 10px 9px;
+      background: #fff; border: 1px solid #fcd34d; border-radius: 14px;
+      box-shadow: 0 2px 7px rgba(69,26,3,.06); cursor: pointer; scroll-snap-align: start;
+      position: relative;
+    }
+    .status-item .status-avatar { width: 48px; height: 48px; }
+    .status-item .status-info { width: 100%; flex: 1; }
+    .status-item .status-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-item .status-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .status-item .status-thumb { position: absolute; top: 9px; right: 9px; width: 32px; height: 32px; }
+    .status-item .status-time { align-self: flex-end; margin-top: auto; }
+    .status-avatar {
+      width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%;
+      padding: 2px; border: 2px solid #f59e0b; overflow: hidden; background: #fff7d6;
+    }
+    .status-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .status-info { min-width: 0; flex: 1; }
+    .status-name { font-size: .86rem; font-weight: 800; color: #78350f; }
+    .status-preview { font-size: .78rem; color: #92400e; margin-top: 3px; overflow-wrap: anywhere; }
+    .status-time { font-size: .67rem; color: #a16207; white-space: nowrap; }
+    .status-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; background: #fef3c7; }
+    .status-empty { text-align: center; color: #92400e; padding: 24px 12px; background: #fff; border: 1px dashed #f59e0b; border-radius: 14px; font-size: .85rem; }
+    .status-form textarea { width: 100%; min-height: 90px; resize: vertical; }
+    .status-form input[type=file] { width: 100%; margin-top: 8px; font-size: .78rem; }
+    .status-form-note { font-size: .72rem; color: #92400e; margin-top: 6px; }
+
+    /* Penampil status layar penuh dengan navigasi geser */
+    #statusViewerModal { padding: 0; background: rgba(12,7,2,.96); z-index: 120; }
+    #statusViewerModal.active { display: flex; }
+    #statusViewerModal .media-modal-card {
+      width: 100%; height: 100%; max-width: 620px; max-height: 100%;
+      border: 0; border-radius: 0; background: #170d05; box-shadow: none;
+    }
+    #statusViewerModal .media-modal-header {
+      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+      background: linear-gradient(135deg,#f59e0b,#ea580c); min-height: 58px;
+    }
+    #statusViewerModal .media-close-btn {
+      background: #fff7df; color: #9a3412; border: 1px solid #fed7aa;
+      border-radius: 999px; padding: 8px 15px; font-size: .82rem;
+    }
+    .status-viewer-body {
+      flex: 1; min-height: 0; max-height: none; overflow: hidden; position: relative;
+      padding: 14px 12px calc(18px + env(safe-area-inset-bottom)); color: white;
+      background: radial-gradient(circle at top,#3b210d,#120a04 70%);
+      display: flex; flex-direction: column; justify-content: center; touch-action: pan-y;
+    }
+    .status-viewer-body img, .status-viewer-body video {
+      display:block; width:100%; max-width:100%; max-height:70vh; object-fit:contain;
+      margin:0 auto 12px; border-radius:10px;
+    }
+    .status-viewer-text { color: #fff7d6; white-space: pre-wrap; overflow-wrap:anywhere; line-height:1.55; font-size:1.05rem; text-align:center; }
+    .status-viewer-meta { color:#fcd34d; font-size:.78rem; margin-bottom:12px; text-align:center; }
+    .status-viewer-controls { display:flex; justify-content:space-between; gap:12px; margin-top:16px; }
+    .status-viewer-controls button {
+      border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.12); color:#fff;
+      border-radius:999px; padding:9px 16px; font-weight:700;
+    }
+    body.status-tab .floating-composer-wrap { display:none; }
+    @media (max-height: 560px) {
+      .bottom-nav { height: calc(58px + env(safe-area-inset-bottom)); }
+      .floating-composer-wrap { bottom: calc(66px + env(safe-area-inset-bottom)); }
+    }
+
+
   </style>
 </head>
 <body>
@@ -394,17 +536,16 @@
   <!-- Header Fixed -->
   <div class="fixed-header-wrap">
     <div class="chat-header">
-      <button type="button" class="header-profile-trigger" onclick="openProfileModal(true)">
+      <div class="header-profile-trigger">
         <div class="header-avatar-sm" id="headerAvatarBox"></div>
         <div class="header-info">
           <h1>💬 Ruang Chat</h1>
           <small id="activeUserLabel">Profil belum diatur</small>
         </div>
-      </button>
+      </div>
 
       <div class="header-actions">
         <span class="quota-badge">Maks 100</span>
-        <button type="button" class="profile-btn" onclick="openProfileModal(true)">Profil</button>
       </div>
     </div>
   </div>
@@ -413,6 +554,21 @@
   <div class="chat-box" id="chatBox">
     <div class="status-empty-box">Memuat percakapan...</div>
   </div>
+
+  <section class="status-view" id="statusView" hidden>
+    <div class="status-list" id="statusList"><div class="status-empty">Memuat status...</div></div>
+    <div class="status-intro">
+      <h2>🟠 Status Reels</h2>
+      <p>Status komunitas tampil untuk semua pengguna. Maksimal 50 status terbaru; status terlama akan tergeser otomatis.</p>
+      <button type="button" class="status-create-btn" onclick="openStatusComposer()">＋ Buat Status</button>
+    </div>
+  </section>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button type="button" class="nav-btn active" id="navChat" onclick="switchMainTab('chat')"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></button>
+    <button type="button" class="nav-btn" id="navStatus" onclick="switchMainTab('status')"><span class="nav-icon">🟠</span><span class="nav-label">Status</span></button>
+    <button type="button" class="nav-btn" id="navProfile" onclick="openProfileFromNav()"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></button>
+  </nav>
 
   <!-- Input & Tombol Fixed Agak Ke Atas (Tersembunyi Awalnya) -->
   <div class="floating-composer-wrap">
@@ -488,6 +644,39 @@
   </div>
 </div>
 
+<!-- Modal Buat Status -->
+<div class="modal-backdrop" id="statusComposerModal" onclick="if(event.target===this) closeStatusComposer()">
+  <div class="modal-card status-form">
+    <h3 style="font-size:1rem;font-weight:800;margin-bottom:10px;">🟠 Buat Status Reels</h3>
+    <textarea id="statusTextInput" maxlength="500" placeholder="Apa yang ingin dibagikan? (opsional jika ada media)"></textarea>
+    <label for="statusMediaInput" class="custom-file-btn">
+  📁 Pilih Foto / Video
+</label>
+<input type="file" id="statusMediaInput"
+       accept="image/*,video/*"
+       style="display:none;">
+    <div class="status-camera-actions">
+      <button type="button" class="btn-cancel" onclick="document.getElementById('statusCameraPhoto').click()">📷 Kamera Foto</button>
+      <button type="button" class="btn-cancel" onclick="document.getElementById('statusCameraVideo').click()">🎥 Rekam Video</button>
+    </div>
+    <input type="file" id="statusCameraPhoto" accept="image/*" capture="environment" style="display:none" onchange="useCameraFile(this)">
+    <input type="file" id="statusCameraVideo" accept="video/*" capture="environment" style="display:none" onchange="useCameraFile(this)">
+    <p class="status-form-note">Bisa teks, foto, atau video. Maksimal file 20 MB.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeStatusComposer()">Batal</button>
+      <button type="button" class="btn-save" id="publishStatusBtn" onclick="publishStatus()">Kirim Status</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Lihat Status -->
+<div class="modal-backdrop" id="statusViewerModal" onclick="if(event.target===this) closeStatusViewer()">
+  <div class="media-modal-card">
+    <div class="media-modal-header"><span id="statusViewerTitle">Status</span><button type="button" class="media-close-btn" onclick="closeStatusViewer()">✕ Tutup</button></div>
+    <div class="status-viewer-body" id="statusViewerBody"></div>
+  </div>
+</div>
+
 <!-- Modal Registrasi / Edit Profil Tanpa Email -->
 <div class="modal-backdrop" id="profileModal">
   <div class="modal-card">
@@ -523,8 +712,17 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxikejKH7nv0Un3JzyZRAiOjVFC7aCpsH66T-U-2fh72vCrEk0AkUlUkY6GlmGHWJYt3w/exec';
+
+  // Supabase Status WasLam (publishable key aman digunakan di sisi browser)
+  const SUPABASE_URL = 'https://wymsxdzbttigkghsntcy.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_I6HubiDgB7d3z5RRFb6Vug_vWglD_E_';
+  const STATUS_BUCKET = 'status-videos';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let cachedStatuses = [];
+  let activeMainTab = 'chat';
 
   const PRESET_AVATARS = [
     { id: 'fox', label: 'Cyber Fox', src: makeModernAvatar('#fffbeb', '#fde68a', '#ea580c', '🦊') },
@@ -646,6 +844,237 @@
     reader.readAsDataURL(file);
   }
 
+  function switchMainTab(tab) {
+    activeMainTab = tab;
+    const chatBox = document.getElementById('chatBox');
+    const statusView = document.getElementById('statusView');
+    const composer = document.querySelector('.floating-composer-wrap');
+    chatBox.hidden = tab !== 'chat';
+    statusView.hidden = tab !== 'status';
+    composer.classList.toggle('nav-hidden', tab !== 'chat');
+    document.body.classList.toggle('status-tab', tab === 'status');
+    document.getElementById('navChat').classList.toggle('active', tab === 'chat');
+    document.getElementById('navStatus').classList.toggle('active', tab === 'status');
+    document.getElementById('navProfile').classList.remove('active');
+    if (tab === 'status') loadStatuses();
+  }
+
+  function openProfileFromNav() {
+    activeMainTab = 'profile';
+    document.getElementById('navChat').classList.remove('active');
+    document.getElementById('navStatus').classList.remove('active');
+    document.getElementById('navProfile').classList.add('active');
+    openProfileModal(true);
+  }
+
+  function openStatusComposer() {
+    if (!userProfile?.name) {
+      showToast('Atur profil terlebih dahulu sebelum membuat status.', 'warning');
+      openProfileModal(false);
+      return;
+    }
+    document.getElementById('statusTextInput').value = '';
+    document.getElementById('statusMediaInput').value = '';
+    document.getElementById('statusComposerModal').classList.add('active');
+  }
+
+  function closeStatusComposer() {
+    document.getElementById('statusComposerModal').classList.remove('active');
+  }
+
+  async function publishStatus() {
+    if (!userProfile?.name) return;
+    const textValue = document.getElementById('statusTextInput').value.trim();
+    const fileInput = document.getElementById('statusMediaInput');
+    const file = fileInput.files?.[0] || null;
+    if (!textValue && !file) {
+      showToast('Tulis status atau pilih foto/video terlebih dahulu.', 'warning');
+      return;
+    }
+    if (file && file.size > 20 * 1024 * 1024) {
+      showToast('Ukuran foto/video maksimal 20 MB.', 'warning');
+      return;
+    }
+
+    const btn = document.getElementById('publishStatusBtn');
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+    let uploadedPath = null;
+    try {
+      let mediaType = null;
+      let mediaUrl = null;
+      if (file) {
+        mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+        const ext = (file.name.split('.').pop() || (mediaType === 'video' ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+        uploadedPath = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
+        const { error: uploadError } = await supabaseClient.storage.from(STATUS_BUCKET).upload(uploadedPath, file, {
+          contentType: file.type || undefined,
+          cacheControl: '3600',
+          upsert: false
+        });
+        if (uploadError) throw uploadError;
+        const { data: publicData } = supabaseClient.storage.from(STATUS_BUCKET).getPublicUrl(uploadedPath);
+        mediaUrl = publicData.publicUrl;
+      }
+
+      const { error: insertError } = await supabaseClient.from('chat_statuses').insert({
+        user_name: userProfile.name,
+        user_avatar: userProfile.avatarSrc || null,
+        status_text: textValue || null,
+        media_type: mediaType,
+        media_path: uploadedPath,
+        media_url: mediaUrl
+      });
+      if (insertError) {
+        if (uploadedPath) await supabaseClient.storage.from(STATUS_BUCKET).remove([uploadedPath]);
+        throw insertError;
+      }
+
+      // Kirim notifikasi status melalui Worker (Worker perlu mengenali type: 'status').
+      fetch('https://notif-chat-kal.otoy079.workers.dev/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'status',
+          nama: userProfile.name,
+          pesan: textValue,
+          mediaType: mediaType || ''
+        })
+      }).then(r => r.text()).then(t => console.log('Worker status response:', t))
+        .catch(err => console.error('Worker status notification error:', err));
+
+      closeStatusComposer();
+      showToast('Status berhasil dibagikan!', 'success');
+      await loadStatuses();
+    } catch (err) {
+      console.error('Gagal mengirim status:', err);
+      showToast('Gagal mengirim status: ' + (err.message || 'Periksa koneksi dan izin Supabase.'), 'error', 6000);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Kirim Status';
+    }
+  }
+
+  async function loadStatuses() {
+    const list = document.getElementById('statusList');
+    list.innerHTML = '<div class="status-empty">Memuat status...</div>';
+    try {
+      const { data, error } = await supabaseClient
+        .from('chat_statuses')
+        .select('id,user_name,user_avatar,status_text,media_type,media_url,created_at')
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .limit(50);
+      if (error) throw error;
+      cachedStatuses = data || [];
+      if (!cachedStatuses.length) {
+        list.innerHTML = '<div class="status-empty">Belum ada status. Jadilah yang pertama berbagi! 😊</div>';
+        return;
+      }
+      list.innerHTML = cachedStatuses.map((item, index) => {
+        const name = escapeHtml(item.user_name || 'Warga');
+        const avatar = item.user_avatar || getUserAvatarFallback(item.user_name);
+        const preview = item.status_text ? escapeHtml(item.status_text.slice(0, 100)) : (item.media_type === 'video' ? '🎬 Video' : item.media_type === 'image' ? '🖼️ Foto' : 'Status');
+        const time = escapeHtml(formatStatusTime(item.created_at));
+        let thumb = '';
+        if (item.media_type === 'image' && item.media_url) thumb = `<img class="status-thumb" src="${escapeAttr(item.media_url)}" alt="Foto status">`;
+        else if (item.media_type === 'video') thumb = '<div class="status-thumb" style="display:grid;place-items:center;font-size:1.3rem;">▶</div>';
+        return `<article class="status-item" onclick="openStatusViewer(${index})"><div class="status-avatar"><img src="${escapeAttr(avatar)}" alt=""></div><div class="status-info"><div class="status-name">${name}</div><div class="status-preview">${preview}</div></div>${thumb}<div class="status-time">${time}</div></article>`;
+      }).join('');
+    } catch (err) {
+      console.error('Gagal memuat status:', err);
+      list.innerHTML = `<div class="status-empty">Gagal memuat status.<br><small>${escapeHtml(err.message || 'Periksa koneksi Supabase')}</small><br><button class="retry-load-btn" onclick="loadStatuses()">Coba Lagi</button></div>`;
+    }
+  }
+
+  function formatStatusTime(raw) {
+    if (!raw) return '';
+    const d = new Date(raw);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleString('id-ID', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+  }
+
+  let activeStatusIndex = 0;
+
+  function openStatusViewer(index) {
+    if (!cachedStatuses.length) return;
+    activeStatusIndex = Math.max(0, Math.min(index, cachedStatuses.length - 1));
+    renderStatusViewer();
+    document.getElementById('statusViewerModal').classList.add('active');
+  }
+
+  function renderStatusViewer() {
+    const item = cachedStatuses[activeStatusIndex];
+    if (!item) return;
+    document.getElementById('statusViewerTitle').textContent = `Status • ${item.user_name || 'Warga'} (${activeStatusIndex + 1}/${cachedStatuses.length})`;
+    let media = '';
+    if (item.media_type === 'image' && item.media_url) media = `<img src="${escapeAttr(item.media_url)}" alt="Foto status">`;
+    else if (item.media_type === 'video' && item.media_url) media = `<video src="${escapeAttr(item.media_url)}" controls playsinline autoplay></video>`;
+    const body = `<div class="status-viewer-meta">${escapeHtml(formatStatusTime(item.created_at))}</div>${media}<div class="status-viewer-text">${escapeHtml(item.status_text || '')}</div><div class="status-viewer-controls"><button type="button" onclick="stepStatusViewer(1)" ${activeStatusIndex >= cachedStatuses.length - 1 ? 'disabled' : ''}>← Sebelumnya</button><button type="button" onclick="stepStatusViewer(-1)" ${activeStatusIndex <= 0 ? 'disabled' : ''}>Berikutnya →</button></div>`;
+    document.getElementById('statusViewerBody').innerHTML = body;
+  }
+
+  function stepStatusViewer(direction) {
+    const next = activeStatusIndex + direction;
+    if (next < 0 || next >= cachedStatuses.length) return;
+    const oldVideo = document.querySelector('#statusViewerBody video');
+    if (oldVideo) oldVideo.pause();
+    activeStatusIndex = next;
+    renderStatusViewer();
+  }
+
+  function closeStatusViewer() {
+    const oldVideo = document.querySelector('#statusViewerBody video');
+    if (oldVideo) oldVideo.pause();
+    document.getElementById('statusViewerModal').classList.remove('active');
+    document.getElementById('statusViewerBody').innerHTML = '';
+  }
+
+  function useCameraFile(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    document.getElementById('statusMediaInput').files = transfer.files;
+    showToast(file.type.startsWith('video/') ? 'Video kamera siap dikirim.' : 'Foto kamera siap dikirim.', 'success', 2200);
+  }
+
+  // Gestur geser untuk berpindah status dan tab utama.
+  (function enableSwipeNavigation() {
+    let startX = 0, startY = 0, startedAt = 0;
+    const viewer = document.getElementById('statusViewerBody');
+    viewer.addEventListener('touchstart', e => {
+      if (!e.touches.length) return;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; startedAt = Date.now();
+    }, { passive: true });
+    viewer.addEventListener('touchend', e => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) stepStatusViewer(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    const shell = document.querySelector('.chat-container');
+    shell.addEventListener('touchstart', e => {
+      if (document.getElementById('statusViewerModal').classList.contains('active')) return;
+      if (!e.touches.length) return;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; startedAt = Date.now();
+    }, { passive: true });
+    shell.addEventListener('touchend', e => {
+      if (document.getElementById('statusViewerModal').classList.contains('active')) return;
+      if (!e.changedTouches.length || Date.now() - startedAt > 700) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 85 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      const tabs = ['chat', 'status', 'profile'];
+      let current = activeMainTab;
+      const nextIndex = Math.max(0, Math.min(2, tabs.indexOf(current) + (dx < 0 ? 1 : -1)));
+      const nextTab = tabs[nextIndex];
+      if (nextTab === 'profile') openProfileFromNav();
+      else switchMainTab(nextTab);
+    }, { passive: true });
+  })();
+
   function updateHeaderProfile() {
     const label = document.getElementById('activeUserLabel');
     const avSrc = userProfile?.avatarSrc || PRESET_AVATARS[0].src;
@@ -687,6 +1116,9 @@
     userProfile = { name, status, avatarSrc: selectedAvatarSrc };
     localStorage.setItem('chat_user_profile_v3', JSON.stringify(userProfile));
     updateHeaderProfile();
+    document.getElementById('navProfile').classList.remove('active');
+    document.getElementById('navChat').classList.toggle('active', activeMainTab === 'chat');
+    document.getElementById('navStatus').classList.toggle('active', activeMainTab === 'status');
     closeProfileModal();
     showToast(`Halo ${name}! Profil siap digunakan.`, 'success');
     lastRenderedHash = '';
@@ -1032,7 +1464,7 @@
         }
 
         const replyHtml = m.replyPreview ? `<div class="reply-quote">↩ ${escapeHtml(m.replyPreview)}</div>` : '';
-        const safePesan = escapeHtml(m.pesan);
+        const safePesan = linkifyMessage(m.pesan);
         const safeNama = escapeHtml(cleanNama);
         const waktuCantik = formatWaktuDisplay(m.waktu);
         const checkMark = isMine ? `<span class="wa-check">✓✓</span>` : '';
@@ -1084,6 +1516,23 @@
     return PRESET_AVATARS[Math.abs(hash) % PRESET_AVATARS.length].src;
   }
 
+  // Ubah URL di pesan menjadi tautan yang bisa langsung diketuk.
+  // Teks tetap di-escape terlebih dahulu agar isi chat tidak bisa menyisipkan HTML.
+  function linkifyMessage(value) {
+    const escaped = escapeHtml(value || '');
+    return escaped.replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi, (match) => {
+      let url = match;
+      let tail = '';
+      while (/[.,!?;:)\]}]$/.test(url)) {
+        tail = url.slice(-1) + tail;
+        url = url.slice(0, -1);
+      }
+      if (!url) return match;
+      const href = /^https?:\/\//i.test(url) ? url : 'https://' + url;
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${url}</a>${tail}`;
+    });
+  }
+
   function escapeHtml(str) {
     if (!str) return '';
     return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -1095,6 +1544,7 @@
 
   updateHeaderProfile();
   setComposerVisibility(true);
+  switchMainTab('chat');
   if (!userProfile || !userProfile.name) {
     openProfileModal(false);
   }
