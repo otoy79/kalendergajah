@@ -72,17 +72,17 @@
             border-collapse: collapse;
             table-layout: fixed;
             background-color: #ffffff;
-            border: 1.5px solid #d97706;
+            border: 2.5px solid #d97706;
             box-shadow: 0 4px 14px rgba(217, 119, 6, 0.16);
         }
 
         table.cal-table th,
         table.cal-table td {
-            border: 1px solid #fcd34d;
+            border: 0.6px solid #fcd34d;
             text-align: center;
             vertical-align: middle;
             padding: 0;
-            font-size: 11px;
+            font-size: 12px;
             line-height: 1.05;
             overflow: hidden;
             white-space: nowrap;
@@ -117,7 +117,7 @@
         /* Header Baris 2: K4G3S  | SHIFT GROUP */
         tr.header-group th {
             background-color: #fed7aa;
-            color: #7c2d12;
+            color: #5c2d12;
             font-weight: 800;
             font-size: 9.5px;
             letter-spacing: 0.03em;
@@ -126,18 +126,18 @@
         }
         @media (min-width: 640px) {
             tr.header-group th {
-                font-size: 11px;
-                height: 23px;
+                font-size: 13px;
+                height: 20px;
             }
         }
 
         /* Header Baris 3: TG | HAR | A | B | C | D */
         tr.header-sub th {
-            background-color: #fef08a;
+            
             color: #713f12;
             font-weight: 800;
-            font-size: 10px;
-            height: 20px;
+            font-size: 12px;
+            height: 25px;
             border-bottom: 1px solid #d97706;
         }
         @media (min-width: 640px) {
@@ -146,6 +146,32 @@
                 height: 23px;
             }
         }
+  
+   td:nth-child(3) {
+  background: rgba(207, 250, 219, 0.30);}
+         td:nth-child(4) {
+  background: rgba(245, 240, 193, 0.29);}
+         td:nth-child(5) {
+  background: rgba(217, 230, 250, 0.29);}
+         td:nth-child(6) {
+  background: rgba(252, 212, 250, 0.29);}
+         td:nth-child(10) {
+  background: rgba(207, 250, 219, 0.30);}
+         td:nth-child(11) {
+  background: rgba(245, 240, 193, 0.29);}
+         td:nth-child(12) {
+  background: rgba(217, 230, 250, 0.29);}
+         td:nth-child(13) {
+  background: rgba(252, 212, 250, 0.35);}
+
+       table tr .A {
+  background: rgba(160, 250, 248, 0.59);}
+        table tr .B {
+  background: rgba(250, 241, 160, 0.59);}
+        table tr .C {
+  background: rgba(160, 179, 250, 0.59);}
+        table tr .D {
+  background: rgba(230, 160, 250, 0.59);}
 
         /* Kolom Pembatas Tengah (Kolom ke-7) */
         th.batas,
@@ -170,14 +196,15 @@
             font-weight: 700;
             background-color: #fffbeb;
             color: #451a03;
+            padding-left: 4px !important;
         }
         td.cell-har {
             text-align: left !important;
             padding-left: 4px !important;
-            font-weight: 600;
-            background-color: #fffbeb;
+            font-weight: 700;
+            background-color: #ffffff;
             color: #78350f;
-            font-size: 10px;
+            font-size: 12px;
         }
         @media (min-width: 640px) {
             td.cell-har {
@@ -217,7 +244,7 @@
             border: 1px solid #f59e0b;
             border-radius: 8px;
             padding: 5px 8px;
-            font-size: 10.5px;
+            font-size: 11.5px;
             line-height: 1.3;
             color: #78350f;
             max-height: 68px;
@@ -577,9 +604,9 @@
                                         <th colspan="2">K4G3S</th><th colspan="4">SHIFT GROUP</th>
                                     </tr>
                                     <tr class="header-sub">
-                                        <th>TG</th><th style="text-align:left; padding-left:4px;">HAR</th><th class="A">A</th><th class="B">B</th><th class="C">C</th><th class="D">D</th>
+                                        <th>TG</th><th style="text-align:left; padding-left:2px;">HAR</th><th class="A">A</th><th class="B">B</th><th class="C">C</th><th class="D">D</th>
                                         <th class="batas"></th>
-                                        <th>TG</th><th style="text-align:left; padding-left:4px;">HAR</th><th class="A">A</th><th class="B">B</th><th class="C">C</th><th class="D">D</th>
+                                        <th>TG</th><th style="text-align:left; padding-left:2px;">HAR</th><th class="A">A</th><th class="B">B</th><th class="C">C</th><th class="D">D</th>
                                     </tr>
                                 </thead>
                                 <tbody id="${slideIdx === 0 ? 'calendarBody' : 'calendarBody-' + slideIdx}">
