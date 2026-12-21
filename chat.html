@@ -216,7 +216,13 @@
       border-color: var(--primary); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
 
-   .custom-file-btn {
+    #pesanInput {
+      flex: 1 1 auto; min-width: 0; width: 100%;
+      height: 42px; min-height: 42px; max-height: 100px;
+      resize: vertical; line-height: 1.35;
+    }
+
+    .custom-file-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -234,12 +240,6 @@
 .custom-file-btn:active {
   transform: scale(.97);
 }
-
-    #pesanInput {
-      flex: 1 1 auto; min-width: 0; width: 100%;
-      height: 42px; min-height: 42px; max-height: 100px;
-      resize: vertical; line-height: 1.35;
-    }
 
     .icon-action-btn {
       width: 40px; height: 42px; border-radius: 12px;
@@ -414,7 +414,7 @@
       position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
       width: min(100%, 620px); z-index: 80;
       height: calc(66px + env(safe-area-inset-bottom));
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
       padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
       background: rgba(255,253,247,.97); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border); box-shadow: 0 -6px 22px rgba(69,26,3,.15);
@@ -556,7 +556,7 @@
   </div>
 
   <section class="status-view" id="statusView" hidden>
-    <div class="status-list" id="statusList"><div class="status-empty">Memuat status...</div></div>
+   <div class="status-list" id="statusList"><div class="status-empty">Memuat status...</div></div>
     <div class="status-intro">
       <h2>🟠 Status Reels</h2>
       <p>Status komunitas tampil untuk semua pengguna. Maksimal 50 status terbaru; status terlama akan tergeser otomatis.</p>
@@ -568,6 +568,7 @@
     <button type="button" class="nav-btn active" id="navChat" onclick="switchMainTab('chat')"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></button>
     <button type="button" class="nav-btn" id="navStatus" onclick="switchMainTab('status')"><span class="nav-icon">🟠</span><span class="nav-label">Status</span></button>
     <button type="button" class="nav-btn" id="navProfile" onclick="openProfileFromNav()"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></button>
+    <button type="button" class="nav-btn" id="navPrivacy" onclick="openPrivacyPage()"><span class="nav-icon">🛡️</span><span class="nav-label">Privasi</span></button>
   </nav>
 
   <!-- Input & Tombol Fixed Agak Ke Atas (Tersembunyi Awalnya) -->
@@ -842,6 +843,10 @@
       showToast('Foto avatar berhasil dipilih.', 'success', 2000);
     };
     reader.readAsDataURL(file);
+  }
+
+  function openPrivacyPage() {
+    window.location.href = 'privasichat.html';
   }
 
   function switchMainTab(tab) {
