@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T06:04:41.075Z",
+  "updatedAt": "2026-12-21T19:30:40.631Z",
   "totalBaris": 517,
   "data": [
     {
@@ -31,8 +31,8 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
-        "bold": false
+        "color": "#FF0000",
+        "bold": true
       },
       "keterangan": {
         "val": "",
@@ -70,8 +70,8 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
-        "bold": false
+        "color": "#FF0000",
+        "bold": true
       },
       "keterangan": {
         "val": "",
@@ -103,8 +103,8 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
-        "bold": false
+        "color": "#FF0000",
+        "bold": true
       },
       "D": {
         "val": "2",
@@ -136,7 +136,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -175,7 +175,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -208,7 +208,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -247,7 +247,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -304,7 +304,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -337,7 +337,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -376,7 +376,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -409,7 +409,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -448,7 +448,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -481,7 +481,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -538,7 +538,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -577,7 +577,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -610,7 +610,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -649,7 +649,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -682,7 +682,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -715,7 +715,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -754,7 +754,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -811,7 +811,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -850,7 +850,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -883,7 +883,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -916,7 +916,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -955,7 +955,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -988,7 +988,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -1027,7 +1027,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -1084,7 +1084,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -1117,7 +1117,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -1156,7 +1156,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -1189,7 +1189,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -1228,7 +1228,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -1261,7 +1261,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -1318,7 +1318,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -1357,7 +1357,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -1390,7 +1390,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -1429,7 +1429,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -1462,7 +1462,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -1495,7 +1495,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -1534,7 +1534,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -1591,7 +1591,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -1630,7 +1630,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -1663,7 +1663,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -1696,7 +1696,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -1735,7 +1735,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -1768,7 +1768,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -1807,7 +1807,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -1864,7 +1864,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -1897,7 +1897,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -1936,7 +1936,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -1969,7 +1969,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -2008,7 +2008,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -2041,7 +2041,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -2098,7 +2098,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2137,7 +2137,7 @@
       "D": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2170,7 +2170,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -2209,7 +2209,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -2242,7 +2242,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -2275,7 +2275,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -2314,7 +2314,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -2353,25 +2353,25 @@
       "A": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2392,25 +2392,25 @@
       "A": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2449,7 +2449,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2488,7 +2488,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2521,7 +2521,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -2554,7 +2554,7 @@
       "B": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -2593,7 +2593,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -2626,7 +2626,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -2665,7 +2665,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -2722,7 +2722,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2755,7 +2755,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -2794,7 +2794,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -2827,7 +2827,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -2866,7 +2866,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -2899,7 +2899,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -2956,7 +2956,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -2995,7 +2995,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -3028,7 +3028,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -3067,7 +3067,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -3100,7 +3100,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -3133,7 +3133,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -3172,7 +3172,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -3229,7 +3229,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -3268,7 +3268,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -3301,7 +3301,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -3334,7 +3334,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -3373,7 +3373,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -3406,7 +3406,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -3445,7 +3445,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -3502,7 +3502,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -3535,7 +3535,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -3574,7 +3574,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -3607,7 +3607,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -3646,7 +3646,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -3679,7 +3679,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -3736,7 +3736,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -3775,7 +3775,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -3808,7 +3808,7 @@
       "C": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -3847,7 +3847,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -3880,7 +3880,7 @@
       "B": {
         "val": "O",
         "bg": "#D9EAD3",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -3913,7 +3913,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -3952,7 +3952,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -4009,7 +4009,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -4048,7 +4048,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -4081,7 +4081,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -4114,7 +4114,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -4153,7 +4153,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -4186,7 +4186,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -4225,7 +4225,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -4282,7 +4282,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -4315,7 +4315,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -4354,7 +4354,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -4387,7 +4387,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -4426,7 +4426,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -4459,7 +4459,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -4516,7 +4516,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -4555,7 +4555,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -4588,7 +4588,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -4627,7 +4627,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -4660,7 +4660,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -4693,7 +4693,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -4732,7 +4732,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -4789,7 +4789,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -4828,7 +4828,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -4861,7 +4861,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -4894,7 +4894,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -4933,7 +4933,7 @@
       "B": {
         "val": "O",
         "bg": "#FFF2CC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -4966,7 +4966,7 @@
       "A": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -5005,7 +5005,7 @@
       "A": {
         "val": "O",
         "bg": "#FFF2CC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -5044,25 +5044,25 @@
       "A": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5083,25 +5083,25 @@
       "A": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5140,7 +5140,7 @@
       "D": {
         "val": "O",
         "bg": "#FFF2CC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5173,7 +5173,7 @@
       "C": {
         "val": "O",
         "bg": "#FFF2CC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -5212,7 +5212,7 @@
       "C": {
         "val": "O",
         "bg": "#FFF2CC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -5245,7 +5245,7 @@
       "B": {
         "val": "O",
         "bg": "#FFF2CC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -5284,7 +5284,7 @@
       "B": {
         "val": "O",
         "bg": "#FFF2CC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -5317,7 +5317,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -5374,7 +5374,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5413,7 +5413,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5446,7 +5446,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -5485,7 +5485,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -5518,7 +5518,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -5551,7 +5551,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -5590,7 +5590,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -5647,7 +5647,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5686,7 +5686,7 @@
       "D": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5719,7 +5719,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -5752,7 +5752,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -5791,7 +5791,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -5824,7 +5824,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -5863,7 +5863,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -5920,7 +5920,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -5953,7 +5953,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -5992,7 +5992,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -6025,7 +6025,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -6064,7 +6064,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -6097,7 +6097,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -6154,7 +6154,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -6193,7 +6193,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -6226,7 +6226,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -6265,7 +6265,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -6298,7 +6298,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -6331,7 +6331,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -6370,7 +6370,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -6427,7 +6427,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -6466,7 +6466,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -6499,7 +6499,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -6532,7 +6532,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -6571,7 +6571,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -6604,7 +6604,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -6643,7 +6643,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -6700,7 +6700,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -6733,7 +6733,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -6772,7 +6772,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -6805,7 +6805,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -6844,7 +6844,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -6877,7 +6877,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -6934,7 +6934,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -6973,7 +6973,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -7006,7 +7006,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -7045,7 +7045,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -7078,7 +7078,7 @@
       "B": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -7111,7 +7111,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -7150,7 +7150,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -7207,7 +7207,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -7246,7 +7246,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -7279,7 +7279,7 @@
       "C": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -7312,7 +7312,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -7351,7 +7351,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -7384,7 +7384,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -7423,7 +7423,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -7480,7 +7480,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -7513,7 +7513,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -7552,7 +7552,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -7585,7 +7585,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -7624,7 +7624,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -7657,7 +7657,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -7696,25 +7696,25 @@
       "A": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
         "val": "X",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -7753,7 +7753,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -7792,7 +7792,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -7825,7 +7825,7 @@
       "C": {
         "val": "O",
         "bg": "#F4CCCC",
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -7864,7 +7864,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -7897,7 +7897,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -7930,7 +7930,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -7969,7 +7969,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -8026,7 +8026,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -8065,7 +8065,7 @@
       "D": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "keterangan": {
@@ -8098,7 +8098,7 @@
       "C": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "D": {
@@ -8131,7 +8131,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -8170,7 +8170,7 @@
       "B": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "C": {
@@ -8203,7 +8203,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
@@ -8242,7 +8242,7 @@
       "A": {
         "val": "O",
         "bg": null,
-        "color": null,
+        "color": "#FF0000",
         "bold": false
       },
       "B": {
