@@ -487,43 +487,306 @@
     .status-form input[type=file] { width: 100%; margin-top: 8px; font-size: .78rem; }
     .status-form-note { font-size: .72rem; color: #92400e; margin-top: 6px; }
 
-    /* Penampil status layar penuh dengan navigasi geser */
-    #statusViewerModal { padding: 0; background: rgba(12,7,2,.96); z-index: 120; }
-    #statusViewerModal.active { display: flex; }
-    #statusViewerModal .media-modal-card {
-      width: 100%; height: 100%; max-width: 620px; max-height: 100%;
-      border: 0; border-radius: 0; background: #170d05; box-shadow: none;
-    }
-    #statusViewerModal .media-modal-header {
-      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
-      background: linear-gradient(135deg,#f59e0b,#ea580c); min-height: 58px;
-    }
-    #statusViewerModal .media-close-btn {
-      background: #fff7df; color: #9a3412; border: 1px solid #fed7aa;
-      border-radius: 999px; padding: 8px 15px; font-size: .82rem;
-    }
-    .status-viewer-body {
-      flex: 1; min-height: 0; max-height: none; overflow: hidden; position: relative;
-      padding: 14px 12px calc(18px + env(safe-area-inset-bottom)); color: white;
-      background: radial-gradient(circle at top,#3b210d,#120a04 70%);
-      display: flex; flex-direction: column; justify-content: center; touch-action: pan-y;
-    }
-    .status-viewer-body img, .status-viewer-body video {
-      display:block; width:100%; max-width:100%; max-height:70vh; object-fit:contain;
-      margin:0 auto 12px; border-radius:10px;
-    }
-    .status-viewer-text { color: #fff7d6; white-space: pre-wrap; overflow-wrap:anywhere; line-height:1.55; font-size:1.05rem; text-align:center; }
-    .status-viewer-meta { color:#fcd34d; font-size:.78rem; margin-bottom:12px; text-align:center; }
-    .status-viewer-controls { display:flex; justify-content:space-between; gap:12px; margin-top:16px; }
-    .status-viewer-controls button {
-      border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.12); color:#fff;
-      border-radius:999px; padding:9px 16px; font-weight:700;
-    }
-    body.status-tab .floating-composer-wrap { display:none; }
-    @media (max-height: 560px) {
-      .bottom-nav { height: calc(58px + env(safe-area-inset-bottom)); }
-      .floating-composer-wrap { bottom: calc(66px + env(safe-area-inset-bottom)); }
-    }
+
+/* =================================
+   STATUS VIEWER - FULL SCREEN
+================================= */
+
+#statusViewerModal {
+  padding: 0;
+  background: rgba(0,0,0,.96);
+  z-index: 120;
+}
+
+#statusViewerModal.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* KERANGKA UTAMA */
+#statusViewerModal .media-modal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  max-width: 620px;
+  max-height: 100%;
+
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+
+  background: #080604;
+  box-shadow: none;
+}
+
+/* HEADER TRANSPARAN */
+#statusViewerModal .media-modal-header {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 58px;
+  padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+
+  background: rgba(20,12,5,.48);
+  color: #fff;
+
+  border: 0;
+  box-sizing: border-box;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* JUDUL HEADER */
+#statusViewerModal .media-modal-header * {
+  color: #fff;
+}
+
+/* TOMBOL TUTUP */
+#statusViewerModal .media-close-btn {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: .82rem;
+}
+
+/* AREA KONTEN */
+#statusViewerBody,
+.status-viewer-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  color: #fff;
+  background: #080604;
+
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* TANGGAL STATUS */
+.status-viewer-meta {
+  position: relative;
+  z-index: 3;
+
+  flex-shrink: 0;
+  width: 100%;
+  text-align: center;
+
+  color: #ffe4a3;
+  font-size: .78rem;
+  margin-bottom: 14px;
+  padding: 5px 10px;
+
+  box-sizing: border-box;
+}
+
+/* FOTO */
+#statusViewerBody img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 76vh;
+
+  object-fit: contain;
+  flex-shrink: 1;
+
+  margin: auto;
+  border-radius: 0;
+}
+
+/* VIDEO FULL AREA */
+#statusViewerBody video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  flex: 1 1 auto;
+
+  margin: 0;
+  padding: 0;
+
+  border-radius: 0;
+  background: #000;
+}
+
+/* TULISAN STATUS */
+.status-viewer-text {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100%;
+  margin: auto 0;
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  color: #fff7d6;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  text-align: center;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* VIDEO + TULISAN
+   Tulisan tampil di atas bagian bawah video */
+#statusViewerBody:has(video) {
+  overflow: hidden;
+  padding: 0;
+}
+
+#statusViewerBody:has(video) .status-viewer-meta {
+  position: absolute;
+  top: 10px;
+  left: 0;
+
+  width: 100%;
+  margin: 0;
+
+  color: white;
+  text-shadow: 0 2px 5px #000;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.45),
+    transparent
+  );
+}
+
+#statusViewerBody:has(video) video {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  max-height: none;
+
+  object-fit: contain;
+}
+
+#statusViewerBody:has(video) .status-viewer-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  min-height: auto;
+  margin: 0;
+
+  padding: 35px 18px 24px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0,0,0,.75)
+  );
+
+  color: white;
+  text-shadow: 0 2px 5px #000;
+}
+
+/* TOMBOL NAVIGASI BAWAH */
+#statusViewerControls,
+.status-viewer-controls {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  flex-shrink: 0;
+
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  margin: 0;
+
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+
+  box-sizing: border-box;
+
+  background: rgba(20,12,5,.65);
+  border-top: 1px solid rgba(255,255,255,.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* TOMBOL */
+#statusViewerControls button,
+.status-viewer-controls button {
+  flex: 1;
+  min-height: 46px;
+
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+
+  background: rgba(255,255,255,.15);
+  color: white;
+
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+#statusViewerControls button:disabled,
+.status-viewer-controls button:disabled {
+  opacity: .35;
+}
+
+/* SEMBUNYIKAN COMPOSER */
+body.status-tab .floating-composer-wrap {
+  display: none;
+}
+
+/* LAYAR PENDEK */
+@media (max-height: 560px) {
+  #statusViewerModal .media-modal-header {
+    min-height: 48px;
+  }
+
+  #statusViewerBody img {
+    max-height: 65vh;
+  }
+
+  .status-viewer-text {
+    font-size: 1rem;
+  }
+}
 
 
   </style>
@@ -715,7 +978,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxikejKH7nv0Un3JzyZRAiOjVFC7aCpsH66T-U-2fh72vCrEk0AkUlUkY6GlmGHWJYt3w/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzneqZ3W6KqcrhUe-C1Sdlmm64UQmDG36rBz3z5LE3geVuChAv8yJTzBIkODD42lKrPfw/exec';
 
   // Supabase Status WasLam (publishable key aman digunakan di sisi browser)
   const SUPABASE_URL = 'https://wymsxdzbttigkghsntcy.supabase.co';
@@ -1008,16 +1271,63 @@
     document.getElementById('statusViewerModal').classList.add('active');
   }
 
-  function renderStatusViewer() {
-    const item = cachedStatuses[activeStatusIndex];
-    if (!item) return;
-    document.getElementById('statusViewerTitle').textContent = `Status • ${item.user_name || 'Warga'} (${activeStatusIndex + 1}/${cachedStatuses.length})`;
-    let media = '';
-    if (item.media_type === 'image' && item.media_url) media = `<img src="${escapeAttr(item.media_url)}" alt="Foto status">`;
-    else if (item.media_type === 'video' && item.media_url) media = `<video src="${escapeAttr(item.media_url)}" controls playsinline autoplay></video>`;
-    const body = `<div class="status-viewer-meta">${escapeHtml(formatStatusTime(item.created_at))}</div>${media}<div class="status-viewer-text">${escapeHtml(item.status_text || '')}</div><div class="status-viewer-controls"><button type="button" onclick="stepStatusViewer(1)" ${activeStatusIndex >= cachedStatuses.length - 1 ? 'disabled' : ''}>← Sebelumnya</button><button type="button" onclick="stepStatusViewer(-1)" ${activeStatusIndex <= 0 ? 'disabled' : ''}>Berikutnya →</button></div>`;
-    document.getElementById('statusViewerBody').innerHTML = body;
+  
+function renderStatusViewer() {
+  const item = cachedStatuses[activeStatusIndex];
+  if (!item) return;
+
+  document.getElementById('statusViewerTitle').textContent =
+    `Status • ${item.user_name || 'Warga'} (${activeStatusIndex + 1}/${cachedStatuses.length})`;
+
+  let media = '';
+
+  if (item.media_type === 'image' && item.media_url) {
+    media = `<img src="${escapeAttr(item.media_url)}" alt="Foto status">`;
+  } else if (item.media_type === 'video' && item.media_url) {
+    media = `<video src="${escapeAttr(item.media_url)}" controls playsinline autoplay></video>`;
   }
+
+  const body = `
+    <div class="status-viewer-meta">
+      ${escapeHtml(formatStatusTime(item.created_at))}
+    </div>
+
+    ${media}
+
+    <div class="status-viewer-text">
+      ${escapeHtml(item.status_text || '')}
+    </div>
+  `;
+
+  document.getElementById('statusViewerBody').innerHTML = body;
+
+  // Tombol navigasi dipindahkan ke luar area konten
+  let controls = document.getElementById('statusViewerControls');
+
+  if (!controls) {
+    controls = document.createElement('div');
+    controls.id = 'statusViewerControls';
+    controls.className = 'status-viewer-controls';
+
+    document.getElementById('statusViewerBody')
+      .parentElement.appendChild(controls);
+  }
+
+  controls.innerHTML = `
+    <button type="button"
+      onclick="stepStatusViewer(1)"
+      ${activeStatusIndex >= cachedStatuses.length - 1 ? 'disabled' : ''}>
+      ← Sebelumnya
+    </button>
+
+    <button type="button"
+      onclick="stepStatusViewer(-1)"
+      ${activeStatusIndex <= 0 ? 'disabled' : ''}>
+      Berikutnya →
+    </button>
+  `;
+}
+
 
   function stepStatusViewer(direction) {
     const next = activeStatusIndex + direction;
@@ -1230,20 +1540,59 @@
     document.getElementById('sendBtn').title = 'Kirim Pesan';
   }
 
-  function openMediaModalById(id) {
-    const msg = latestMessages.find(m => String(m.id) === String(id));
-    if (!msg || !msg.mediaUrl) return;
+  
+function openMediaModalById(id) {
+  const msg = latestMessages.find(m => String(m.id) === String(id));
+  if (!msg || !msg.mediaUrl) return;
 
-    const sender = msg.nama || 'User';
-    if (msg.mediaType === 'video') {
-      document.getElementById('mediaModalTitle').textContent = `🎬 Video dari ${sender}`;
-      document.getElementById('mediaModalBody').innerHTML = `<iframe src="${escapeAttr(msg.mediaUrl)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-    } else {
-      document.getElementById('mediaModalTitle').textContent = `🖼️ Gambar dari ${sender}`;
-      document.getElementById('mediaModalBody').innerHTML = `<img src="${escapeAttr(msg.mediaUrl)}" alt="Gambar dari ${escapeAttr(sender)}">`;
-    }
-    document.getElementById('mediaModal').classList.add('active');
+  const sender = msg.nama || 'User';
+  const modalTitle = document.getElementById('mediaModalTitle');
+  const modalBody = document.getElementById('mediaModalBody');
+
+  // VIDEO
+  if (msg.mediaType === 'video') {
+    modalTitle.textContent = `🎬 Video dari ${sender}`;
+
+    modalBody.innerHTML = `
+      <video
+        src="${escapeAttr(msg.mediaUrl)}"
+        controls
+        playsinline
+        preload="metadata"
+        style="
+          width:100%;
+          max-height:76vh;
+          background:#000;
+          border-radius:12px;
+          display:block;
+        "
+      >
+        Browser tidak mendukung pemutar video.
+      </video>
+    `;
+
+  } else {
+    // GAMBAR
+    modalTitle.textContent = `🖼️ Gambar dari ${sender}`;
+
+    modalBody.innerHTML = `
+      <img
+        src="${escapeAttr(msg.mediaUrl)}"
+        alt="Gambar dari ${escapeAttr(sender)}"
+        style="
+          width:100%;
+          max-height:76vh;
+          object-fit:contain;
+          border-radius:12px;
+          display:block;
+        "
+      >
+    `;
   }
+
+  document.getElementById('mediaModal').classList.add('active');
+}
+
 
   function closeMediaModal() {
     document.getElementById('mediaModal').classList.remove('active');
@@ -1318,51 +1667,20 @@
     });
   }
 
-  async function sendMessage() {
-    if (!userProfile || !userProfile.name) {
-      showToast('Silakan lengkapi profil nama dulu sebelum mengirim chat.', 'warning');
-      openProfileModal(false);
-      return;
-    }
+  
+async function sendMessage() {
+  if (!userProfile || !userProfile.name) {
+    showToast('Silakan lengkapi profil nama dulu sebelum mengirim chat.', 'warning');
+    openProfileModal(false);
+    return;
+  }
 
-    const pesan = document.getElementById('pesanInput').value.trim();
+  const pesan = document.getElementById('pesanInput').value.trim();
 
-    if (editingMessage) {
-      if (!pesan) {
-        showToast('Teks pesan hasil edit tidak boleh kosong.', 'warning');
-        return;
-      }
-      const btn = document.getElementById('sendBtn');
-      btn.disabled = true;
-
-      try {
-        const resp = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'edit',
-            id: editingMessage.id,
-            nama: userProfile.name,
-            pesan: pesan
-          })
-        });
-        const resJson = await resp.json();
-        if (resJson.status !== 'success') throw new Error(resJson.message || 'Gagal edit');
-
-        document.getElementById('pesanInput').value = '';
-        cancelEdit();
-        lastRenderedHash = '';
-        showToast('Pesan diperbarui.', 'success', 2000);
-        await loadMessages(false);
-      } catch (err) {
-        showToast('Gagal menyimpan perubahan pesan.', 'error', 4000);
-      } finally {
-        btn.disabled = false;
-      }
-      return;
-    }
-
-    if (!pesan && !selectedFile) {
-      showToast('Ketik pesan atau pilih gambar/video terlebih dahulu.', 'warning', 2500);
+  // EDIT PESAN
+  if (editingMessage) {
+    if (!pesan) {
+      showToast('Teks pesan hasil edit tidak boleh kosong.', 'warning');
       return;
     }
 
@@ -1370,58 +1688,176 @@
     btn.disabled = true;
 
     try {
-      const payload = {
-        action: 'send',
-        nama: userProfile.name,
-        pesan: pesan,
-        replyToId: currentReply ? currentReply.id : '',
-        replyPreview: currentReply ? currentReply.preview : ''
-      };
-
-      if (selectedFile) {
-        payload.fileData = await toBase64(selectedFile);
-        payload.fileName = selectedFile.name;
-        payload.mimeType = selectedFile.type;
-      }
-
       const resp = await fetch(SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          action: 'edit',
+          id: editingMessage.id,
+          nama: userProfile.name,
+          pesan: pesan
+        })
       });
 
-      if (!resp.ok) throw new Error('HTTP error');
-    fetch('https://notif-chat-kal.otoy079.workers.dev/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nama: userProfile.name,
-          pesan: pesan,
-          mediaType: selectedFile ? (selectedFile.type.startsWith('video/') ? 'video' : 'image') : ''
-        })
-      })
-      .then(async r => {
-        const txt = await r.text();
-        console.log('Worker response:', r.status, txt);
-        if (!r.ok) {
-          showToast('Notif gagal: ' + txt.slice(0, 80), 'error', 6000);
-        }
-      })
-      .catch(err => {
-        console.error('Worker fetch error:', err);
-        showToast('Error Worker: ' + err.message, 'error', 6000);
-      });
+      const resJson = await resp.json();
+      if (resJson.status !== 'success') {
+        throw new Error(resJson.message || 'Gagal edit');
+      }
+
       document.getElementById('pesanInput').value = '';
-      cancelReply();
-      cancelFile();
+      cancelEdit();
       lastRenderedHash = '';
-      showToast('Pesan terkirim.', 'success', 2000);
-      await loadMessages(true);
+      showToast('Pesan diperbarui.', 'success', 2000);
+      await loadMessages(false);
+
     } catch (err) {
-      showToast('Gagal mengirim pesan. Cek koneksi atau URL Web App.', 'error', 4500);
+      console.error('Edit error:', err);
+      showToast('Gagal menyimpan perubahan pesan.', 'error', 4000);
     } finally {
       btn.disabled = false;
     }
+
+    return;
   }
+
+  if (!pesan && !selectedFile) {
+    showToast('Ketik pesan atau pilih gambar/video terlebih dahulu.', 'warning', 2500);
+    return;
+  }
+
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+
+  try {
+    const payload = {
+      action: 'send',
+      nama: userProfile.name,
+      pesan: pesan,
+      replyToId: currentReply ? currentReply.id : '',
+      replyPreview: currentReply ? currentReply.preview : ''
+    };
+
+    let mediaType = '';
+
+    // UPLOAD MEDIA
+    if (selectedFile) {
+      if (selectedFile.type.startsWith('video/')) {
+        // VIDEO LANGSUNG KE SUPABASE
+        mediaType = 'video';
+
+        if (!supabaseClient) {
+          throw new Error('Koneksi Supabase belum tersedia.');
+        }
+
+        const maxSize = 10 * 1024 * 1024;
+
+        if (selectedFile.size > maxSize) {
+          throw new Error('Ukuran video maksimal 10 MB.');
+        }
+
+        const ext = (
+          selectedFile.name.split('.').pop() || 'mp4'
+        ).toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
+
+        const uniqueName =
+          Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+
+        const mediaPath = 'chat/' + uniqueName + '.' + ext;
+
+        showToast('Mengunggah video ke Supabase...', 'info', 3000);
+
+        const { data: uploadData, error: uploadError } =
+          await supabaseClient.storage
+            .from('chat-videos')
+            .upload(mediaPath, selectedFile, {
+              contentType: selectedFile.type,
+              upsert: false
+            });
+
+        if (uploadError) {
+          throw new Error('Upload video gagal: ' + uploadError.message);
+        }
+
+        const { data: publicData } = supabaseClient.storage
+          .from('chat-videos')
+          .getPublicUrl(mediaPath);
+
+        if (!publicData || !publicData.publicUrl) {
+          throw new Error('URL video Supabase tidak ditemukan.');
+        }
+
+        payload.mediaProvider = 'supabase';
+        payload.mediaType = 'video';
+        payload.mediaPath = uploadData.path;
+        payload.mediaUrl = publicData.publicUrl;
+
+      } else if (selectedFile.type.startsWith('image/')) {
+        // FOTO TETAP KE GOOGLE DRIVE
+        mediaType = 'image';
+
+        payload.fileData = await toBase64(selectedFile);
+        payload.fileName = selectedFile.name;
+        payload.mimeType = selectedFile.type;
+
+      } else {
+        throw new Error('Format file tidak didukung.');
+      }
+    }
+
+    // KIRIM DATA PESAN KE GOOGLE APPS SCRIPT
+    const resp = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+
+    if (!resp.ok) {
+      throw new Error('HTTP error: ' + resp.status);
+    }
+
+    const resJson = await resp.json();
+
+    if (resJson.status !== 'success') {
+      throw new Error(resJson.message || 'Gagal menyimpan pesan.');
+    }
+
+    // NOTIFIKASI WORKER TETAP DIPERTAHANKAN
+    fetch('https://notif-chat-kal.otoy079.workers.dev/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nama: userProfile.name,
+        pesan: pesan,
+        mediaType: mediaType
+      })
+    })
+    .then(async r => {
+      const txt = await r.text();
+      console.log('Worker response:', r.status, txt);
+
+      if (!r.ok) {
+        showToast('Notif gagal: ' + txt.slice(0, 80), 'error', 6000);
+      }
+    })
+    .catch(err => {
+      console.error('Worker fetch error:', err);
+      showToast('Error Worker: ' + err.message, 'error', 6000);
+    });
+
+    document.getElementById('pesanInput').value = '';
+    cancelReply();
+    cancelFile();
+    lastRenderedHash = '';
+
+    showToast('Pesan terkirim.', 'success', 2000);
+    await loadMessages(true);
+
+  } catch (err) {
+    console.error('Send message error:', err);
+    showToast('Gagal mengirim: ' + err.message, 'error', 6000);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 
   async function loadMessages(forceScroll = false) {
     const chatBox = document.getElementById('chatBox');
