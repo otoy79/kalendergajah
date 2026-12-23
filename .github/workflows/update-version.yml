@@ -1,0 +1,62 @@
+
+name: Otomatis Update Versi Kalender Gajah
+
+on:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  update-version:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil file repository
+        uses: actions/checkout@v4
+
+      - name: Naikkan nomor versi
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+
+          const file = "version.json";
+
+          let data = {
+            version: "1.0.0",
+            message: "Pembaruan Kalender Gajah tersedia!"
+          };
+
+          if (fs.existsSync(file)) {
+            try {
+              data = JSON.parse(fs.readFileSync(file, "utf8"));
+            } catch (e) {
+              console.log("Menggunakan versi awal.");
+            }
+          }
+
+          const parts = String(data.version || "1.0.0")
+            .split(".").map(Number);
+
+          while (parts.length < 3) parts.push(0);
+
+          parts[2] = (parts[2] || 0) + 1;
+
+          data.version = parts.join(".");
+          data.message = "Pembaruan Kalender Gajah tersedia!";
+
+          fs.writeFileSync(
+            file,
+            JSON.stringify(data, null, 2) + "\n"
+          );
+
+          console.log("Versi baru:", data.version);
+          NODE
+
+      - name: Simpan perubahan versi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git commit -m "Otomatis memperbarui versi aplikasi" || exit 0
+          git push
