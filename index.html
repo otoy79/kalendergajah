@@ -901,7 +901,7 @@
             console.warn("GPS gagal/ditolak, mencoba fallback localStorage...");
             loadFallbackLocation();
           },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+          { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 }
         );
       } else {
         loadFallbackLocation();
@@ -953,10 +953,6 @@
       document.getElementById('isya').innerText = timings.Isha.split(' ')[0];
 
       highlightCurrentPrayer(new Date(), timings);
-
-if (window.KG_syncAdzanAlarms) {
-  window.KG_syncAdzanAlarms();
-      }
     }
 
     // Muat jadwal sholat hari ini dari localStorage (untuk mode offline)
@@ -1009,6 +1005,27 @@ if (window.KG_syncAdzanAlarms) {
             localStorage.setItem('prayer_last_timings', JSON.stringify(timings));
 
             renderPrayerTimings(timings);
+
+// Sinkronisasi alarm hanya jika bulan atau lokasi berubah
+const alarmSyncKey = [
+  year,
+  month,
+  Number(lat).toFixed(2),
+  Number(lon).toFixed(2),
+  Intl.DateTimeFormat().resolvedOptions().timeZone
+].join("|");
+
+if (
+  localStorage.getItem("kg_adzan_last_sync_key") !== alarmSyncKey &&
+  window.KG_syncAdzanAlarms
+) {
+  window.KG_syncAdzanAlarms();
+
+  localStorage.setItem(
+    "kg_adzan_last_sync_key",
+    alarmSyncKey
+  );
+}
           }
         })
         .catch(err => {
