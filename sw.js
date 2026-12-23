@@ -100,6 +100,9 @@ self.addEventListener("fetch", event => {
     url.origin !== self.location.origin ||
     !url.pathname.startsWith(scopePath)
   ) return;
+  
+  // Jangan simpan file pemeriksaan versi ke cache
+if (url.pathname.endsWith("/version.json")) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
