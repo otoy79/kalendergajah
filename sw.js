@@ -3,7 +3,7 @@
 // KALENDER GAJAH - SERVICE WORKER OFFLINE
 // ==========================================
 
-const CACHE_NAME = "kalendergajah-v4";
+const CACHE_NAME = "kalendergajah-v5";
 
 const BASE_URL = self.registration.scope;
 
@@ -12,11 +12,35 @@ const INDEX_URL = new URL("index.html", BASE_URL).href;
 const OFFLINE_URL = new URL("offline.html", BASE_URL).href;
 
 // FILE PENTING YANG DISIMPAN SEJAK AWAL
+
 const PRECACHE_URLS = [
   HOME_URL,
   INDEX_URL,
-  OFFLINE_URL
+  OFFLINE_URL,
+
+  // KALENDER
+  new URL("Kal-Nas/kal-sheet.html", BASE_URL).href,
+  new URL("my-kal.html", BASE_URL).href,
+
+  // MENU UTAMA
+  new URL("pkb/2023/pkb23-24.html", BASE_URL).href,
+  new URL("webapp/scan/qr.html", BASE_URL).href,
+  new URL("sheet-studio.html", BASE_URL).href,
+  new URL("chat.html", BASE_URL).href,
+
+  // MENU ISLAMIC
+  new URL("quran/index.html", BASE_URL).href,
+  new URL("waslamreel.html", BASE_URL).href,
+  new URL("webapp/murothal/murothal.html", BASE_URL).href,
+  new URL("webapp/asmaul/index.html", BASE_URL).href,
+  new URL("webapp/sholawat/indexarab.html", BASE_URL).href,
+  new URL("webapp/msc/religi.html", BASE_URL).href,
+
+  // MENU BOTTOM NAVIGATION
+  new URL("webapp/scan/scanner.html", BASE_URL).href,
+  new URL("webapp/css/saran.html", BASE_URL).href
 ];
+
 
 // ==========================================
 // INSTALL
