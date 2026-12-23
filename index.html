@@ -1398,6 +1398,41 @@ document.addEventListener('click', function (e) {
 
    const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
 
+    
+// ==========================================
+// AKTIFKAN SERVICE WORKER KALENDER GAJAH
+// ==========================================
+(function () {
+  if ("serviceWorker" in navigator) {
+
+    function aktifkanSW() {
+      navigator.serviceWorker.register("./sw.js")
+        .then(registration => {
+          console.log(
+            "Kalender Gajah Offline Aktif:",
+            registration.scope
+          );
+        })
+        .catch(error => {
+          console.warn(
+            "Service Worker gagal diaktifkan:",
+            error
+          );
+        });
+    }
+
+    if (document.readyState === "complete") {
+      aktifkanSW();
+    } else {
+      window.addEventListener("load", aktifkanSW, {
+        once: true
+      });
+    }
+
+  } else {
+    console.warn("Service Worker tidak didukung WebView ini.");
+  }
+})();
 
   </script>
 </body>
