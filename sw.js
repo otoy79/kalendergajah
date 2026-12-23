@@ -86,6 +86,7 @@ self.addEventListener("activate", event => {
 // ==========================================
 // FETCH - CACHE FIRST + UPDATE BACKGROUND
 // ==========================================
+
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -94,64 +95,66 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   const scopePath = new URL(BASE_URL).pathname;
 
-  // Hanya mengelola file dari website Kalender Gajah
+  // Hanya menangani file dari website Kalender Gajah
   if (
     url.origin !== self.location.origin ||
     !url.pathname.startsWith(scopePath)
-  ) {
-    return;
-  }
-
-  const networkPromise = fetch(request).then(response => {
-    if (response && response.ok) {
-      caches.open(CACHE_NAME).then(cache => {
-        cache.put(request, response.clone());
-      }).catch(err => {
-        console.warn("Gagal memperbarui cache:", err);
-      });
-    }
-
-    return response;
-  });
-
-  event.waitUntil(
-    networkPromise.then(() => {}).catch(() => {})
-  );
+  ) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
 
-    // Jika sudah tersimpan, tampilkan langsung
-    if (cached) {
-      return cached;
-    }
+    // HALAMAN HTML
+    if (request.mode === "navigate") {
+      try {
+        const response = await fetch(request);
 
-    // Jika belum tersimpan, ambil dari internet
-    try {
-      return await networkPromise;
-    } catch (err) {
-
-      // Jika halaman gagal dibuka saat offline
-      if (request.mode === "navigate") {
-        const offlinePage = await cache.match(OFFLINE_URL);
-
-        if (offlinePage) {
-          return offlinePage;
+        if (response && response.ok) {
+          await cache.put(request, response.clone());
         }
 
-        return new Response(
-          "Tidak ada koneksi internet.",
-          {
-            status: 503,
-            headers: {
-              "Content-Type": "text/plain; charset=utf-8"
-            }
+        return response;
+      } catch (error) {
+        const cachedPage = await cache.match(request);
+
+        if (cachedPage) return cachedPage;
+
+        const offlinePage = await cache.match(OFFLINE_URL);
+
+        if (offlinePage) return offlinePage;
+
+        return new Response("Tidak ada koneksi internet.", {
+          status: 503,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8"
           }
-        );
+        });
+      }
+    }
+
+    // CSS, JAVASCRIPT, GAMBAR, DAN FILE LAINNYA
+    const cachedFile = await cache.match(request);
+
+    const updateCache = fetch(request).then(async response => {
+      if (response && response.ok) {
+        await cache.put(request, response.clone());
       }
 
+      return response;
+    });
+
+    if (cachedFile) {
+      event.waitUntil(updateCache.catch(() => {}));
+      return cachedFile;
+    }
+
+    try {
+      return await updateCache;
+    } catch (error) {
       return new Response("", { status: 504 });
     }
   })());
 });
+
+
+
