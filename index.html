@@ -544,9 +544,56 @@
     from { opacity: 0; transform: translateY(0px); }
     to { opacity: 1; transform: translateY(0); }
 }
+    #kgUpdateNotice {
+  display: none;
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 85px;
+  z-index: 99999;
+  background: linear-gradient(135deg,#ffb300,#ff8f00);
+  color: #332000;
+  padding: 17px;
+  border-radius: 16px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.3);
+  font-family: Arial,sans-serif;
+}
+#kgUpdateNotice .kg-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+#kgUpdateNotice .kg-desc {
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+#kgUpdateNotice button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-weight: bold;
+  margin-right: 6px;
+}
+#kgUpdateNow {
+  background: #382400;
+  color: white;
+}
+#kgUpdateLater {
+  background: rgba(255,255,255,.8);
+  color: #382400;
+}
   </style>
 </head>
 <body>
+  
+  <div id="kgUpdateNotice">
+  <div class="kg-title">🎉 Update Kalender Gajah!</div>
+  <div class="kg-desc" id="kgUpdateMessage">
+    Pembaruan aplikasi tersedia.
+  </div>
+  <button id="kgUpdateNow">PERBARUI SEKARANG</button>
+  <button id="kgUpdateLater">NANTI</button>
+</div>
 
   <!-- BANNER NOTIFIKASI SAAT OFFLINE -->
   <div id="offlineBanner" class="offline-banner">
@@ -1396,9 +1443,7 @@ document.addEventListener('click', function (e) {
   });
 }
 
-   const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
-
-    
+   
 // ==========================================
 // AKTIFKAN SERVICE WORKER KALENDER GAJAH
 // ==========================================
@@ -1434,6 +1479,85 @@ document.addEventListener('click', function (e) {
   }
 })();
 
+    // UPDATE VERSI
+    (function () {
+  const VERSION_URL = "./version.json";
+  const STORAGE_KEY = "kg_app_version";
+
+  let latestVersion = "";
+  let dismissedVersion = "";
+
+  const notice = document.getElementById("kgUpdateNotice");
+  const message = document.getElementById("kgUpdateMessage");
+
+  async function checkUpdate() {
+    if (!navigator.onLine) return;
+
+    try {
+      const response = await fetch(
+        VERSION_URL + "?t=" + Date.now(),
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) return;
+
+      const data = await response.json();
+
+      if (!data.version) return;
+
+      latestVersion = String(data.version);
+
+      const currentVersion =
+        localStorage.getItem(STORAGE_KEY);
+
+      // Kunjungan pertama: simpan versi awal
+      if (!currentVersion) {
+        localStorage.setItem(STORAGE_KEY, latestVersion);
+        return;
+      }
+
+      // Versi berbeda: tampilkan pemberitahuan
+      if (
+        currentVersion !== latestVersion &&
+        dismissedVersion !== latestVersion
+      ) {
+        message.textContent =
+          data.message || "Pembaruan Kalender Gajah tersedia.";
+
+        notice.style.display = "block";
+      } else {
+        notice.style.display = "none";
+      }
+
+    } catch (error) {
+      console.log("Pemeriksaan update gagal:", error);
+    }
+  }
+
+  document.getElementById("kgUpdateNow")
+    .addEventListener("click", function () {
+      if (!latestVersion) return;
+
+      localStorage.setItem(STORAGE_KEY, latestVersion);
+      window.location.reload();
+    });
+
+  document.getElementById("kgUpdateLater")
+    .addEventListener("click", function () {
+      dismissedVersion = latestVersion;
+      notice.style.display = "none";
+    });
+
+  checkUpdate();
+
+  window.addEventListener("online", checkUpdate);
+
+  setInterval(checkUpdate, 300000);
+})();
+
+    
+    const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
+    
   </script>
 </body>
 </html>
