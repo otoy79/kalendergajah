@@ -1,93 +1,133 @@
-const CACHE_NAME = 'kalendergajah-v3';
-const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap', 'https://kalendergajah.pages.dev/2024/update/1.webp',
-  'https://kalendergajah.pages.dev/2024/update/2.webp',
-  'https://kalendergajah.pages.dev/2024/update/3.webp',
-  'https://kalendergajah.pages.dev/2024/update/4.webp',
-  'https://kalendergajah.pages.dev/2024/update/5.webp',
-  'https://kalendergajah.pages.dev/2024/update/6.webp',
-  'https://kalendergajah.pages.dev/2024/update/7.webp',
-  'https://kalendergajah.pages.dev/2024/update/8.webp',
-  'https://kalendergajah.pages.dev/2024/update/9.webp',
-  'https://kalendergajah.pages.dev/2024/update/10.webp',
-  'https://kalendergajah.pages.dev/2024/update/11.webp',
-  'https://kalendergajah.pages.dev/2024/update/12.webp',
-  'https://kalendergajah.pages.dev/2024/update/1B.webp',
-  'https://kalendergajah.pages.dev/2024/update/2B.webp',
-  'https://kalendergajah.pages.dev/2024/update/3B.webp',
-  'https://kalendergajah.pages.dev/2024/update/4B.webp',
-  'https://kalendergajah.pages.dev/2024/update/5B.webp',
-  'https://kalendergajah.pages.dev/2024/update/6B.webp',
-  'https://kalendergajah.pages.dev/2024/update/1C.webp',
+
+// ==========================================
+// KALENDER GAJAH - SERVICE WORKER OFFLINE
+// ==========================================
+
+const CACHE_NAME = "kalendergajah-v4";
+
+const BASE_URL = self.registration.scope;
+
+const HOME_URL = new URL("./", BASE_URL).href;
+const INDEX_URL = new URL("index.html", BASE_URL).href;
+const OFFLINE_URL = new URL("offline.html", BASE_URL).href;
+
+// FILE PENTING YANG DISIMPAN SEJAK AWAL
+const PRECACHE_URLS = [
+  HOME_URL,
+  INDEX_URL,
+  OFFLINE_URL
 ];
 
-// Install & simpan aset satu per satu agar aman jika ada 1 URL yang gagal
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      for (const url of ASSETS_TO_CACHE) {
+// ==========================================
+// INSTALL
+// ==========================================
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+
+    await Promise.all(
+      PRECACHE_URLS.map(async url => {
         try {
-          const response = await fetch(url, { mode: 'cors' });
-          if (response.ok) {
-            await cache.put(url, response);
-          } else {
-            // Fallback mode no-cors untuk aset gambar eksternal jika server blokir CORS
-            const opaqueRes = await fetch(url, { mode: 'no-cors' });
-            await cache.put(url, opaqueRes);
-          }
+          await cache.add(url);
         } catch (err) {
-          console.warn('Gagal cache aset:', url, err);
+          console.warn("Gagal menyimpan:", url, err);
         }
-      }
-    })
-  );
+      })
+    );
+
+    await self.skipWaiting();
+  })());
 });
 
-// Hapus cache versi lama otomatis
-self.addEventListener('activate', (event) => {
+// ==========================================
+// ACTIVATE
+// ==========================================
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+
+    await Promise.all(
+      keys
+        .filter(key =>
+          key.startsWith("kalendergajah-") &&
+          key !== CACHE_NAME
+        )
+        .map(key => caches.delete(key))
+    );
+
+    await self.clients.claim();
+  })());
+});
+
+// ==========================================
+// FETCH - CACHE FIRST + UPDATE BACKGROUND
+// ==========================================
+self.addEventListener("fetch", event => {
+  const request = event.request;
+
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  const scopePath = new URL(BASE_URL).pathname;
+
+  // Hanya mengelola file dari website Kalender Gajah
+  if (
+    url.origin !== self.location.origin ||
+    !url.pathname.startsWith(scopePath)
+  ) {
+    return;
+  }
+
+  const networkPromise = fetch(request).then(response => {
+    if (response && response.ok) {
+      caches.open(CACHE_NAME).then(cache => {
+        cache.put(request, response.clone());
+      }).catch(err => {
+        console.warn("Gagal memperbarui cache:", err);
+      });
+    }
+
+    return response;
+  });
+
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
+    networkPromise.then(() => {}).catch(() => {})
+  );
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+
+    // Jika sudah tersimpan, tampilkan langsung
+    if (cached) {
+      return cached;
+    }
+
+    // Jika belum tersimpan, ambil dari internet
+    try {
+      return await networkPromise;
+    } catch (err) {
+
+      // Jika halaman gagal dibuka saat offline
+      if (request.mode === "navigate") {
+        const offlinePage = await cache.match(OFFLINE_URL);
+
+        if (offlinePage) {
+          return offlinePage;
+        }
+
+        return new Response(
+          "Tidak ada koneksi internet.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8"
+            }
           }
-        })
-      );
-    }).then(() => self.clients.claim())
-  );
-});
+        );
+      }
 
-// Network-First dengan fallback ke Cache saat offline
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        if (
-          networkResponse &&
-          (networkResponse.status === 200 || networkResponse.type === 'opaque')
-        ) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return networkResponse;
-      })
-      .catch(async () => {
-        const cached = await caches.match(event.request);
-        if (cached) return cached;
-
-        // Fallback ke index.html jika navigasi halaman gagal saat offline
-        if (event.request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
-      })
-  );
+      return new Response("", { status: 504 });
+    }
+  })());
 });
