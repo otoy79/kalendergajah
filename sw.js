@@ -3,7 +3,7 @@
 // KALENDER GAJAH - SERVICE WORKER OFFLINE
 // ==========================================
 
-const CACHE_NAME = "kalendergajah-v5";
+const CACHE_NAME = "kalendergajah-v6";
 
 const BASE_URL = self.registration.scope;
 
