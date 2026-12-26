@@ -541,21 +541,21 @@
 <!-- Pengaturan Notifikasi HP -->
 <div class="modal-backdrop" id="notifModal" onclick="if(event.target===this) closeNotifModal()">
   <div class="modal-card">
-    <h3 style="font-size:1.05rem;margin-bottom:6px;color:var(--text-main)">🔔 Pengaturan Notifikasi HP</h3>
-    <p style="font-size:.82rem;color:var(--text-muted);line-height:1.45">Atur izin notifikasi Android dan coba notifikasi lokal dari aplikasi.</p>
-    <div class="notif-status" id="notifStatusText">Memeriksa dukungan notifikasi aplikasi...</div>
+    <h3 style="font-size:1.05rem;margin-bottom:6px;color:var(--text-main)">🔔 Pengaturan Notifikasi</h3>
+    <p style="font-size:.82rem;color:var(--text-muted);line-height:1.45">Atur izin pemberitahuan dan coba apakah notifikasi sudah berfungsi di HP.</p>
+    <div class="notif-status" id="notifStatusText">Memeriksa status notifikasi...</div>
     <div class="action-sheet-list">
-      <button type="button" class="sheet-btn" onclick="enablePhoneNotifications()">🔔 Aktifkan Notifikasi HP</button>
-      <button type="button" class="sheet-btn" onclick="testPhoneNotification()">🧪 Tes Notifikasi Lokal</button>
-      <button type="button" class="sheet-btn" onclick="showSilentGuide()">🔕 Panduan Silent / Tanpa Suara</button>
+      <button type="button" class="sheet-btn" onclick="enablePhoneNotifications()">🔔 Aktifkan Notifikasi</button>
+      <button type="button" class="sheet-btn" onclick="testPhoneNotification()">🧪 Tes Notifikasi</button>
+      <button type="button" class="sheet-btn" onclick="showSilentGuide()">🔕 Atur Notifikasi Senyap</button>
     </div>
     <div class="notif-note" id="silentGuide" hidden>
       <b>Untuk membuat notifikasi senyap:</b><br>
       Buka Pengaturan HP → Aplikasi → Kalender Gajah → Notifikasi. Pilih kategori notifikasi yang tersedia, lalu matikan Suara atau pilih Senyap. Nama menu bisa berbeda menurut merek HP.<br><br>
-      Catatan: bridge AppMint yang tersedia belum menyediakan perintah untuk mengubah suara notifikasi Android. Pengaturan senyap harus dilakukan dari sistem HP.
+      Pengaturan suara notifikasi dilakukan langsung melalui sistem HP.
     </div>
     <div class="notif-note">
-      <b>Catatan:</b> Tes ini mengirim notifikasi lokal dari HP, bukan menguji Push OneSignal. Agar pesan chat baru masuk saat aplikasi tertutup, OneSignal Push tetap diperlukan.
+      <b>Info:</b> Tes ini memeriksa notifikasi pada HP. Agar pesan baru tetap diberitahukan saat aplikasi tidak sedang dibuka, izinkan notifikasi aplikasi dan pastikan koneksi internet aktif.
     </div>
     <div class="modal-actions"><button type="button" class="btn-cancel" onclick="closeNotifModal()">Tutup</button></div>
   </div>
@@ -1131,14 +1131,29 @@
     return escapeHtml(str).replace(/`/g, '&#96;');
   }
 
-  function openNotifModal() {
-    const b = window.WebToApk || null;
+  async function openNotifModal() {
     const status = document.getElementById('notifStatusText');
-    status.textContent = b
-      ? 'Bridge AppMint terdeteksi. Izin notifikasi dan tes lokal dapat dicoba.'
-      : 'Bridge AppMint tidak terdeteksi. Fitur ini hanya tersedia di APK yang mendukung WebToApk.';
     document.getElementById('silentGuide').hidden = true;
     document.getElementById('notifModal').classList.add('active');
+    status.textContent = 'Memeriksa status notifikasi...';
+
+    const A = window.AppMint;
+    if (!A || typeof A.getNotificationState !== 'function') {
+      status.textContent = 'Status notifikasi belum dapat diperiksa pada perangkat ini.';
+      return;
+    }
+    try {
+      const state = await A.getNotificationState();
+      const messages = {
+        granted: 'Notifikasi sudah aktif di HP ini.',
+        prompt: 'Notifikasi belum diaktifkan. Ketuk tombol Aktifkan Notifikasi untuk memberi izin.',
+        blocked: 'Izin notifikasi pernah ditolak. Ketuk Aktifkan Notifikasi untuk membuka pengaturan HP.',
+        unavailable: 'Fitur notifikasi tidak tersedia pada versi aplikasi ini.'
+      };
+      status.textContent = messages[state] || 'Status notifikasi: ' + state;
+    } catch (e) {
+      status.textContent = 'Status notifikasi belum dapat dibaca. Silakan coba tombol Aktifkan Notifikasi.';
+    }
   }
 
   function closeNotifModal() {
@@ -1146,32 +1161,43 @@
   }
 
   async function enablePhoneNotifications() {
-    const b = window.WebToApk || null;
-    if (!b || typeof b.requestNotificationPermission !== 'function') {
-      showToast('Bridge izin notifikasi AppMint tidak tersedia di APK ini.', 'warning', 4500);
+    const A = window.AppMint;
+    const status = document.getElementById('notifStatusText');
+    if (!A || typeof A.enableNotifications !== 'function') {
+      status.textContent = 'Fitur pengaturan notifikasi tidak tersedia pada perangkat ini.';
+      showToast('Fitur notifikasi tidak tersedia pada perangkat ini.', 'warning', 4000);
       return;
     }
     try {
-      await b.requestNotificationPermission();
-      document.getElementById('notifStatusText').textContent = 'Permintaan izin sudah dipanggil. Periksa dialog izin Android atau Pengaturan Aplikasi.';
-      showToast('Permintaan izin notifikasi sudah dikirim ke Android.', 'success', 3000);
+      status.textContent = 'Membuka pengaturan izin notifikasi...';
+      const result = await A.enableNotifications();
+      const state = result && result.state ? result.state : await A.getNotificationState();
+      const messages = {
+        granted: 'Notifikasi sudah aktif. Terima kasih!',
+        prompt: 'Permintaan izin sudah ditampilkan. Pilih Izinkan pada layar HP.',
+        blocked: 'Silakan aktifkan izin notifikasi pada halaman pengaturan HP.',
+        unavailable: 'Fitur notifikasi tidak tersedia pada versi aplikasi ini.'
+      };
+      status.textContent = messages[state] || 'Silakan periksa pengaturan notifikasi HP.';
+      if (state === 'granted') showToast('Notifikasi sudah aktif.', 'success', 3000);
     } catch (e) {
-      showToast('Gagal meminta izin: ' + (e.message || e), 'error', 4500);
+      status.textContent = 'Belum berhasil mengubah izin. Silakan periksa pengaturan notifikasi HP.';
+      showToast('Pengaturan notifikasi belum berhasil dibuka.', 'warning', 4000);
     }
   }
 
   async function testPhoneNotification() {
     const b = window.WebToApk || null;
     if (!b || typeof b.showNotification !== 'function') {
-      showToast('Fitur notifikasi lokal AppMint tidak tersedia di APK ini.', 'warning', 4500);
+      showToast('Tes notifikasi belum tersedia pada perangkat ini.', 'warning', 4000);
       return;
     }
     try {
-      await b.showNotification('Kalender Gajah', 'Tes notifikasi lokal berhasil dipanggil.', '', 'kg-chat-notif-test');
-      document.getElementById('notifStatusText').textContent = 'Perintah tes sudah dikirim. Lihat panel notifikasi HP.';
-      showToast('Perintah tes notifikasi sudah dikirim.', 'success', 3000);
+      await b.showNotification('Kalender Gajah', 'Tes notifikasi berhasil. Notifikasi HP sudah dapat digunakan.', '', 'kg-chat-notif-test');
+      document.getElementById('notifStatusText').textContent = 'Tes dikirim. Silakan periksa panel notifikasi HP.';
+      showToast('Tes notifikasi sudah dikirim.', 'success', 3000);
     } catch (e) {
-      showToast('Tes notifikasi gagal: ' + (e.message || e), 'error', 4500);
+      showToast('Tes notifikasi gagal. Periksa izin notifikasi HP.', 'error', 4000);
     }
   }
 
