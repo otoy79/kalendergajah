@@ -583,9 +583,38 @@
   background: rgba(255,255,255,.8);
   color: #382400;
 }
+.update-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; margin: 8px 10px 0; border-radius: 12px;
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+  border: 1.5px solid #f59e0b; color: #451a03; font-size: 0.78rem;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14);
+}
+.update-banner[hidden] { display: none !important; }
+.update-banner-text { line-height: 1.35; flex: 1; }
+.update-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.update-banner-link {
+  background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+  text-decoration: none; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+  white-space: nowrap;
+}
+.update-banner-close {
+  background: none; border: none; color: #92400e; font-size: 1rem;
+  font-weight: 800; cursor: pointer; padding: 2px 6px;
+}
   </style>
 </head>
 <body>
+
+  <div class="update-banner" id="updateBanner" hidden>
+  <div class="update-banner-text">
+    <strong>Update v 1.0.19 tersedia!</strong> Perbaikan izin &amp; notifikasi HP.
+  </div>
+  <div class="update-banner-actions">
+    <a onclick="dismissUpdateBanner()" class="update-banner-link" href="https://otoy79.github.io/kalendergajah/asset/apk/Kal_4G3S_GT_v1.0.19.apk" target="_blank" rel="noopener noreferrer">Unduh</a>
+    <button type="button" class="update-banner-close" onclick="dismissUpdateBanner()" aria-label="Tutup">✕</button>
+  </div>
+</div>
   
   <div style="display:none">
   <div id="kgUpdateNotice">
@@ -841,7 +870,7 @@
 </div>
 
    <audio style="display:none" id="audio" controls loop>
-    <source src="webapp/img/gajah.mp3" type="audio/mpeg">
+    <source src="asset/img/gajah.mp3" type="audio/mpeg">
 </audio>
 
   <script>
@@ -1557,9 +1586,20 @@ document.addEventListener('click', function (e) {
   setInterval(checkUpdate, 300000);
 })();
 
-    
+    (function initUpdateBanner() {
+  const VER_KEY = 'kal_update_banner_closed_v1019';
+  const el = document.getElementById('updateBanner');
+  if (!el) return;
+  if (!localStorage.getItem(VER_KEY)) el.hidden = false;
+  window.dismissUpdateBanner = function () {
+    localStorage.setItem(VER_KEY, '1');
+    el.hidden = true;
+  };
+})();
+
+</script>
+<script>
     const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
-    
   </script>
 </body>
 </html>
