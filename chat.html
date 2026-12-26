@@ -64,6 +64,20 @@
     }
 
     .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chat-notif-btn {
+      display:flex; align-items:center; gap:4px; flex-shrink:0;
+      border:1px solid rgba(255,255,255,.65); border-radius:999px;
+      padding:5px 8px; background:#fffdf7; color:#9a3412;
+      font-size:.72rem; font-weight:800; cursor:pointer;
+      white-space:nowrap; min-height:30px;
+    }
+    .chat-notif-btn.is-on { color:#166534; }
+    .chat-notif-btn:disabled { opacity:.6; cursor:wait; }
+    .chat-notif-btn svg { width:15px; height:15px; }
+    @media(max-width:350px) {
+      .chat-notif-btn { padding:5px; }
+      .chat-notif-btn .notif-label { display:none; }
+    }
     .quota-badge {
       font-size: 0.68rem; background: rgba(255,255,255,0.22); padding: 3px 8px;
       border-radius: 999px; font-weight: 700; white-space: nowrap;
@@ -809,6 +823,9 @@ body.status-tab .floating-composer-wrap {
 
       <div class="header-actions">
         <span class="quota-badge">Maks 100</span>
+        <button type="button" id="chatNotifToggle" class="chat-notif-btn" onclick="toggleChatPush()" title="Pengaturan notifikasi chat" aria-label="Pengaturan notifikasi chat" aria-pressed="false">
+          <span class="notif-icon">🔕</span><span class="notif-label">Silent</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1994,13 +2011,72 @@ async function sendMessage() {
 </script>
  
 <script>
+  // Kontrol langganan Web Push OneSignal (bukan push native APK).
+  window.chatPushSDK = null;
+  window.chatPushBusy = false;
+
+  window.refreshChatPush = function() {
+    const btn = document.getElementById('chatNotifToggle');
+    if (!btn) return;
+    const active = !!window.chatPushSDK?.User?.PushSubscription?.optedIn;
+    btn.classList.toggle('is-on', active);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.querySelector('.notif-icon').textContent = active ? '🔔' : '🔕';
+    btn.querySelector('.notif-label').textContent = active ? 'Notif' : 'Silent';
+    btn.title = active ? 'Notifikasi aktif — ketuk untuk silent' : 'Notifikasi silent — ketuk untuk mengaktifkan';
+  };
+
+  window.toggleChatPush = async function() {
+    if (window.chatPushBusy) return;
+    const sdk = window.chatPushSDK;
+    if (!sdk) {
+      showToast('Notifikasi web belum tersedia. Coba buka kembali saat internet aktif.', 'warning');
+      return;
+    }
+    const btn = document.getElementById('chatNotifToggle');
+    window.chatPushBusy = true;
+    btn.disabled = true;
+    try {
+      const sub = sdk.User.PushSubscription;
+      if (sub.optedIn) {
+        await sub.optOut();
+        showToast('Notifikasi web disenyapkan.', 'success');
+      } else {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+          showToast('Izin notifikasi diblokir. Aktifkan izin melalui pengaturan situs/browser.', 'warning', 6000);
+          return;
+        }
+        await sub.optIn();
+        if (sub.optedIn) {
+          showToast('Notifikasi web diaktifkan.', 'success');
+        } else {
+          showToast('Notifikasi belum aktif. Periksa izin notifikasi browser.', 'warning');
+        }
+      }
+    } catch (err) {
+      console.error('Chat push toggle:', err);
+      showToast('Gagal mengubah notifikasi web. Coba lagi saat internet aktif.', 'error');
+    } finally {
+      window.chatPushBusy = false;
+      btn.disabled = false;
+      window.refreshChatPush();
+    }
+  };
+
   window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "a44faa87-7a23-4e24-9ef4-e40fbd0b4f58",
-      serviceWorkerPath: "OneSignalSDKWorker.js",
-      serviceWorkerParam: { scope: "/kalendergajah/" }
-    });
+  window.OneSignalDeferred.push(async function(OneSignal) {
+    try {
+      await OneSignal.init({
+        appId: "a44faa87-7a23-4e24-9ef4-e40fbd0b4f58",
+        serviceWorkerPath: "OneSignalSDKWorker.js",
+        serviceWorkerParam: { scope: "/kalendergajah/" }
+      });
+      window.chatPushSDK = OneSignal;
+      OneSignal.User.PushSubscription.addEventListener('change', window.refreshChatPush);
+      window.refreshChatPush();
+    } catch (err) {
+      console.error('OneSignal web init:', err);
+    }
   });
 </script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>

@@ -544,7 +544,8 @@
     from { opacity: 0; transform: translateY(0px); }
     to { opacity: 1; transform: translateY(0); }
 }
-    #kgUpdateNotice {
+   
+ #kgUpdateNotice {
   display: none;
   position: fixed;
   left: 14px;
@@ -559,12 +560,12 @@
   font-family: Arial,sans-serif;
 }
 #kgUpdateNotice .kg-title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
   margin-bottom: 7px;
 }
 #kgUpdateNotice .kg-desc {
-  font-size: 13px;
+  font-size: 11px;
   margin-bottom: 13px;
 }
 #kgUpdateNotice button {
@@ -586,8 +587,8 @@
 </head>
 <body>
   
-  <div id="kgUpdateNotice">
-  <div class="kg-title">🎉 Update Kalender Gajah!</div>
+  <div style="display:none" id="kgUpdateNotice">
+  <div class="kg-title">🎉 Update Files Kalender Gajah!</div>
   <div class="kg-desc" id="kgUpdateMessage">
     Pembaruan aplikasi tersedia.
   </div>
@@ -711,9 +712,9 @@
         <i class="fa-solid fa-comments"></i>
         <span>Room Chat</span>
       </a>
-      <a style="display:none" href="webapp/msc/shifter.html" class="menu-card">
-        <i class="fa-solid fa-music"></i>
-        <span>Shifter MP3</span>
+      <a href="/kal-ot/in.html" class="menu-card">
+        <i class="fa-solid fa-file-pen"></i>
+        <span>Kal Notes</span>
       </a>
     </div>
 
