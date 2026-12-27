@@ -1,6 +1,4 @@
 {
-  "updatedAt": "2026-12-21T20:39:49.136Z",
-  "totalBaris": 517,
   "data": [
     {
       "baris": 2,
@@ -10,6 +8,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -49,6 +48,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -88,6 +88,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -127,6 +128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -166,6 +168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -205,6 +208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -244,6 +248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -283,6 +288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -322,6 +328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -361,6 +368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -400,6 +408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -439,6 +448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -478,6 +488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -517,6 +528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -556,6 +568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -595,6 +608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -634,6 +648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -673,6 +688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -712,6 +728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -751,6 +768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -790,6 +808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -829,6 +848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -868,6 +888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -907,6 +928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -946,6 +968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -985,6 +1008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -1024,6 +1048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -1063,6 +1088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1102,6 +1128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1141,6 +1168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1180,6 +1208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1219,6 +1248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1258,6 +1288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -1297,6 +1328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -1336,6 +1368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -1375,6 +1408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -1414,6 +1448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -1453,6 +1488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -1492,6 +1528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -1531,6 +1568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -1570,6 +1608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -1609,6 +1648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -1648,6 +1688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -1687,6 +1728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -1726,6 +1768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -1765,6 +1808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -1804,6 +1848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -1843,6 +1888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1882,6 +1928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1921,6 +1968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1960,6 +2008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -1999,6 +2048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -2038,6 +2088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -2077,6 +2128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -2112,32 +2164,33 @@
       "baris": 57,
       "tanggal": {
         "val": "2026-12-25",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -2155,6 +2208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -2194,6 +2248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -2233,6 +2288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -2272,6 +2328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -2311,6 +2368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -2346,32 +2404,33 @@
       "baris": 63,
       "tanggal": {
         "val": "2026-12-31",
-        "bg": null,
+        "bg": "#F4CCCC",
         "color": null,
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -2385,32 +2444,33 @@
       "baris": 65,
       "tanggal": {
         "val": "2027-01-01",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -2428,6 +2488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -2467,6 +2528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -2506,6 +2568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -2541,32 +2604,33 @@
       "baris": 69,
       "tanggal": {
         "val": "2027-01-05",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -2584,6 +2648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -2623,6 +2688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -2662,6 +2728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -2701,6 +2768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -2740,6 +2808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -2779,6 +2848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -2818,6 +2888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -2857,6 +2928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -2896,6 +2968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -2935,6 +3008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -2974,6 +3048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -3013,6 +3088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -3052,6 +3128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -3091,6 +3168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -3130,6 +3208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -3169,6 +3248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -3208,6 +3288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -3247,6 +3328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -3286,6 +3368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -3325,6 +3408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -3364,6 +3448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -3403,6 +3488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -3442,6 +3528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -3481,6 +3568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -3520,6 +3608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -3559,6 +3648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -3598,6 +3688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -3637,6 +3728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -3676,6 +3768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -3715,6 +3808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -3754,6 +3848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -3789,32 +3884,33 @@
       "baris": 102,
       "tanggal": {
         "val": "2027-02-06",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -3832,6 +3928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -3871,6 +3968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": "#D9EAD3",
@@ -3910,6 +4008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -3949,6 +4048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -3988,6 +4088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4027,6 +4128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4066,6 +4168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4105,6 +4208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4144,6 +4248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4183,6 +4288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -4222,6 +4328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -4261,6 +4368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -4300,6 +4408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -4339,6 +4448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -4378,6 +4488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -4417,6 +4528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -4456,6 +4568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -4495,6 +4608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -4534,6 +4648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -4573,6 +4688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -4612,6 +4728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -4651,6 +4768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -4690,6 +4808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -4729,6 +4848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -4768,6 +4888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4807,6 +4928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4846,6 +4968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4885,6 +5008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -4924,6 +5048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": "#FFF2CC",
@@ -4959,32 +5084,33 @@
       "baris": 133,
       "tanggal": {
         "val": "2027-03-08",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -5002,6 +5128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": "#FFF2CC",
@@ -5037,32 +5164,33 @@
       "baris": 135,
       "tanggal": {
         "val": "2027-03-10",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -5076,32 +5204,33 @@
       "baris": 136,
       "tanggal": {
         "val": "2027-03-11",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -5119,6 +5248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": "#FFF2CC",
@@ -5158,6 +5288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": "#FFF2CC",
@@ -5197,6 +5328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": "#FFF2CC",
@@ -5236,6 +5368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": "#FFF2CC",
@@ -5275,6 +5408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": "#FFF2CC",
@@ -5314,6 +5448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -5353,6 +5488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -5392,6 +5528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -5431,6 +5568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -5470,6 +5608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -5509,6 +5648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -5548,6 +5688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -5587,6 +5728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -5626,6 +5768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -5661,32 +5804,33 @@
       "baris": 151,
       "tanggal": {
         "val": "2027-03-26",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -5704,6 +5848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -5743,6 +5888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -5782,6 +5928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -5821,6 +5968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -5860,6 +6008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -5899,6 +6048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -5938,6 +6088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -5977,6 +6128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6016,6 +6168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6055,6 +6208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6094,6 +6248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -6133,6 +6288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -6172,6 +6328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -6211,6 +6368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -6250,6 +6408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -6289,6 +6448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -6328,6 +6488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -6367,6 +6528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -6406,6 +6568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -6445,6 +6608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -6484,6 +6648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -6523,6 +6688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -6562,6 +6728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -6601,6 +6768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -6640,6 +6808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -6679,6 +6848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6718,6 +6888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6757,6 +6928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6796,6 +6968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6835,6 +7008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -6874,6 +7048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -6913,6 +7088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -6952,6 +7128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -6991,6 +7168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -7030,6 +7208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -7065,32 +7244,33 @@
       "baris": 189,
       "tanggal": {
         "val": "2027-05-01",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -7108,6 +7288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -7147,6 +7328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -7186,6 +7368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -7225,6 +7408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -7260,32 +7444,33 @@
       "baris": 194,
       "tanggal": {
         "val": "2027-05-06",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -7303,6 +7488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -7342,6 +7528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -7381,6 +7568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -7420,6 +7608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -7459,6 +7648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -7498,6 +7688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -7537,6 +7728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -7576,6 +7768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -7615,6 +7808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -7654,6 +7848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -7689,32 +7884,33 @@
       "baris": 205,
       "tanggal": {
         "val": "2027-05-17",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -7732,6 +7928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -7771,6 +7968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -7806,32 +8004,33 @@
       "baris": 208,
       "tanggal": {
         "val": "2027-05-20",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -7849,6 +8048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -7888,6 +8088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -7927,6 +8128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -7966,6 +8168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -8005,6 +8208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8044,6 +8248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8083,6 +8288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8122,6 +8328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8161,6 +8368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8200,6 +8408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -8239,6 +8448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -8274,32 +8484,33 @@
       "baris": 221,
       "tanggal": {
         "val": "2027-06-01",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -8317,6 +8528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -8356,6 +8568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -8395,6 +8608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -8434,6 +8648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -8469,32 +8684,33 @@
       "baris": 226,
       "tanggal": {
         "val": "2027-06-06",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#980000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -8512,6 +8728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -8551,6 +8768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -8590,6 +8808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -8629,6 +8848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -8668,6 +8888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -8707,6 +8928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -8746,6 +8968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -8785,6 +9008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8824,6 +9048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8863,6 +9088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8902,6 +9128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8941,6 +9168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -8980,6 +9208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -9019,6 +9248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -9058,6 +9288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9097,6 +9328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9136,6 +9368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9175,6 +9408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9214,6 +9448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9253,6 +9488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -9292,6 +9528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -9331,6 +9568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -9370,6 +9608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -9409,6 +9648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -9448,6 +9688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -9487,6 +9728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -9526,6 +9768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -9565,6 +9808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -9604,6 +9848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -9643,6 +9888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -9682,6 +9928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -9721,6 +9968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -9760,6 +10008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -9799,6 +10048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -9838,6 +10088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9877,6 +10128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9916,6 +10168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9955,6 +10208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -9994,6 +10248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -10033,6 +10288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -10072,6 +10328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10111,6 +10368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10150,6 +10408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10189,6 +10448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10228,6 +10488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10267,6 +10528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -10306,6 +10568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -10345,6 +10608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -10384,6 +10648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -10423,6 +10688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -10462,6 +10728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -10501,6 +10768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -10540,6 +10808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -10579,6 +10848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -10618,6 +10888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -10657,6 +10928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -10696,6 +10968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -10735,6 +11008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -10774,6 +11048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -10813,6 +11088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -10852,6 +11128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10891,6 +11168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10930,6 +11208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -10969,6 +11248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -11008,6 +11288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -11047,6 +11328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -11086,6 +11368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -11125,6 +11408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -11164,6 +11448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -11199,32 +11484,33 @@
       "baris": 298,
       "tanggal": {
         "val": "2027-08-15",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -11242,6 +11528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -11277,32 +11564,33 @@
       "baris": 300,
       "tanggal": {
         "val": "2027-08-17",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -11320,6 +11608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -11359,6 +11648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -11398,6 +11688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -11437,6 +11728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -11476,6 +11768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -11515,6 +11808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -11554,6 +11848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -11593,6 +11888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -11632,6 +11928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -11671,6 +11968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -11710,6 +12008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -11749,6 +12048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -11788,6 +12088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -11827,6 +12128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -11866,6 +12168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -11905,6 +12208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -11944,6 +12248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -11983,6 +12288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12022,6 +12328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12061,6 +12368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12100,6 +12408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12139,6 +12448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -12178,6 +12488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -12217,6 +12528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -12256,6 +12568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -12295,6 +12608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -12334,6 +12648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -12373,6 +12688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -12412,6 +12728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -12451,6 +12768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -12490,6 +12808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -12529,6 +12848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -12568,6 +12888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -12607,6 +12928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -12646,6 +12968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -12685,6 +13008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -12724,6 +13048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12763,6 +13088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12802,6 +13128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12841,6 +13168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12880,6 +13208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -12919,6 +13248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -12958,6 +13288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -12997,6 +13328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13036,6 +13368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13075,6 +13408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13114,6 +13448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13153,6 +13488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13192,6 +13528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -13231,6 +13568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -13270,6 +13608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -13309,6 +13648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -13348,6 +13688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -13387,6 +13728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -13426,6 +13768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -13465,6 +13808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -13504,6 +13848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -13543,6 +13888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -13582,6 +13928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -13621,6 +13968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -13660,6 +14008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -13699,6 +14048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -13738,6 +14088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -13777,6 +14128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13816,6 +14168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13855,6 +14208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13894,6 +14248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13933,6 +14288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -13972,6 +14328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -14011,6 +14368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14050,6 +14408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14089,6 +14448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14128,6 +14488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14167,6 +14528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14206,6 +14568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -14245,6 +14608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -14284,6 +14648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -14323,6 +14688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -14362,6 +14728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -14401,6 +14768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -14440,6 +14808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -14479,6 +14848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -14518,6 +14888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -14557,6 +14928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -14596,6 +14968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -14635,6 +15008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -14674,6 +15048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -14713,6 +15088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -14752,6 +15128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -14791,6 +15168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14830,6 +15208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14869,6 +15248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14908,6 +15288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14947,6 +15328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -14986,6 +15368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -15025,6 +15408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -15064,6 +15448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15103,6 +15488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15142,6 +15528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15181,6 +15568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15220,6 +15608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15259,6 +15648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -15298,6 +15688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -15337,6 +15728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -15376,6 +15768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -15415,6 +15808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -15454,6 +15848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -15493,6 +15888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -15532,6 +15928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -15571,6 +15968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -15610,6 +16008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -15649,6 +16048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -15688,6 +16088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -15727,6 +16128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -15766,6 +16168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -15805,6 +16208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -15844,6 +16248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15883,6 +16288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15922,6 +16328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -15961,6 +16368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -16000,6 +16408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -16039,6 +16448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -16078,6 +16488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -16117,6 +16528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -16156,6 +16568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -16195,6 +16608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -16234,6 +16648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -16273,6 +16688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -16312,6 +16728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -16347,32 +16764,33 @@
       "baris": 434,
       "tanggal": {
         "val": "2027-12-25",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -16386,36 +16804,37 @@
       "baris": 435,
       "tanggal": {
         "val": "2027-12-26",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "1",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "2",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "3",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "O",
-        "bg": null,
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
-        "val": "",
+        "val": "Isra Mikraj Nabi Muhammad S.A.W. \n1449 Hi",
         "bg": null,
         "color": null,
         "bold": false
@@ -16429,6 +16848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -16468,6 +16888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -16507,6 +16928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -16546,6 +16968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -16581,32 +17004,33 @@
       "baris": 440,
       "tanggal": {
         "val": "2027-12-31",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -16620,32 +17044,33 @@
       "baris": 442,
       "tanggal": {
         "val": "2028-01-01",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -16663,6 +17088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -16702,6 +17128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -16741,6 +17168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -16780,6 +17208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -16819,6 +17248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -16858,6 +17288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -16897,6 +17328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -16936,6 +17368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -16975,6 +17408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17014,6 +17448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17053,6 +17488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17092,6 +17528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17131,6 +17568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17170,6 +17608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -17209,6 +17648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -17248,6 +17688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -17287,6 +17728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -17326,6 +17768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -17365,6 +17808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -17404,6 +17848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -17443,6 +17888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -17482,6 +17928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -17521,6 +17968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -17560,6 +18008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -17595,32 +18044,33 @@
       "baris": 467,
       "tanggal": {
         "val": "2028-01-26",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -17638,6 +18088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -17673,32 +18124,33 @@
       "baris": 469,
       "tanggal": {
         "val": "2028-01-28",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -17716,6 +18168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -17755,6 +18208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17794,6 +18248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17833,6 +18288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17872,6 +18328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17911,6 +18368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -17950,6 +18408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -17989,6 +18448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -18028,6 +18488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -18067,6 +18528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -18106,6 +18568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -18145,6 +18608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -18184,6 +18648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -18223,6 +18688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -18262,6 +18728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -18301,6 +18768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -18340,6 +18808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -18379,6 +18848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -18418,6 +18888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -18457,6 +18928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -18496,6 +18968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -18535,6 +19008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -18574,6 +19048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -18613,6 +19088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -18652,6 +19128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -18691,6 +19168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -18730,6 +19208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": "#FFF2CC",
@@ -18769,6 +19248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": "#FFF2CC",
@@ -18808,6 +19288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": "#FFF2CC",
@@ -18843,32 +19324,33 @@
       "baris": 500,
       "tanggal": {
         "val": "2028-02-27",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -18882,32 +19364,33 @@
       "baris": 501,
       "tanggal": {
         "val": "2028-02-28",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "X",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -18925,6 +19408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": "#FFF2CC",
@@ -18964,6 +19448,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": "#FFF2CC",
@@ -19003,6 +19488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": "#FFF2CC",
@@ -19042,6 +19528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": "#FFF2CC",
@@ -19081,6 +19568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": "#FFF2CC",
@@ -19120,6 +19608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -19159,6 +19648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -19198,6 +19688,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -19237,6 +19728,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -19276,6 +19768,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -19315,6 +19808,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -19354,6 +19848,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -19393,6 +19888,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -19432,6 +19928,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -19471,6 +19968,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -19510,6 +20008,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -19549,6 +20048,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "2",
         "bg": null,
@@ -19588,6 +20088,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -19627,6 +20128,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -19666,6 +20168,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -19705,6 +20208,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -19744,6 +20248,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -19783,6 +20288,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "1",
         "bg": null,
@@ -19822,6 +20328,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -19861,6 +20368,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -19900,6 +20408,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -19935,32 +20444,33 @@
       "baris": 529,
       "tanggal": {
         "val": "2028-03-26",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
+      "libur": true,
       "A": {
         "val": "3",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "1",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "2",
-        "bg": "#F4CCCC",
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "O",
-        "bg": "#F4CCCC",
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
@@ -19978,6 +20488,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -20017,6 +20528,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -20056,6 +20568,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "3",
         "bg": null,
@@ -20095,6 +20608,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
@@ -20134,6 +20648,7 @@
         "color": null,
         "bold": false
       },
+      "libur": false,
       "A": {
         "val": "O",
         "bg": null,
