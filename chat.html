@@ -1044,6 +1044,44 @@ body.status-tab .floating-composer-wrap {
   </div>
 </div>
 
+  <button onclick="tesFirebase()">
+  TES FIREBASE
+</button>
+
+<script>
+async function tesFirebase() {
+  const Push = window.Capacitor?.Plugins?.PushNotifications;
+
+  if (!Push) {
+    alert("Plugin Firebase tidak ditemukan");
+    return;
+  }
+
+  try {
+    await Push.addListener("registration", ({ value }) => {
+      alert("Token Firebase berhasil diterima!");
+      console.log("Token:", value);
+    });
+
+    await Push.addListener("registrationError", ({ error }) => {
+      alert("Error: " + error);
+    });
+
+    const izin = await Push.requestPermissions();
+
+    if (izin.receive !== "granted") {
+      alert("Izin notifikasi belum diberikan");
+      return;
+    }
+
+    await Push.register();
+
+  } catch (err) {
+    alert("Gagal: " + (err.message || err));
+  }
+}
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzneqZ3W6KqcrhUe-C1Sdlmm64UQmDG36rBz3z5LE3geVuChAv8yJTzBIkODD42lKrPfw/exec';
