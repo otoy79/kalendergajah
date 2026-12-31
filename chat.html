@@ -856,9 +856,7 @@ body.status-tab .floating-composer-wrap {
       <h2>🟠 Status Reels</h2>
       <p>Status komunitas tampil untuk semua pengguna. Maksimal 50 status terbaru; status terlama akan tergeser otomatis.</p>
       <button type="button" class="status-create-btn" onclick="openStatusComposer()">＋ Buat Status</button>
-       <button onclick="tesFirebase()">
-  TES FIREBASE
-</button>
+      
     </div>
   </section>
 
@@ -1047,40 +1045,6 @@ body.status-tab .floating-composer-wrap {
   </div>
 </div>
 
-<script>
-async function tesFirebase() {
-  const Push = window.Capacitor?.Plugins?.PushNotifications;
-
-  if (!Push) {
-    alert("Plugin Firebase tidak ditemukan");
-    return;
-  }
-
-  try {
-    await Push.addListener("registration", ({ value }) => {
-      alert("Token Firebase berhasil diterima!");
-      console.log("Token:", value);
-    });
-
-    await Push.addListener("registrationError", ({ error }) => {
-      alert("Error: " + error);
-    });
-
-    const izin = await Push.requestPermissions();
-
-    if (izin.receive !== "granted") {
-      alert("Izin notifikasi belum diberikan");
-      return;
-    }
-
-    await Push.register();
-
-  } catch (err) {
-    alert("Gagal: " + (err.message || err));
-  }
-}
-</script>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzneqZ3W6KqcrhUe-C1Sdlmm64UQmDG36rBz3z5LE3geVuChAv8yJTzBIkODD42lKrPfw/exec';
@@ -1133,7 +1097,130 @@ async function tesFirebase() {
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
 
-  let userProfile = JSON.parse(localStorage.getItem('chat_user_profile_v3') || localStorage.getItem('chat_user_profile_v2') || 'null');
+  let userProfile = JSON.parse(
+  localStorage.getItem('chat_user_profile_v3') ||
+  localStorage.getItem('chat_user_profile_v2') ||
+  'null'
+);
+
+    // ========================================
+// FIREBASE PUSH - KALENDER GAJAH
+// ========================================
+
+const PUSH_TOKEN_URL =
+    'https://kalendergajahtunggal.otoy079.workers.dev/push-tokens';
+
+let firebaseListenerReady = false;
+
+function getPushRegistrationKey() {
+    let key = localStorage.getItem(
+        'kg_push_registration_key'
+    );
+
+    if (!key) {
+        key = crypto.randomUUID();
+
+        localStorage.setItem(
+            'kg_push_registration_key',
+            key
+        );
+    }
+
+    return key;
+}
+
+async function simpanTokenFirebase(token) {
+    if (!userProfile?.id || !token) return;
+
+    try {
+        const response = await fetch(PUSH_TOKEN_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                userId: userProfile.id,
+                token: token,
+                platform: 'android',
+                registrationKey: getPushRegistrationKey()
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.error || 'Pendaftaran gagal'
+            );
+        }
+
+        console.log(
+            'Kalender Gajah: Token Firebase tersimpan'
+        );
+
+    } catch (err) {
+        console.error(
+            'Kalender Gajah Push:',
+            err.message
+        );
+    }
+}
+
+async function aktifkanFirebaseChat() {
+    if (!userProfile?.id) return;
+
+    const Push =
+        window.Capacitor?.Plugins?.PushNotifications;
+
+    if (!Push) return;
+
+    try {
+        if (!firebaseListenerReady) {
+            await Push.addListener(
+                'registration',
+                ({ value }) => {
+                    simpanTokenFirebase(value);
+                }
+            );
+
+            await Push.addListener(
+                'registrationError',
+                ({ error }) => {
+                    console.error(
+                        'Firebase:',
+                        error
+                    );
+                }
+            );
+
+            firebaseListenerReady = true;
+        }
+
+        const permission =
+            await Push.checkPermissions();
+
+        if (permission.receive === 'granted') {
+            await Push.register();
+        }
+
+    } catch (err) {
+        console.error(
+            'Firebase Chat:',
+            err.message
+        );
+    }
+}
+
+// Aktifkan ketika profil sudah tersedia.
+setTimeout(() => {
+    aktifkanFirebaseChat();
+}, 2000);
+
+
+if (userProfile && !userProfile.id) {
+  userProfile.id = 'kg_' + crypto.randomUUID();
+  localStorage.setItem('chat_user_profile_v3', JSON.stringify(userProfile));
+}
   let selectedAvatarSrc = userProfile?.avatarSrc || PRESET_AVATARS[0].src;
   let currentReply = null;
   let editingMessage = null;
@@ -1626,8 +1713,18 @@ async function tesNotifikasi() {
       return;
     }
 
-    userProfile = { name, status, avatarSrc: selectedAvatarSrc };
-    localStorage.setItem('chat_user_profile_v3', JSON.stringify(userProfile));
+    userProfile = {
+  id: userProfile?.id || ('kg_' + crypto.randomUUID()),
+  name,
+  status,
+  avatarSrc: selectedAvatarSrc
+};
+
+localStorage.setItem(
+  'chat_user_profile_v3',
+  JSON.stringify(userProfile)
+);
+    aktifkanFirebaseChat();
     updateHeaderProfile();
     document.getElementById('navProfile').classList.remove('active');
     document.getElementById('navChat').classList.toggle('active', activeMainTab === 'chat');
