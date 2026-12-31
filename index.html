@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Aplikasi Dashboard</title>
+  <title>Aplikasi Kalender GT</title>
+<!-- 1. Hubungkan ke Web App Manifest -->
+  <link rel="manifest" href="/kalendergajah/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" href="/kalendergajah/img/iconbulat.png" />
+<link rel="apple-touch-icon" href="/kalendergajah/img/iconbulat.png" />
+
   <!-- Font Awesome & Google Fonts -->
   <link rel="stylesheet" href="webapp/css/icon.css">
   <link rel="stylesheet" href="webapp/css/font.css">
@@ -538,9 +544,87 @@
     from { opacity: 0; transform: translateY(0px); }
     to { opacity: 1; transform: translateY(0); }
 }
+   
+ #kgUpdateNotice {
+  display: none;
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 85px;
+  z-index: 99999;
+  background: linear-gradient(135deg,#ffb300,#ff8f00);
+  color: #332000;
+  padding: 17px;
+  border-radius: 16px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.3);
+  font-family: Arial,sans-serif;
+}
+#kgUpdateNotice .kg-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+#kgUpdateNotice .kg-desc {
+  font-size: 11px;
+  margin-bottom: 13px;
+}
+#kgUpdateNotice button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-weight: bold;
+  margin-right: 6px;
+}
+#kgUpdateNow {
+  background: #382400;
+  color: white;
+}
+#kgUpdateLater {
+  background: rgba(255,255,255,.8);
+  color: #382400;
+}
+.update-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; margin: 8px 10px 0; border-radius: 12px;
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+  border: 1.5px solid #f59e0b; color: #451a03; font-size: 0.78rem;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14);
+}
+.update-banner[hidden] { display: none !important; }
+.update-banner-text { line-height: 1.35; flex: 1; }
+.update-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.update-banner-link {
+  background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+  text-decoration: none; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+  white-space: nowrap;
+}
+.update-banner-close {
+  background: none; border: none; color: #92400e; font-size: 1rem;
+  font-weight: 800; cursor: pointer; padding: 2px 6px;
+}
   </style>
 </head>
 <body>
+
+  <div class="update-banner" id="updateBanner" hidden>
+  <div class="update-banner-text">
+    <strong>Update v 1.0.19 tersedia!</strong> Perbaikan izin &amp; notifikasi HP.
+  </div>
+  <div class="update-banner-actions">
+    <a onclick="dismissUpdateBanner()" class="update-banner-link" href="https://otoy79.github.io/kalendergajah/asset/apk/Kal_4G3S_GT_v1.0.19.apk" target="_blank" rel="noopener noreferrer">Unduh</a>
+    <button type="button" class="update-banner-close" onclick="dismissUpdateBanner()" aria-label="Tutup">✕</button>
+  </div>
+</div>
+  
+  <div style="display:none">
+  <div id="kgUpdateNotice">
+  <div class="kg-title">🎉 Update Files Kalender Gajah!</div>
+  <div class="kg-desc" id="kgUpdateMessage">
+    Pembaruan aplikasi tersedia.
+  </div>
+  <button id="kgUpdateNow">PERBARUI SEKARANG</button>
+  <button id="kgUpdateLater">NANTI</button>
+</div></div>
 
   <!-- BANNER NOTIFIKASI SAAT OFFLINE -->
   <div id="offlineBanner" class="offline-banner">
@@ -658,9 +742,9 @@
         <i class="fa-solid fa-comments"></i>
         <span>Room Chat</span>
       </a>
-      <a style="display:none" href="webapp/msc/shifter.html" class="menu-card">
-        <i class="fa-solid fa-music"></i>
-        <span>Shifter MP3</span>
+      <a href="kal-ot/in.html" class="menu-card">
+        <i class="fa-solid fa-file-pen"></i>
+        <span>Kal Notes</span>
       </a>
     </div>
 
@@ -786,7 +870,7 @@
 </div>
 
    <audio style="display:none" id="audio" controls loop>
-    <source src="webapp/img/gajah.mp3" type="audio/mpeg">
+    <source src="asset/img/gajah.mp3" type="audio/mpeg">
 </audio>
 
   <script>
@@ -895,7 +979,7 @@
             console.warn("GPS gagal/ditolak, mencoba fallback localStorage...");
             loadFallbackLocation();
           },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+          { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 }
         );
       } else {
         loadFallbackLocation();
@@ -999,6 +1083,27 @@
             localStorage.setItem('prayer_last_timings', JSON.stringify(timings));
 
             renderPrayerTimings(timings);
+
+// Sinkronisasi alarm hanya jika bulan atau lokasi berubah
+const alarmSyncKey = [
+  year,
+  month,
+  Number(lat).toFixed(2),
+  Number(lon).toFixed(2),
+  Intl.DateTimeFormat().resolvedOptions().timeZone
+].join("|");
+
+if (
+  localStorage.getItem("kg_adzan_last_sync_key") !== alarmSyncKey &&
+  window.KG_syncAdzanAlarms
+) {
+  window.KG_syncAdzanAlarms();
+
+  localStorage.setItem(
+    "kg_adzan_last_sync_key",
+    alarmSyncKey
+  );
+}
           }
         })
         .catch(err => {
@@ -1040,6 +1145,262 @@
       const activeCard = document.getElementById(activeId);
       if (activeCard) activeCard.classList.add('active-prayer');
     }
+ 
+  
+// ==========================================
+// KALENDER GAJAH - SISTEM ALARM ADZAN
+// ==========================================
+(function () {
+  const B = window.WebToApk;
+  const SOUND = "/background_music.mp3";
+  const PREFIX = "kg-adzan-";
+  const STORAGE_KEY = "kg_adzan_enabled";
+
+  const prayers = [
+    { key: "Fajr", name: "Subuh" },
+    { key: "Dhuhr", name: "Dzuhur" },
+    { key: "Asr", name: "Ashar" },
+    { key: "Maghrib", name: "Maghrib" },
+    { key: "Isha", name: "Isya" }
+  ];
+
+  // Default pertama kali: AKTIF
+  if (localStorage.getItem(STORAGE_KEY) === null) {
+    localStorage.setItem(STORAGE_KEY, "true");
+  }
+
+  let alarmButton = null;
+
+  function isEnabled() {
+    return localStorage.getItem(STORAGE_KEY) === "true";
+  }
+
+  function cancelOldAlarms() {
+    if (!B || !B.getScheduledNotifications ||
+        !B.cancelNotification) return;
+
+    try {
+      const list = JSON.parse(
+        B.getScheduledNotifications() || "[]"
+      );
+
+      list.forEach(item => {
+        if (item.id && item.id.indexOf(PREFIX) === 0) {
+          B.cancelNotification(item.id);
+        }
+      });
+
+      // Bersihkan alarm percobaan sebelumnya
+      B.cancelNotification("tes-adzan-gajah");
+    } catch (e) {
+      console.warn("Gagal membersihkan alarm lama:", e);
+    }
+  }
+
+  function updateButton(message) {
+    if (!alarmButton) return;
+
+    alarmButton.textContent = isEnabled()
+      ? "🔔 Alarm Adzan: AKTIF"
+      : "🔕 Alarm Adzan: NONAKTIF";
+
+    alarmButton.style.background = isEnabled()
+      ? "#16803c"
+      : "#777";
+
+    if (message) {
+      alarmButton.title = message;
+    }
+  }
+
+  function scheduleOne(id, name, date, time) {
+    const match = String(time || "").match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return false;
+
+    const at = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+      Number(match[1]),
+      Number(match[2]),
+      0,
+      0
+    ).getTime();
+
+    // Jangan jadwalkan waktu yang sudah lewat
+    if (at <= Date.now() + 5000) return false;
+
+    return B.scheduleNotificationEx(
+      id,
+      JSON.stringify({
+        at: at,
+        title: "🕋 Waktu Sholat " + name,
+        body: "🕌 Saatnya menunaikan sholat " + name +
+          ". Kalender Gajah.",
+        alarm: true,
+        sound: SOUND,
+        ringSeconds: 204,
+        vibrate: false
+      })
+    );
+  }
+
+  function syncAlarms() {
+    if (!isEnabled()) {
+      cancelOldAlarms();
+      updateButton();
+      return;
+    }
+
+    if (!B || !B.scheduleNotificationEx ||
+        !B.prepareNotificationSound ||
+        !B.cancelNotification) {
+      updateButton("Fitur alarm AppMint tidak tersedia.");
+      return;
+    }
+
+    if (B.getAlarmSupport() !== "ready") {
+      updateButton("Periksa izin alarm Android.");
+      return;
+    }
+
+    if (!B.prepareNotificationSound(SOUND)) {
+      updateButton("File suara adzan tidak ditemukan.");
+      return;
+    }
+
+    let cache;
+
+    try {
+      cache = JSON.parse(
+        localStorage.getItem("prayer_calendar_cache") || "null"
+      );
+    } catch (e) {
+      cache = null;
+    }
+
+    if (!cache || !Array.isArray(cache.days)) {
+      updateButton("Jadwal bulanan belum tersedia.");
+      return;
+    }
+
+    // Hapus alarm lama agar tidak terjadi duplikasi
+    cancelOldAlarms();
+
+    let total = 0;
+    let gagal = 0;
+
+    cache.days.forEach((dayData, index) => {
+      if (!dayData || !dayData.timings) return;
+
+      const date = new Date(
+        Number(cache.year),
+        Number(cache.month) - 1,
+        index + 1
+      );
+
+      const tanggal =
+        date.getFullYear() +
+        String(date.getMonth() + 1).padStart(2, "0") +
+        String(date.getDate()).padStart(2, "0");
+
+      prayers.forEach(prayer => {
+        const time = dayData.timings[prayer.key];
+        if (!time) return;
+
+        const id = PREFIX + tanggal + "-" + prayer.name.toLowerCase();
+
+        const ok = scheduleOne(
+          id,
+          prayer.name,
+          date,
+          time
+        );
+
+        if (ok) {
+          total++;
+        } else {
+          const match = String(time).match(/^(\d{1,2}):(\d{2})/);
+          if (match) {
+            const at = new Date(
+              date.getFullYear(),
+              date.getMonth(),
+              date.getDate(),
+              Number(match[1]),
+              Number(match[2])
+            ).getTime();
+
+            if (at > Date.now() + 5000) gagal++;
+          }
+        }
+      });
+    });
+
+    updateButton(
+      "Alarm dijadwalkan: " + total +
+      (gagal ? " | Gagal: " + gagal : "")
+    );
+
+    console.log("Alarm adzan dijadwalkan:", total);
+  }
+
+  function createButton() {
+    if (document.getElementById("kg-adzan-toggle")) {
+      alarmButton = document.getElementById("kg-adzan-toggle");
+      updateButton();
+      return;
+    }
+
+    alarmButton = document.createElement("button");
+    alarmButton.id = "kg-adzan-toggle";
+    alarmButton.type = "button";
+
+    alarmButton.style.cssText = [
+      "display:block",
+      "width:100%",
+      "padding:6px",
+      "margin:6px 0",
+      "border:0",
+      "border-radius:10px",
+      "color:white",
+      "font-size: 12px",
+      "font-weight:600",
+      "cursor:pointer"
+    ].join(";");
+
+    alarmButton.addEventListener("click", function () {
+      const next = !isEnabled();
+
+      localStorage.setItem(STORAGE_KEY, String(next));
+      updateButton();
+
+      if (next) {
+        syncAlarms();
+      } else {
+        cancelOldAlarms();
+        updateButton("Semua alarm adzan dinonaktifkan.");
+      }
+    });
+
+    const loc = document.getElementById("locStatus");
+
+    if (loc && loc.parentNode) {
+      loc.insertAdjacentElement("afterend", alarmButton);
+    } else {
+      document.body.appendChild(alarmButton);
+    }
+
+    updateButton();
+  }
+
+  window.KG_syncAdzanAlarms = syncAlarms;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", createButton);
+  } else {
+    createButton();
+  }
+})();
 
     getPrayerTimes();
 
@@ -1113,9 +1474,7 @@ document.addEventListener('click', function (e) {
   });
 }
 
-   const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
-
-    
+   
 // ==========================================
 // AKTIFKAN SERVICE WORKER KALENDER GAJAH
 // ==========================================
@@ -1151,7 +1510,96 @@ document.addEventListener('click', function (e) {
   }
 })();
 
+    // UPDATE VERSI
+    (function () {
+  const VERSION_URL = "./version.json";
+  const STORAGE_KEY = "kg_app_version";
 
+  let latestVersion = "";
+  let dismissedVersion = "";
+
+  const notice = document.getElementById("kgUpdateNotice");
+  const message = document.getElementById("kgUpdateMessage");
+
+  async function checkUpdate() {
+    if (!navigator.onLine) return;
+
+    try {
+      const response = await fetch(
+        VERSION_URL + "?t=" + Date.now(),
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) return;
+
+      const data = await response.json();
+
+      if (!data.version) return;
+
+      latestVersion = String(data.version);
+
+      const currentVersion =
+        localStorage.getItem(STORAGE_KEY);
+
+      // Kunjungan pertama: simpan versi awal
+      if (!currentVersion) {
+        localStorage.setItem(STORAGE_KEY, latestVersion);
+        return;
+      }
+
+      // Versi berbeda: tampilkan pemberitahuan
+      if (
+        currentVersion !== latestVersion &&
+        dismissedVersion !== latestVersion
+      ) {
+        message.textContent =
+          data.message || "Pembaruan Kalender Gajah tersedia.";
+
+        notice.style.display = "block";
+      } else {
+        notice.style.display = "none";
+      }
+
+    } catch (error) {
+      console.log("Pemeriksaan update gagal:", error);
+    }
+  }
+
+  document.getElementById("kgUpdateNow")
+    .addEventListener("click", function () {
+      if (!latestVersion) return;
+
+      localStorage.setItem(STORAGE_KEY, latestVersion);
+      window.location.reload();
+    });
+
+  document.getElementById("kgUpdateLater")
+    .addEventListener("click", function () {
+      dismissedVersion = latestVersion;
+      notice.style.display = "none";
+    });
+
+  checkUpdate();
+
+  window.addEventListener("online", checkUpdate);
+
+  setInterval(checkUpdate, 300000);
+})();
+
+    (function initUpdateBanner() {
+  const VER_KEY = 'kal_update_banner_closed_v1019';
+  const el = document.getElementById('updateBanner');
+  if (!el) return;
+  if (!localStorage.getItem(VER_KEY)) el.hidden = false;
+  window.dismissUpdateBanner = function () {
+    localStorage.setItem(VER_KEY, '1');
+    el.hidden = true;
+  };
+})();
+
+</script>
+<script>
+    const audio = document.getElementById("audio"); function playAudio() { audio.play(); } function stopAudio() { audio.pause(); audio.currentTime = 0; }
   </script>
 </body>
 </html>
