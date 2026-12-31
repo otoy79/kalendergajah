@@ -1165,6 +1165,7 @@ async function simpanTokenFirebase(token) {
     }
 }
 
+
 async function aktifkanFirebaseChat() {
     if (!userProfile?.id) return;
 
@@ -1175,6 +1176,8 @@ async function aktifkanFirebaseChat() {
 
     try {
         if (!firebaseListenerReady) {
+
+            // Token Firebase
             await Push.addListener(
                 'registration',
                 ({ value }) => {
@@ -1182,13 +1185,27 @@ async function aktifkanFirebaseChat() {
                 }
             );
 
+            // Kesalahan registrasi
             await Push.addListener(
                 'registrationError',
                 ({ error }) => {
-                    console.error(
-                        'Firebase:',
-                        error
-                    );
+                    console.error('Firebase:', error);
+                }
+            );
+
+            // Ketika notifikasi diklik
+            await Push.addListener(
+                'notificationActionPerformed',
+                (event) => {
+                    const data = event.notification?.data || {};
+
+                    if (
+                        data.target === 'chat' ||
+                        data.url?.includes('chat.html')
+                    ) {
+                        window.location.href =
+                            'https://otoy79.github.io/kalendergajah/chat.html';
+                    }
                 }
             );
 
@@ -1210,11 +1227,9 @@ async function aktifkanFirebaseChat() {
     }
 }
 
-// Aktifkan ketika profil sudah tersedia.
 setTimeout(() => {
     aktifkanFirebaseChat();
 }, 2000);
-
 
 if (userProfile && !userProfile.id) {
   userProfile.id = 'kg_' + crypto.randomUUID();
