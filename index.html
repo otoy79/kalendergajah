@@ -235,7 +235,7 @@
     }
 
     .location-info {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: #444;
       margin-bottom: 12px;
       display: flex;
@@ -244,7 +244,7 @@
       background: var(--light-orange);
       padding: 10px 12px;
       border-radius: 10px;
-      line-height: 1.4;
+      line-height: 1.5;
     }
 
     .location-info i {
@@ -602,6 +602,36 @@
   background: none; border: none; color: #92400e; font-size: 1rem;
   font-weight: 800; cursor: pointer; padding: 2px 6px;
 }
+ .marquee-box {
+                overflow: hidden;
+                white-space: nowrap;
+                width: 100%;
+            }
+            .marquee-text {
+                display: inline-block;
+                padding-left: 100%;
+                animation: jalan 15s linear infinite;
+                font-size: 13px;
+                font-weight: italic;
+            }
+            @keyframes jalan {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(-100%);
+                }
+            }
+            .marquee-box:active .marquee-text {
+                animation-play-state: paused;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .marquee-text {
+                    padding: 0;
+                    animation: none;
+                    white-space: normal;
+                }
+            }
   </style>
 </head>
 <body>
@@ -670,8 +700,10 @@
     </div>
     <div class="prayer-card">
       <div class="location-info">
+ <div class="marquee-box">
         <i class="fa-solid fa-location-dot" style="color: var(--primary-orange);"></i>
-        <span id="locStatus">Mengambil posisi GPS terbaru...</span>
+        <span id="locStatus" class="marquee-text">Mengambil posisi GPS terbaru...</span>
+       </div>
       </div>
       <div class="prayer-grid">
         <div class="prayer-item" id="card-imsak">
@@ -1202,11 +1234,11 @@ if (
 
     alarmButton.textContent = isEnabled()
       ? "🔔 Alarm Adzan: AKTIF"
-      : "🔕 Alarm Adzan: NONAKTIF";
+      : "🚫 Alarm Adzan: NONAKTIF";
 
     alarmButton.style.background = isEnabled()
       ? "#16803c"
-      : "#777";
+      : "#fabdb9";
 
     if (message) {
       alarmButton.title = message;
