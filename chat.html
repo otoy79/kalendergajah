@@ -1103,133 +1103,167 @@ body.status-tab .floating-composer-wrap {
   'null'
 );
 
-    // ========================================
+    
+// ========================================
 // FIREBASE PUSH - KALENDER GAJAH
 // ========================================
 
-const PUSH_TOKEN_URL='https://notif-chat-kal.otoy079.workers.dev/push-tokens';
+const PUSH_TOKEN_URL =
+  'https://notif-chat-kal.otoy079.workers.dev/push-tokens';
+
+const CHAT_URL =
+  'https://otoy79.github.io/kalendergajah/chat.html';
 
 let firebaseListenerReady = false;
+let firebaseRegistering = false;
 
 function getPushRegistrationKey() {
-    let key = localStorage.getItem(
-        'kg_push_registration_key'
-    );
+  let key = localStorage.getItem('kg_push_registration_key');
 
-    if (!key) {
-        key = crypto.randomUUID();
+  if (!key) {
+    key = crypto.randomUUID();
+    localStorage.setItem('kg_push_registration_key', key);
+  }
 
-        localStorage.setItem(
-            'kg_push_registration_key',
-            key
-        );
-    }
-
-    return key;
+  return key;
 }
 
 async function simpanTokenFirebase(token) {
-    if (!userProfile?.id || !token) return;
+  if (!userProfile?.id || !token) return;
 
-    try {
-        const response = await fetch(PUSH_TOKEN_URL, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                userId: userProfile.id,
-                token: token,
-                platform: 'android',
-                registrationKey: getPushRegistrationKey()
-            })
-        });
+  try {
+    const response = await fetch(PUSH_TOKEN_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: userProfile.id,
+        token,
+        platform: 'android',
+        registrationKey: getPushRegistrationKey()
+      })
+    });
 
-        const result = await response.json();
+    const result = await response.json();
 
-        if (!response.ok || !result.success) {
-            throw new Error(
-                result.error || 'Pendaftaran gagal'
-            );
-        }
-
-        console.log(
-            'Kalender Gajah: Token Firebase tersimpan'
-        );
-
-    } catch (err) {
-        console.error(
-            'Kalender Gajah Push:',
-            err.message
-        );
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Pendaftaran token gagal');
     }
+
+    console.log('KG FCM: Token berhasil diperbarui di KV.');
+
+  } catch (err) {
+    console.error('KG FCM simpan token:', err.message);
+  }
 }
 
+// Notifikasi ketika aplikasi sedang terbuka
+async function tampilkanNotifSaatAktif(notification) {
+  const title = notification?.title || 'Chat Kalender Gajah';
+  const body = notification?.body || 'Ada pesan baru masuk.';
+
+  const Local =
+    window.Capacitor?.Plugins?.LocalNotifications;
+
+  if (Local) {
+    try {
+      await Local.schedule({
+        notifications: [{
+          id: Math.floor(Date.now() % 2147483647),
+          title,
+          body,
+          schedule: { at: new Date(Date.now() + 500) },
+          extra: { target: 'chat', url: CHAT_URL }
+        }]
+      });
+      return;
+    } catch (err) {
+      console.error('KG Local Notification:', err.message);
+    }
+  }
+
+  // Cadangan jika plugin notifikasi lokal tidak tersedia
+  if (typeof showToast === 'function') {
+    showToast(body, 'success', 5000);
+  }
+}
 
 async function aktifkanFirebaseChat() {
-    if (!userProfile?.id) return;
+  if (!userProfile?.id || firebaseRegistering) return;
 
-    const Push =
-        window.Capacitor?.Plugins?.PushNotifications;
+  const Push =
+    window.Capacitor?.Plugins?.PushNotifications;
 
-    if (!Push) return;
+  if (!Push) {
+    console.warn('KG FCM: Plugin PushNotifications tidak ditemukan.');
+    return;
+  }
 
-    try {
-        if (!firebaseListenerReady) {
+  firebaseRegistering = true;
 
-            // Token Firebase
-            await Push.addListener(
-                'registration',
-                ({ value }) => {
-                    simpanTokenFirebase(value);
-                }
-            );
+  try {
+    if (!firebaseListenerReady) {
 
-            // Kesalahan registrasi
-            await Push.addListener(
-                'registrationError',
-                ({ error }) => {
-                    console.error('Firebase:', error);
-                }
-            );
+      // Token baru atau token yang diperbarui
+      await Push.addListener('registration', ({ value }) => {
+        simpanTokenFirebase(value);
+      });
 
-            // Ketika notifikasi diklik
-            await Push.addListener(
-                'notificationActionPerformed',
-                (event) => {
-                    const data = event.notification?.data || {};
+      // Kesalahan registrasi
+      await Push.addListener('registrationError', ({ error }) => {
+        console.error('KG FCM registration:', error);
+      });
 
-                    if (
-                        data.target === 'chat' ||
-                        data.url?.includes('chat.html')
-                    ) {
-                        window.location.href =
-                            'https://otoy79.github.io/kalendergajah/chat.html';
-                    }
-                }
-            );
-
-            firebaseListenerReady = true;
+      // Pesan diterima saat aplikasi sedang terbuka
+      await Push.addListener(
+        'pushNotificationReceived',
+        notification => {
+          tampilkanNotifSaatAktif(notification);
         }
+      );
 
-        const permission =
-            await Push.checkPermissions();
+      // Ketika notifikasi diketuk
+      await Push.addListener(
+        'notificationActionPerformed',
+        event => {
+          const data = event.notification?.data || {};
 
-        if (permission.receive === 'granted') {
-            await Push.register();
+          if (
+            data.target === 'chat' ||
+            data.url?.includes('chat.html')
+          ) {
+            window.location.href = data.url || CHAT_URL;
+          }
         }
+      );
 
-    } catch (err) {
-        console.error(
-            'Firebase Chat:',
-            err.message
-        );
+      firebaseListenerReady = true;
     }
+
+    let permission = await Push.checkPermissions();
+
+    if (permission.receive !== 'granted') {
+      permission = await Push.requestPermissions();
+    }
+
+    if (permission.receive === 'granted') {
+      await Push.register();
+      console.log('KG FCM: Registrasi perangkat dimulai.');
+    } else {
+      console.warn('KG FCM: Izin notifikasi belum diberikan.');
+    }
+
+  } catch (err) {
+    console.error('KG FCM aktivasi:', err.message);
+  } finally {
+    firebaseRegistering = false;
+  }
 }
 
+// Coba registrasi ketika halaman dibuka
 setTimeout(() => {
-    aktifkanFirebaseChat();
+  aktifkanFirebaseChat();
 }, 2000);
+
 
 if (userProfile && !userProfile.id) {
   userProfile.id = 'kg_' + crypto.randomUUID();
@@ -1654,27 +1688,32 @@ function toggleSilentGuide(forceOpen = false) {
     : 'Tampilkan panduan notifikasi senyap (show)';
 }
 
-async function aktifkanNotifikasi() {
-  if (!A?.enableNotifications) {
-    alert('Fitur notifikasi tidak tersedia.');
-    return;
-  }
 
+async function aktifkanNotifikasi() {
   try {
-    const hasil = await A.enableNotifications();
-    if (hasil?.state === 'granted') {
-      alert('Notifikasi berhasil diaktifkan!');
-    } else if (hasil?.state === 'blocked') {
-      alert('Silakan aktifkan notifikasi di pengaturan HP.');
-    } else if (hasil?.state === 'unavailable') {
-      alert('Notifikasi tidak tersedia pada aplikasi ini.');
-    } else {
-      alert('Status izin notifikasi: ' + (hasil?.state || 'tidak diketahui'));
+    await aktifkanFirebaseChat();
+
+    const Push =
+      window.Capacitor?.Plugins?.PushNotifications;
+
+    if (!Push) {
+      alert('Plugin Firebase Push tidak tersedia di APK.');
+      return;
     }
+
+    const permission = await Push.checkPermissions();
+
+    if (permission.receive === 'granted') {
+      alert('Izin notifikasi aktif. Registrasi Firebase sudah dijalankan.');
+    } else {
+      alert('Izin notifikasi belum diberikan. Periksa Pengaturan HP.');
+    }
+
     refreshNotifStatusText();
+
   } catch (err) {
-    console.error('enableNotifications error:', err);
-    showToast('Gagal memeriksa izin notifikasi.', 'error', 4000);
+    console.error('Aktifkan notifikasi:', err);
+    alert('Gagal mengaktifkan notifikasi: ' + err.message);
   }
 }
 
