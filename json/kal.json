@@ -5884,37 +5884,37 @@
       "baris": 153,
       "tanggal": {
         "val": "2027-03-28",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": false
       },
-      "libur": false,
+      "libur": true,
       "A": {
         "val": "3",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "B": {
         "val": "O",
-        "bg": null,
-        "color": "#FF0000",
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "C": {
         "val": "1",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "D": {
         "val": "2",
-        "bg": null,
-        "color": null,
+        "bg": "#FF0000",
+        "color": "#FFFFFF",
         "bold": true
       },
       "keterangan": {
-        "val": "",
+        "val": "Kenaikan Yesus Kritus",
         "bg": null,
         "color": null,
         "bold": false
