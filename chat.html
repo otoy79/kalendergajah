@@ -1511,6 +1511,14 @@ function renderStatusViewer() {
 
   const A = window.AppMint;
 
+  console.log("CAPACITOR:", !!window.Capacitor);
+console.log("PUSH:", !!window.Capacitor?.Plugins?.PushNotifications);
+console.log("APP:", !!window.Capacitor?.Plugins?.App);
+console.log(
+  "LAUNCH URL:",
+  typeof window.Capacitor?.Plugins?.App?.getLaunchUrl
+);
+
 function openNotifModal() {
   refreshNotifStatusText();
   document.getElementById('notifModal').classList.add('active');
